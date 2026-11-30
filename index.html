@@ -107,15 +107,16 @@
             border-radius: 12px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.25);
             padding: 26px;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
             backdrop-filter: blur(8px);
             border: 1px solid rgba(255,255,255,0.4);
+            border-bottom: 4px solid transparent;
         }
 
         .card:hover {
             transform: translateY(-6px);
             box-shadow: 0 16px 32px rgba(0,0,0,0.35);
-            border-bottom: 4px solid var(--primary-light);
+            border-bottom-color: var(--primary-light);
         }
 
         .card-header {
@@ -187,6 +188,7 @@
         }
 
         @media (max-width: 600px) {
+            header { padding-top: 4.5rem; }
             header h1 { font-size: 1.8rem; }
             .back-btn { top: 12px; left: 12px; padding: 6px 12px; font-size: 0.85rem; }
             .container { margin: 20px auto; gap: 20px; }
@@ -216,10 +218,11 @@
                 <li><a href="binhngung.html">Mô tả Bình ngưng</a></li>
                 <li><a href="binhgianhiet.html">Mô tả Bình gia nhiệt</a></li>
                 <li><a href="ZR630.html">Mô phỏng Máy nén khí ZR 630</a></li>
-                <li><a href="vale.html">Mô tả Van (Vale)</a></li>
+                <li><a href="vale.html">Mô tả Van (Valve)</a></li>
                 <li><a href="pump.html">Mô tả Bơm</a></li>
                 <li><a href="scada_pump.html">SCADA Bơm</a></li>
-                <li><a href="daubt.html">Hệ thống Dầu bôi trơn (daubt.html)</a></li>
+                <li><a href="daubt.html">Hệ thống Dầu bôi trơn</a></li>
+                <li><a href="servo van EH.html">Servo van EH</a></li>
             </ul>
         </section>
 
@@ -236,8 +239,6 @@
                 <li><a href="tb.html">Vận hành tuabin</a></li>
                 <li><a href="mp3.html">Tài liệu vận hành</a></li>
                 <li><a href="tuabinth.html">Tài liệu Tuabin Tổng Hợp</a></li>
-                
-                <!-- ĐÃ BỔ SUNG FILE BYPASSVH.HTML VÀO ĐÂY -->
                 <li><a href="bypassvh.html">Vận hành hệ thống Bypass</a></li>
             </ul>
         </section>
