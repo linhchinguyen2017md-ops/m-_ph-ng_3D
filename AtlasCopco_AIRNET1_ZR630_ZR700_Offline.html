@@ -2807,16 +2807,29 @@ body {
   .topbar-actions {
     width: 100%;
     justify-content: space-between;
+    gap: 4px;
+    flex-wrap: nowrap;
   }
   .top-demand-inline {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
     justify-content: space-between;
-    padding: 4px 8px;
+    padding: 4px 6px;
+    gap: 4px;
+    font-size: 10px;
+  }
+  .top-demand-inline span {
+    display: none;
   }
   .top-demand-inline input[type='range'] {
     flex: 1;
-    min-width: 60px;
-    max-width: 160px;
+    min-width: 46px;
+    max-width: 120px;
+  }
+  .topbar-actions .icon-btn {
+    padding: 4px 6px;
+    font-size: 10px;
+    flex-shrink: 0;
   }
 
   /* Compact Mini Strip in Focus Mode */
@@ -3213,9 +3226,805 @@ body {
   }
 }
 
+/* ==================== MOBILE ROTATE & LANDSCAPE FULL-SYSTEM VIEW ==================== */
+.app-viewport {
+  min-height: 100vh;
+  width: 100%;
+}
+
+.rotate-btn {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .rotate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+}
+
+/* Forced 90deg CSS landscape rotation for phones with Portrait Orientation Lock ON */
+body.force-landscape {
+  overflow: hidden;
+  width: 100vw;
+  height: 100dvh;
+  height: 100vh;
+}
+
+body.force-landscape .app-viewport {
+  position: fixed;
+  top: 0;
+  left: 100vw;
+  width: 100vh;
+  width: 100dvh;
+  height: 100vw;
+  min-height: 0;
+  transform-origin: top left;
+  transform: rotate(90deg);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg-app);
+}
+
+/* Shared panoramic full-system layout for BOTH native phone landscape AND forced CSS rotation */
+@media (orientation: landscape) and (max-height: 600px) and (max-width: 1180px) {
+  .topbar {
+    padding: 3px max(8px, env(safe-area-inset-right)) 3px max(8px, env(safe-area-inset-left));
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .topbar-brand {
+    flex: 0 0 auto;
+    gap: 5px;
+  }
+  .topbar-brand h1 {
+    display: none;
+  }
+  .brand-badge {
+    padding: 3px 7px;
+    font-size: 10px;
+  }
+  .mode-switcher {
+    width: auto;
+    display: flex;
+    flex-shrink: 0;
+    gap: 2px;
+    padding: 2px;
+  }
+  .mode-btn {
+    padding: 3px 6px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+  .topbar-actions {
+    width: auto;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+    gap: 4px;
+    min-width: 0;
+  }
+  .top-demand-inline {
+    flex: 0 1 auto;
+    padding: 2px 6px;
+    gap: 5px;
+    font-size: 9.5px;
+  }
+  .top-demand-inline span {
+    display: none;
+  }
+  .top-demand-inline input[type='range'] {
+    width: 66px;
+    min-width: 48px;
+    max-width: 90px;
+  }
+  .icon-btn {
+    padding: 3px 6px;
+    font-size: 9.5px;
+  }
+
+  /* Side-by-side full system: AIRNET 1 (Left) + Compressor Elektronikon (Right) */
+  .workspace {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    padding: 5px max(8px, env(safe-area-inset-right)) 6px max(8px, env(safe-area-inset-left));
+    gap: 7px;
+    align-items: start;
+  }
+  .workspace.layout-focus-elektronikon {
+    grid-template-columns: minmax(0, 560px);
+    justify-content: center;
+  }
+
+  /* Left Station: Optimizer 4.0 (AIRNET 1) */
+  .optimizer-housing {
+    padding: 4px 5px 5px;
+    border-radius: 8px;
+  }
+  .housing-brand {
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+  .optimizer-bezel {
+    padding: 3px;
+    border-radius: 5px;
+  }
+  .opt-nav {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .opt-tab {
+    padding: 4px 5px;
+    font-size: 7.5px;
+    line-height: 1.1;
+  }
+  .opt-badge {
+    font-size: 7px;
+    padding: 0 3px;
+  }
+  .opt-smart {
+    display: none;
+  }
+  .opt-clock {
+    font-size: 7.5px;
+    padding: 0 3px;
+  }
+  .opt-ic-btn {
+    padding: 2px 5px;
+    font-size: 11px;
+  }
+  .opt-screen {
+    min-height: 278px;
+    height: calc(100vh - 88px);
+    height: calc(100dvh - 88px);
+    max-height: 360px;
+    overflow-y: auto;
+  }
+  .opt-view.active {
+    height: 100%;
+  }
+
+  /* AIRNET Topology fits completely inside landscape viewport with unobstructed floating HUD */
+  .airnet-stage {
+    position: relative;
+    min-height: 100%;
+    height: 100%;
+    flex-direction: row;
+    align-items: center;
+    padding: 22px 4px 4px;
+    gap: 0;
+  }
+  .airnet-overlay-top {
+    top: 4px;
+    left: 5px;
+    right: 5px;
+  }
+  .airnet-box-tag {
+    padding: 2px 9px;
+    font-size: 9px;
+  }
+  .zoom-btn {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+  .airnet-svg {
+    width: 100%;
+    height: 100%;
+    max-height: 265px;
+    aspect-ratio: auto;
+  }
+  .airnet-hud {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 7px;
+    gap: 10px;
+    border-radius: 5px;
+  }
+  .hud-title {
+    font-size: 7px;
+    margin-bottom: 2px;
+    white-space: nowrap;
+  }
+  .hud-pressure {
+    display: block;
+  }
+  .hud-pressure .ring-gauge {
+    width: 54px;
+    height: 54px;
+  }
+  .hud-pressure .ring-gauge svg {
+    width: 54px;
+    height: 54px;
+  }
+  .ring-value strong {
+    font-size: 11px;
+  }
+  .ring-value span {
+    font-size: 7px;
+  }
+  .hud-flow {
+    width: 118px;
+    flex: none;
+  }
+  .flow-row {
+    font-size: 7.5px;
+    gap: 4px;
+  }
+  .flow-track {
+    height: 4px;
+  }
+
+  /* Room View & Settings keep 2-column layout in landscape */
+  .rm-layout {
+    grid-template-columns: 132px minmax(0, 1fr);
+    min-height: 100%;
+    height: 100%;
+  }
+  .rm-sidebar {
+    border-right: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: none;
+    overflow-y: auto;
+    max-height: 100%;
+  }
+  .rm-list {
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    gap: 0;
+    padding: 0;
+  }
+  .rm-item {
+    flex: none;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0;
+    padding: 5px 6px;
+  }
+  .rm-detail,
+  .set-detail {
+    padding: 6px 8px;
+    overflow-y: auto;
+    max-height: 100%;
+  }
+  .rm-detail-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .rule-row {
+    grid-template-columns: 90px minmax(0, 1fr);
+    gap: 6px;
+  }
+  .rule-seg {
+    padding: 4px 3px;
+    font-size: 9px;
+  }
+  .opt-login-card {
+    width: 256px;
+    padding: 8px 11px;
+    gap: 5px;
+  }
+  .opt-login-card h3 {
+    font-size: 12.5px;
+  }
+  .login-desc {
+    font-size: 9px;
+    padding: 4px 6px;
+  }
+  .login-row {
+    grid-template-columns: 62px 1fr;
+    gap: 6px;
+  }
+  .login-row label {
+    font-size: 10px;
+  }
+  .login-row input {
+    padding: 4px 7px;
+    font-size: 10.5px;
+  }
+
+  /* Right Station: Unit Switcher + Elektronikon Cabinet + E-Stop all visible at once */
+  .unit-bar {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3px;
+    margin-bottom: 3px;
+  }
+  .unit-selector-tabs {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .unit-tab {
+    padding: 3px 4px;
+    font-size: 8.5px;
+    gap: 3px;
+  }
+  .dock-mode-pills {
+    display: flex;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+  .dock-pill {
+    padding: 3px 5px;
+    font-size: 8px;
+    white-space: nowrap;
+  }
+  .zr-cabinet-real {
+    padding: 6px 8px 7px;
+    border-radius: 9px;
+  }
+  .cabinet-top-overhang {
+    height: 6px;
+  }
+  .elektronikon-bezel {
+    padding: 6px 6px;
+    border-radius: 4px;
+  }
+  .lcd-line {
+    font-size: clamp(6.5px, 3.35cqi, 13px);
+  }
+  .estop-center-mount {
+    margin-top: 5px;
+    gap: 2px;
+  }
+  .estop-btn-real {
+    width: 44px;
+    height: 44px;
+  }
+  .estop-cap {
+    width: 32px;
+    height: 32px;
+  }
+  .estop-arrows {
+    font-size: 12px;
+  }
+  .estop-cast-shadow {
+    bottom: -5px;
+    left: 6px;
+    width: 32px;
+    height: 12px;
+  }
+  .estop-caption-real {
+    font-size: 7.5px;
+    padding: 1px 6px;
+  }
+
+  /* Comp D (ZR 700 VSD Mk 5S Touch) compact landscape fit */
+  .mk5s-housing {
+    padding: 6px 7px 6px;
+  }
+  .mk5s-glass-bezel {
+    padding: 6px 6px;
+  }
+  .mk5s-hardware {
+    grid-template-columns: 34px minmax(0, 1fr) 22px;
+    gap: 6px;
+  }
+  .mk5s-touch-viewport {
+    height: 170px;
+  }
+  .mk5s-hist-lbls {
+    font-size: 6.5px;
+    gap: 1px;
+  }
+
+  /* Compact utility tray underneath */
+  .cabinet-utility-tray {
+    margin-top: 5px;
+    padding: 5px 7px;
+    gap: 4px;
+  }
+  .tray-unit-line {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .sel-quick-btns {
+    display: flex;
+    gap: 3px;
+  }
+  .sel-quick-btns .q-btn {
+    padding: 3px 6px;
+    font-size: 9px;
+  }
+  .chip-btn {
+    padding: 3px 6px;
+    font-size: 9px;
+  }
+  .fault-strip {
+    font-size: 9.5px;
+    gap: 6px;
+  }
+  .toast {
+    left: auto;
+    right: 10px;
+    bottom: 8px;
+    max-width: 360px;
+    font-size: 10.5px;
+    padding: 6px 10px;
+  }
+}
+
+/* Identical panoramic full-system layout when forced via "↻ Xoay" button on portrait phones */
+body.force-landscape .topbar {
+  padding: 3px 8px;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+body.force-landscape .topbar-brand {
+  flex: 0 0 auto;
+  gap: 5px;
+}
+body.force-landscape .topbar-brand h1 {
+  display: none;
+}
+body.force-landscape .brand-badge {
+  padding: 3px 7px;
+  font-size: 10px;
+}
+body.force-landscape .mode-switcher {
+  width: auto;
+  display: flex;
+  flex-shrink: 0;
+  gap: 2px;
+  padding: 2px;
+}
+body.force-landscape .mode-btn {
+  padding: 3px 6px;
+  font-size: 9px;
+  white-space: nowrap;
+}
+body.force-landscape .topbar-actions {
+  width: auto;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  gap: 4px;
+  min-width: 0;
+}
+body.force-landscape .top-demand-inline {
+  flex: 0 1 auto;
+  padding: 2px 6px;
+  gap: 5px;
+  font-size: 9.5px;
+}
+body.force-landscape .top-demand-inline span {
+  display: none;
+}
+body.force-landscape .top-demand-inline input[type='range'] {
+  width: 66px;
+  min-width: 48px;
+  max-width: 90px;
+}
+body.force-landscape .icon-btn {
+  padding: 3px 6px;
+  font-size: 9.5px;
+}
+body.force-landscape .workspace {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  padding: 5px 8px 6px;
+  gap: 7px;
+  align-items: start;
+}
+body.force-landscape .workspace.layout-focus-elektronikon {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+}
+body.force-landscape .optimizer-housing {
+  padding: 4px 5px 5px;
+  border-radius: 8px;
+}
+body.force-landscape .housing-brand {
+  font-size: 11px;
+  margin-bottom: 2px;
+}
+body.force-landscape .optimizer-bezel {
+  padding: 3px;
+  border-radius: 5px;
+}
+body.force-landscape .opt-nav {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+body.force-landscape .opt-tab {
+  padding: 4px 5px;
+  font-size: 7.5px;
+  line-height: 1.1;
+}
+body.force-landscape .opt-badge {
+  font-size: 7px;
+  padding: 0 3px;
+}
+body.force-landscape .opt-smart {
+  display: none;
+}
+body.force-landscape .opt-clock {
+  font-size: 7.5px;
+  padding: 0 3px;
+}
+body.force-landscape .opt-ic-btn {
+  padding: 2px 5px;
+  font-size: 11px;
+}
+body.force-landscape .opt-screen {
+  min-height: 278px;
+  height: calc(100vw - 88px);
+  max-height: 360px;
+  overflow-y: auto;
+}
+body.force-landscape .opt-view.active {
+  height: 100%;
+}
+body.force-landscape .airnet-stage {
+  position: relative;
+  min-height: 100%;
+  height: 100%;
+  flex-direction: row;
+  align-items: center;
+  padding: 22px 4px 4px;
+  gap: 0;
+}
+body.force-landscape .airnet-overlay-top {
+  top: 4px;
+  left: 5px;
+  right: 5px;
+}
+body.force-landscape .airnet-box-tag {
+  padding: 2px 9px;
+  font-size: 9px;
+}
+body.force-landscape .zoom-btn {
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+}
+body.force-landscape .airnet-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 265px;
+  aspect-ratio: auto;
+}
+body.force-landscape .airnet-hud {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: auto;
+  flex-direction: row;
+  align-items: center;
+  padding: 4px 7px;
+  gap: 10px;
+  border-radius: 5px;
+}
+body.force-landscape .hud-title {
+  font-size: 7px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+}
+body.force-landscape .hud-pressure {
+  display: block;
+}
+body.force-landscape .hud-pressure .ring-gauge {
+  width: 54px;
+  height: 54px;
+}
+body.force-landscape .hud-pressure .ring-gauge svg {
+  width: 54px;
+  height: 54px;
+}
+body.force-landscape .ring-value strong {
+  font-size: 11px;
+}
+body.force-landscape .ring-value span {
+  font-size: 7px;
+}
+body.force-landscape .hud-flow {
+  width: 118px;
+  flex: none;
+}
+body.force-landscape .flow-row {
+  font-size: 7.5px;
+  gap: 4px;
+}
+body.force-landscape .flow-track {
+  height: 4px;
+}
+body.force-landscape .rm-layout {
+  grid-template-columns: 132px minmax(0, 1fr);
+  min-height: 100%;
+  height: 100%;
+}
+body.force-landscape .rm-sidebar {
+  border-right: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: none;
+  overflow-y: auto;
+  max-height: 100%;
+}
+body.force-landscape .rm-list {
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  gap: 0;
+  padding: 0;
+}
+body.force-landscape .rm-item {
+  flex: none;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0;
+  padding: 5px 6px;
+}
+body.force-landscape .rm-detail,
+body.force-landscape .set-detail {
+  padding: 6px 8px;
+  overflow-y: auto;
+  max-height: 100%;
+}
+body.force-landscape .rm-detail-cols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+body.force-landscape .rule-row {
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 6px;
+}
+body.force-landscape .rule-seg {
+  padding: 4px 3px;
+  font-size: 9px;
+}
+body.force-landscape .opt-login-card {
+  width: 256px;
+  padding: 8px 11px;
+  gap: 5px;
+}
+body.force-landscape .opt-login-card h3 {
+  font-size: 12.5px;
+}
+body.force-landscape .login-desc {
+  font-size: 9px;
+  padding: 4px 6px;
+}
+body.force-landscape .login-row {
+  grid-template-columns: 62px 1fr;
+  gap: 6px;
+}
+body.force-landscape .login-row label {
+  font-size: 10px;
+}
+body.force-landscape .login-row input {
+  padding: 4px 7px;
+  font-size: 10.5px;
+}
+body.force-landscape .unit-bar {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  margin-bottom: 3px;
+}
+body.force-landscape .unit-selector-tabs {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+body.force-landscape .unit-tab {
+  padding: 3px 4px;
+  font-size: 8.5px;
+  gap: 3px;
+}
+body.force-landscape .dock-mode-pills {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+body.force-landscape .dock-pill {
+  padding: 3px 5px;
+  font-size: 8px;
+  white-space: nowrap;
+}
+body.force-landscape .zr-cabinet-real {
+  padding: 6px 8px 7px;
+  border-radius: 9px;
+}
+body.force-landscape .cabinet-top-overhang {
+  height: 6px;
+}
+body.force-landscape .elektronikon-bezel {
+  padding: 6px 6px;
+  border-radius: 4px;
+}
+body.force-landscape .lcd-line {
+  font-size: clamp(6.5px, 3.35cqi, 13px);
+}
+body.force-landscape .estop-center-mount {
+  margin-top: 5px;
+  gap: 2px;
+}
+body.force-landscape .estop-btn-real {
+  width: 44px;
+  height: 44px;
+}
+body.force-landscape .estop-cap {
+  width: 32px;
+  height: 32px;
+}
+body.force-landscape .estop-arrows {
+  font-size: 12px;
+}
+body.force-landscape .estop-cast-shadow {
+  bottom: -5px;
+  left: 6px;
+  width: 32px;
+  height: 12px;
+}
+body.force-landscape .estop-caption-real {
+  font-size: 7.5px;
+  padding: 1px 6px;
+}
+body.force-landscape .mk5s-housing {
+  padding: 6px 7px 6px;
+}
+body.force-landscape .mk5s-glass-bezel {
+  padding: 6px 6px;
+}
+body.force-landscape .mk5s-hardware {
+  grid-template-columns: 34px minmax(0, 1fr) 22px;
+  gap: 6px;
+}
+body.force-landscape .mk5s-touch-viewport {
+  height: 170px;
+}
+body.force-landscape .mk5s-hist-lbls {
+  font-size: 6.5px;
+  gap: 1px;
+}
+body.force-landscape .cabinet-utility-tray {
+  margin-top: 5px;
+  padding: 5px 7px;
+  gap: 4px;
+}
+body.force-landscape .tray-unit-line {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+body.force-landscape .sel-quick-btns {
+  display: flex;
+  gap: 3px;
+}
+body.force-landscape .sel-quick-btns .q-btn {
+  padding: 3px 6px;
+  font-size: 9px;
+}
+body.force-landscape .chip-btn {
+  padding: 3px 6px;
+  font-size: 9px;
+}
+body.force-landscape .fault-strip {
+  font-size: 9.5px;
+  gap: 6px;
+}
+body.force-landscape .toast {
+  left: auto;
+  right: 10px;
+  bottom: 8px;
+  max-width: 360px;
+  font-size: 10.5px;
+  padding: 6px 10px;
+}
+
 </style>
 </head>
 <body>
+  <div id="app-viewport" class="app-viewport">
   <!-- Slim Control Room Top Bar -->
   <header class="topbar">
     <div class="topbar-brand">
@@ -3234,10 +4043,11 @@ body {
     <div class="topbar-actions">
       <div class="top-demand-inline" title="Điều chỉnh lưu lượng khí tiêu thụ của nhà máy Airnet 1">
         <span>Tải Airnet 1:</span>
-        <input id="sl-plant-demand" type="range" min="0" max="6200" step="50" value="4346" />
-        <strong id="val-plant-demand" class="mono">4,346 l/s</strong>
+        <input id="sl-plant-demand" type="range" min="0" max="6200" step="50" value="3801" />
+        <strong id="val-plant-demand" class="mono">3,801 l/s</strong>
       </div>
       <button id="btn-auto-dispatch" class="icon-btn active" title="Bật/tắt tự động điều phối Optimizer 4.0">Auto ES</button>
+      <button id="btn-rotate-view" class="icon-btn rotate-btn" title="Xoay ngang hiển thị toàn bộ hệ thống trên điện thoại">↻ Xoay</button>
       <button id="btn-sound" class="icon-btn active" title="Âm thanh phím bấm"><span id="sound-icon">🔊</span></button>
     </div>
   </header>
@@ -3734,6 +4544,7 @@ body {
       </div>
     </aside>
   </main>
+  </div>
 
   <script>
 (function () {
@@ -3788,9 +4599,11 @@ class ZR630Simulator {
     this.ratedKw = config.ratedKw || (this.isVsd ? 678 : 542);
     this.maxWorkingBar = this.isVsd ? 10.4 : 10.0;
     this.vsdMinRpm = config.vsdMinRpm || 808;
-    this.vsdMaxRpm = config.vsdMaxRpm || 1583;
-    this.vsdSpeedPct = config.initialState === COMPRESSOR_STATES.LOADED ? (this.isVsd ? 71.9 : 100.0) : 0.0;
-    this.vsdRpm = this.isVsd && config.initialState === COMPRESSOR_STATES.LOADED ? 1155 : 0;
+    this.vsdMaxRpm = config.vsdMaxRpm || 1573;
+    this.vsdMinPct = config.vsdMinPct || 47.6;
+    this.vsdMinKw = config.vsdMinKw || 333.3;
+    this.vsdSpeedPct = config.initialState === COMPRESSOR_STATES.LOADED ? (this.isVsd ? (config.initialVsdPct ?? 47.6) : 100.0) : 0.0;
+    this.vsdRpm = this.isVsd && config.initialState === COMPRESSOR_STATES.LOADED ? (config.initialVsdRpm ?? 808) : 0;
 
     // Integrated vs Isolated in Optimizer 4.0 AIRNET
     this.integrated = config.integrated !== undefined ? config.integrated : true;
@@ -4013,29 +4826,33 @@ class ZR630Simulator {
 
     const isLoaded = this.state === COMPRESSOR_STATES.LOADED;
     const initOutlet = config.initialOutletBar !== undefined ? config.initialOutletBar : 8.28;
+    const lp = config.loadedProfile || null;
+    const sp = config.stoppedProfile || null;
+    this.loadedProfile = lp;
+    this.stoppedProfile = sp;
 
     // Full real-world measurement points (matching Optimizer 4.0 Photos & EVN Appendix Sheets 43–44)
     this.sensors = {
       compressorOutletBar: initOutlet,
-      intercoolerBar: isLoaded ? (this.isVsd ? 2.42 : 2.57) : 0.0,
-      dpAirFilterBar: isLoaded ? (this.isVsd ? 0.020 : 0.015) : 0.018,
-      oilPressureBar: isLoaded ? (this.isVsd ? 2.55 : 2.42) : 0.06,
-      compressorOutletTemp: isLoaded ? (this.isVsd ? 30.0 : 31.0) : 32.0,
-      element1OutletTemp: isLoaded ? (this.isVsd ? 172.0 : 173.0) : 45.0,
-      element2InletTemp: isLoaded ? (this.isVsd ? 31.0 : 33.0) : 33.0,
-      element2OutletTemp: isLoaded ? (this.isVsd ? 155.0 : 152.0) : 44.0,
-      oilTemp: isLoaded ? (this.isVsd ? 35.0 : 38.0) : 36.0,
-      coolingWaterInTemp: isLoaded ? (this.isVsd ? 28.0 : 29.0) : 28.0,
-      lpCoolingWaterOutTemp: isLoaded ? 42.0 : 29.0,
-      coolingWaterOutTemp: isLoaded ? (this.isVsd ? 40.0 : 43.0) : 29.5,
-      motorBearingDEndTemp: isLoaded ? (this.isVsd ? 70.0 : 30.0) : 29.0,
-      motorBearingNDEndTemp: isLoaded ? (this.isVsd ? 61.0 : 27.0) : 28.0,
-      motorTempU: isLoaded ? (this.isVsd ? 116.0 : 40.0) : 36.0,
-      motorTempV: isLoaded ? (this.isVsd ? 117.0 : 40.0) : 36.0,
-      motorTempW: isLoaded ? (this.isVsd ? 118.0 : 40.0) : 35.5,
-      motorCurrentA: isLoaded ? (this.isVsd ? 740 : 815) : 0.0,
-      motorPowerKw: isLoaded ? (this.isVsd ? 487.3 : 541.8) : 0.0,
-      flowLs: isLoaded ? (config.initialFlowLs || (this.isVsd ? 1288 : 1477)) : 0,
+      intercoolerBar: isLoaded ? (lp?.intercoolerBar ?? (this.isVsd ? 2.42 : 2.57)) : (sp?.intercoolerBar ?? 0.0),
+      dpAirFilterBar: isLoaded ? (lp?.dpAirFilterBar ?? (this.isVsd ? 0.020 : 0.015)) : (sp?.dpAirFilterBar ?? 0.018),
+      oilPressureBar: isLoaded ? (lp?.oilPressureBar ?? (this.isVsd ? 2.55 : 2.42)) : (sp?.oilPressureBar ?? 0.06),
+      compressorOutletTemp: isLoaded ? (lp?.compressorOutletTemp ?? (this.isVsd ? 30.0 : 31.0)) : (sp?.compressorOutletTemp ?? 32.0),
+      element1OutletTemp: isLoaded ? (lp?.element1OutletTemp ?? (this.isVsd ? 172.0 : 173.0)) : (sp?.element1OutletTemp ?? 45.0),
+      element2InletTemp: isLoaded ? (lp?.element2InletTemp ?? (this.isVsd ? 31.0 : 33.0)) : (sp?.element2InletTemp ?? 33.0),
+      element2OutletTemp: isLoaded ? (lp?.element2OutletTemp ?? (this.isVsd ? 155.0 : 152.0)) : (sp?.element2OutletTemp ?? 44.0),
+      oilTemp: isLoaded ? (lp?.oilTemp ?? (this.isVsd ? 35.0 : 38.0)) : (sp?.oilTemp ?? 36.0),
+      coolingWaterInTemp: isLoaded ? (lp?.coolingWaterInTemp ?? (this.isVsd ? 28.0 : 29.0)) : (sp?.coolingWaterInTemp ?? 28.0),
+      lpCoolingWaterOutTemp: isLoaded ? (lp?.lpCoolingWaterOutTemp ?? 42.0) : (sp?.lpCoolingWaterOutTemp ?? 29.0),
+      coolingWaterOutTemp: isLoaded ? (lp?.coolingWaterOutTemp ?? (this.isVsd ? 40.0 : 43.0)) : (sp?.coolingWaterOutTemp ?? 29.5),
+      motorBearingDEndTemp: isLoaded ? (lp?.motorBearingDEndTemp ?? (this.isVsd ? 70.0 : 30.0)) : (sp?.motorBearingDEndTemp ?? 29.0),
+      motorBearingNDEndTemp: isLoaded ? (lp?.motorBearingNDEndTemp ?? (this.isVsd ? 61.0 : 27.0)) : (sp?.motorBearingNDEndTemp ?? 28.0),
+      motorTempU: isLoaded ? (lp?.motorTempU ?? (this.isVsd ? 116.0 : 40.0)) : (sp?.motorTempU ?? 36.0),
+      motorTempV: isLoaded ? (lp?.motorTempV ?? (this.isVsd ? 117.0 : 40.0)) : (sp?.motorTempV ?? 36.0),
+      motorTempW: isLoaded ? (lp?.motorTempW ?? (this.isVsd ? 118.0 : 40.0)) : (sp?.motorTempW ?? 35.5),
+      motorCurrentA: isLoaded ? (this.isVsd ? 740 : Math.round(this.ratedKw * 1.51)) : 0.0,
+      motorPowerKw: isLoaded ? (lp?.motorPowerKw ?? (this.isVsd ? 487.3 : this.ratedKw)) : 0.0,
+      flowLs: isLoaded ? (config.initialFlowLs || (this.isVsd ? 1288 : this.ratedFlowLs)) : 0,
     };
 
     // SPM 7-channel Vibration diagnostics (dBc / dBm from Photos & EVN Appendix Module E9)
@@ -4059,9 +4876,9 @@ class ZR630Simulator {
           hpNDEnd: { dBc: 33, dBm: 49 },
         });
 
-    // VSD speed histogram (Photo 5)
+    // VSD speed histogram (real Compressor D data)
     this.vsdBands = this.isVsd
-      ? { b0_20: 0.0, b20_40: 0.0, b40_60: 37.0, b60_80: 37.0, b80_100: 26.0 }
+      ? (config.vsdBands || { b0_20: 0.0, b20_40: 0.0, b40_60: 38.0, b60_80: 35.0, b80_100: 27.0 })
       : null;
 
     // Weekly Energy & Usage statistics (Photos 10, 12)
@@ -4297,7 +5114,21 @@ class ZR630Simulator {
 
   setIntegrated(val) {
     this.integrated = Boolean(val);
-    this.logEvent('CONFIG', this.integrated ? 'Chuyển sang INTEGRATED (Tham gia điều phối AIRNET 1)' : 'Chuyển sang ISOLATED (Tách khỏi điều phối AIRNET 1)', 'Integration mode');
+    if (!this.integrated) {
+      this.lanCommandRun = false;
+      this.lanCommandLoad = false;
+    }
+    const band = this.activeBand;
+    const bandTxt = this.isVsd
+      ? `Setpoint ${this.settings.pressureBandIndex + 1}: ${band.load.toFixed(2)} bar(g)`
+      : `Band ${this.settings.pressureBandIndex + 1}: ${band.load.toFixed(2)}–${band.unload.toFixed(2)} bar(g)`;
+    this.logEvent(
+      'CONFIG',
+      this.integrated
+        ? 'Chuyển sang INTEGRATED (Tham gia điều phối AIRNET 1)'
+        : `Chuyển sang ISOLATED — Tự điều khiển theo dải riêng (${bandTxt})`,
+      'Integration mode'
+    );
     this.emit();
   }
 
@@ -4660,32 +5491,71 @@ class ZR630Simulator {
     }
 
     const band = this.activeBand;
+    const bandIdx = this.settings.pressureBandIndex + 1;
     const isRunning = this.isRunning;
+    // Operate on this compressor's own individual band whenever in Local Control or Isolated from AIRNET
+    const isLocalReg = this.ccm === 'Local Control' || !this.integrated;
 
-    if (this.ccm === 'Local Control' && !this.hasShutdown && !this.eStopPressed) {
-      if (this.state === COMPRESSOR_STATES.STOPPED && this.autoOperation && this.sensors.compressorOutletBar <= band.load) {
-        if (this.minStopCountdown <= 0) this.pressStart('local', true);
-      } else if (this.state === COMPRESSOR_STATES.LOADED && this.sensors.compressorOutletBar >= band.unload) {
-        this.state = COMPRESSOR_STATES.UNLOADED;
-        this.unloadTimer = 0;
-      } else if (this.state === COMPRESSOR_STATES.UNLOADED && this.sensors.compressorOutletBar <= band.load) {
-        this.state = COMPRESSOR_STATES.LOADED;
-        this.unloadTimer = 0;
-        this.counters.loadRelayCycles += 1;
+    if (isLocalReg && !this.hasShutdown && !this.eStopPressed) {
+      // Clear stale LAN flags so local Indirect Stop & local band transitions work cleanly
+      this.lanCommandRun = false;
+      this.lanCommandLoad = false;
+
+      if (this.isVsd) {
+        // ZR 700 VSD local Setpoint Control:
+        // Modulates speed to hold Setpoint (band.load); stops cleanly at Indirect Stop (band.unload) at Min RPM or Direct Stop (SP + 1.0 bar)
+        const directStopBar = Math.min(10.4, Number((band.load + 1.0).toFixed(2)));
+        if (this.state === COMPRESSOR_STATES.STOPPED && this.autoOperation && this.sensors.compressorOutletBar <= band.load) {
+          if (this.minStopCountdown <= 0) {
+            this._executeMotorStart('local');
+            this.logEvent('START', `Local Setpoint ${bandIdx} (${band.load.toFixed(2)} bar): Áp suất giảm ≤ Setpoint → Tự khởi động VSD.`, 'Local VSD start');
+          }
+        } else if (
+          this.state === COMPRESSOR_STATES.LOADED &&
+          ((this.sensors.compressorOutletBar >= band.unload && this.vsdRpm <= this.vsdMinRpm + 35) ||
+            this.sensors.compressorOutletBar >= directStopBar)
+        ) {
+          this.state = COMPRESSOR_STATES.STOPPED;
+          this.unloadTimer = 0;
+          this.minStopCountdown = this.settings.minStopTime;
+          this.autoWaterValveCountdown = 120;
+          this.logEvent(
+            'STOP',
+            `Local Setpoint ${bandIdx}: Áp suất đạt ${this.sensors.compressorOutletBar.toFixed(2)} bar ≥ Indirect Stop (${band.unload.toFixed(2)} bar) → Dừng chờ VSD.`,
+            'Local VSD stop'
+          );
+        }
+      } else {
+        // Fixed-Speed ZR 630 local Load / Unload Band regulation (individual Band 1 / Band 2 per compressor!)
+        if (this.state === COMPRESSOR_STATES.STOPPED && this.autoOperation && this.sensors.compressorOutletBar <= band.load) {
+          if (this.minStopCountdown <= 0) {
+            this._executeMotorStart('local');
+            this.logEvent('START', `Local Band ${bandIdx} (${band.load.toFixed(2)}–${band.unload.toFixed(2)} bar): Áp suất ≤ Load → Tự khởi động.`, 'Local band start');
+          }
+        } else if (this.state === COMPRESSOR_STATES.LOADED && this.sensors.compressorOutletBar >= band.unload) {
+          this.state = COMPRESSOR_STATES.UNLOADED;
+          this.unloadTimer = 0;
+          this.logEvent('INFO', `Local Band ${bandIdx}: Áp suất ${this.sensors.compressorOutletBar.toFixed(2)} bar ≥ Unload (${band.unload.toFixed(2)} bar) → Xả tải (Unloaded).`, 'Local unload');
+        } else if (this.state === COMPRESSOR_STATES.UNLOADED && this.sensors.compressorOutletBar <= band.load) {
+          this.state = COMPRESSOR_STATES.LOADED;
+          this.unloadTimer = 0;
+          this.counters.loadRelayCycles += 1;
+          this.logEvent('INFO', `Local Band ${bandIdx}: Áp suất ${this.sensors.compressorOutletBar.toFixed(2)} bar ≤ Load (${band.load.toFixed(2)} bar) → Nạp tải (Loaded).`, 'Local load');
+        }
       }
     }
 
     if (this.state === COMPRESSOR_STATES.STARTING) {
       this.stateTimer -= dt;
       if (this.stateTimer <= 0) {
-        const shouldLoad = this.ccm === 'LAN Control' ? this.lanCommandLoad : this.sensors.compressorOutletBar < band.unload;
+        const shouldLoad = !isLocalReg && this.ccm === 'LAN Control' ? this.lanCommandLoad : this.sensors.compressorOutletBar < band.unload;
         this.state = shouldLoad ? COMPRESSOR_STATES.LOADED : COMPRESSOR_STATES.UNLOADED;
         if (shouldLoad) this.counters.loadRelayCycles += 1;
         this.logEvent('INFO', shouldLoad ? 'Khởi động hoàn tất → LOADED.' : 'Khởi động hoàn tất → RUNNING (UNLOADED).', 'Status');
       }
     } else if (this.state === COMPRESSOR_STATES.UNLOADED) {
       this.unloadTimer += dt;
-      if (this.unloadTimer >= this.settings.indirectStopTime && !this.lanCommandRun) {
+      if (this.unloadTimer >= this.settings.indirectStopTime && (isLocalReg || !this.lanCommandRun)) {
         this.state = COMPRESSOR_STATES.STOPPED;
         this.unloadTimer = 0;
         this.minStopCountdown = this.settings.minStopTime;
@@ -4713,10 +5583,11 @@ class ZR630Simulator {
     // Flow & VSD RPM
     if (this.state === COMPRESSOR_STATES.LOADED) {
       if (this.isVsd) {
-        const minPct = (this.vsdMinRpm / this.vsdMaxRpm) * 100; // ~51%
-        const targetSpd = vsdTargetPct !== null ? Math.max(minPct, Math.min(100, vsdTargetPct)) : 71.9;
+        const minPct = this.vsdMinPct || 47.6;
+        const targetSpd = vsdTargetPct !== null ? Math.max(minPct, Math.min(100, vsdTargetPct)) : minPct;
         this.vsdSpeedPct = lerp(this.vsdSpeedPct || minPct, targetSpd, 0.6);
-        this.vsdRpm = Math.round((this.vsdSpeedPct / 100) * this.vsdMaxRpm);
+        const rpmFrac = Math.max(0, Math.min(1, (this.vsdSpeedPct - minPct) / Math.max(1, 100 - minPct)));
+        this.vsdRpm = Math.round(this.vsdMinRpm + rpmFrac * (this.vsdMaxRpm - this.vsdMinRpm));
         this.sensors.flowLs = lerp(this.sensors.flowLs, (this.ratedFlowLs * this.vsdSpeedPct) / 100, 0.7);
       } else {
         this.vsdSpeedPct = 100.0;
@@ -4732,64 +5603,79 @@ class ZR630Simulator {
     }
 
     const loadRatio = this.state === COMPRESSOR_STATES.LOADED ? (this.isVsd ? this.vsdSpeedPct / 100 : 1.0) : 0;
+    const lp = this.loadedProfile;
+    const sp = this.stoppedProfile;
 
     // Intercooler Pressure (Manual §9.1: 1.8–2.6 bar loaded)
+    const baseIntercooler = lp?.intercoolerBar ?? (this.isVsd ? 1.85 + loadRatio * 0.78 : 2.57);
     const targetIntercooler =
       this.state === COMPRESSOR_STATES.LOADED
-        ? (this.isVsd ? 1.85 + loadRatio * 0.78 : 2.57) + (this.sensors.compressorOutletBar - 8.28) * 0.1
+        ? baseIntercooler + (this.sensors.compressorOutletBar - 8.34) * 0.1
         : this.state === COMPRESSOR_STATES.STARTING
         ? 0.65
-        : 0.0;
-    this.sensors.intercoolerBar = Math.max(0, lerp(this.sensors.intercoolerBar, targetIntercooler, isRunning ? 0.55 : 0.9) + (loadRatio > 0 ? jitter(0.015) : 0));
+        : (sp?.intercoolerBar ?? 0.0);
+    this.sensors.intercoolerBar = Math.max(0, lerp(this.sensors.intercoolerBar, targetIntercooler, isRunning ? 0.55 : 0.9) + (loadRatio > 0 ? jitter(0.012) : 0));
 
     // Oil Pressure (EVN Appendix: Shut.Warn 1.30 bar, Shutdown 1.20 bar)
-    let targetOilBar = 0.06;
+    let targetOilBar = sp?.oilPressureBar ?? 0.06;
     if (isRunning) {
-      targetOilBar = this.faults.lowOilPressure ? 0.85 : this.state === COMPRESSOR_STATES.LOADED ? (this.isVsd ? 2.55 : 2.42) : 2.15;
+      const loadedOil = lp?.oilPressureBar ?? (this.isVsd ? 2.55 : 2.42);
+      targetOilBar = this.faults.lowOilPressure ? 0.85 : this.state === COMPRESSOR_STATES.LOADED ? loadedOil : 2.15;
     }
-    this.sensors.oilPressureBar = Math.max(0.04, lerp(this.sensors.oilPressureBar, targetOilBar, 0.65) + (isRunning ? jitter(0.015) : 0));
+    this.sensors.oilPressureBar = Math.max(0.04, lerp(this.sensors.oilPressureBar, targetOilBar, 0.65) + (isRunning ? jitter(0.012) : 0));
 
     // Dp Air Filter (EVN Appendix: Service Warn 0.052 bar / 52 mbar, Shutdown 0.070 bar / 70 mbar)
-    let targetDp = 0.018;
+    let targetDp = sp?.dpAirFilterBar ?? 0.018;
     if (this.state === COMPRESSOR_STATES.LOADED) {
-      targetDp = this.faults.cloggedAirFilter ? 0.068 : (this.isVsd ? 0.020 : 0.015);
+      targetDp = this.faults.cloggedAirFilter ? 0.068 : (lp?.dpAirFilterBar ?? (this.isVsd ? 0.020 : 0.015));
     } else if (isRunning) {
       targetDp = this.faults.cloggedAirFilter ? 0.062 : 0.014;
     } else if (this.faults.cloggedAirFilter) {
       targetDp = 0.060;
     }
     this.sensors.dpAirFilterBar = Math.max(
-      0.005,
-      lerp(this.sensors.dpAirFilterBar, targetDp, this.faults.cloggedAirFilter ? 1.15 : 0.45) + jitter(0.0004)
+      0.001,
+      lerp(this.sensors.dpAirFilterBar, targetDp, this.faults.cloggedAirFilter ? 1.15 : 0.45) + jitter(0.0002)
     );
 
     // Temperatures (EVN Appendix: Elem1/2 Out 225/235°C, Elem2 In 65/70°C, Oil 65/70°C, CW In 42/50°C)
     const waterPenalty = this.faults.coolingWaterFail ? 38 : 0;
-    const cwIn = this.env.coolingWaterIn + (this.faults.coolingWaterFail ? 24 : 0);
+    const baseCwIn = loadRatio > 0 ? (lp?.coolingWaterInTemp ?? this.env.coolingWaterIn) : (sp?.coolingWaterInTemp ?? lp?.coolingWaterInTemp ?? this.env.coolingWaterIn);
+    const cwIn = baseCwIn + (this.faults.coolingWaterFail ? 24 : 0);
+    const lpDeltaBase = lp ? lp.lpCoolingWaterOutTemp - lp.coolingWaterInTemp : 13.3;
+    const cwOutDeltaBase = lp ? lp.coolingWaterOutTemp - lp.coolingWaterInTemp : (this.isVsd ? 11.8 : 14.0);
+    const stopLpOut = sp?.lpCoolingWaterOutTemp ?? (cwIn + 1.0);
+    const stopCwOut = sp?.coolingWaterOutTemp ?? (cwIn + 1.5);
     this.sensors.coolingWaterInTemp = lerp(this.sensors.coolingWaterInTemp, cwIn, this.faults.coolingWaterFail ? 0.85 : 0.35);
-    this.sensors.lpCoolingWaterOutTemp = lerp(this.sensors.lpCoolingWaterOutTemp, cwIn + (loadRatio > 0 ? 13.3 * loadRatio + waterPenalty * 0.35 : 1.0), 0.35);
-    this.sensors.coolingWaterOutTemp = lerp(this.sensors.coolingWaterOutTemp, cwIn + (loadRatio > 0 ? (this.isVsd ? 11.8 : 14.0) * loadRatio + waterPenalty * 0.4 : 1.5), 0.35);
+    this.sensors.lpCoolingWaterOutTemp = lerp(this.sensors.lpCoolingWaterOutTemp, loadRatio > 0 ? cwIn + lpDeltaBase * (this.isVsd ? 1.0 : loadRatio) + waterPenalty * 0.35 : stopLpOut, 0.35);
+    this.sensors.coolingWaterOutTemp = lerp(this.sensors.coolingWaterOutTemp, loadRatio > 0 ? cwIn + cwOutDeltaBase * (this.isVsd ? 1.0 : loadRatio) + waterPenalty * 0.4 : stopCwOut, 0.35);
 
-    this.sensors.compressorOutletTemp = lerp(this.sensors.compressorOutletTemp, loadRatio > 0 ? cwIn + 2.5 + waterPenalty * 0.4 : 32.0, 0.3);
+    const outTempLoaded = lp ? lp.compressorOutletTemp + waterPenalty * 0.4 : cwIn + 2.5 + waterPenalty * 0.4;
+    const elem1Loaded = lp ? lp.element1OutletTemp : 142 + loadRatio * 31;
+    const elem2InLoaded = lp ? lp.element2InletTemp + waterPenalty * 0.65 : cwIn + 3.5 + waterPenalty * 0.65;
+    const elem2OutLoaded = lp ? lp.element2OutletTemp : 126 + loadRatio * 27;
+    const oilLoaded = lp ? lp.oilTemp : (this.isVsd ? 35 : 38);
+
+    this.sensors.compressorOutletTemp = lerp(this.sensors.compressorOutletTemp, loadRatio > 0 ? outTempLoaded : (sp?.compressorOutletTemp ?? 32.0), 0.3);
     this.sensors.element1OutletTemp = lerp(
       this.sensors.element1OutletTemp,
       loadRatio > 0
-        ? (this.faults.highElem1Temp ? 245 : 142 + loadRatio * 31) + waterPenalty * 0.65
+        ? (this.faults.highElem1Temp ? 245 : elem1Loaded) + waterPenalty * 0.65
         : isRunning
         ? (this.faults.highElem1Temp ? 238 : 92)
-        : (this.faults.highElem1Temp ? 230 : 45.0),
+        : (this.faults.highElem1Temp ? 230 : (sp?.element1OutletTemp ?? 45.0)),
       this.faults.highElem1Temp ? 0.95 : 0.25
     );
-    this.sensors.element2InletTemp = lerp(this.sensors.element2InletTemp, loadRatio > 0 ? cwIn + 3.5 + waterPenalty * 0.65 : 33.0, 0.25);
-    this.sensors.element2OutletTemp = lerp(this.sensors.element2OutletTemp, loadRatio > 0 ? 126 + loadRatio * 27 + waterPenalty * 0.7 : isRunning ? 86 : 44.0, 0.22);
-    this.sensors.oilTemp = lerp(this.sensors.oilTemp, loadRatio > 0 ? (this.isVsd ? 35 : 38) + waterPenalty * 0.85 : 36.0, 0.22);
+    this.sensors.element2InletTemp = lerp(this.sensors.element2InletTemp, loadRatio > 0 ? elem2InLoaded : (sp?.element2InletTemp ?? 33.0), 0.25);
+    this.sensors.element2OutletTemp = lerp(this.sensors.element2OutletTemp, loadRatio > 0 ? elem2OutLoaded + waterPenalty * 0.7 : isRunning ? 86 : (sp?.element2OutletTemp ?? 44.0), 0.22);
+    this.sensors.oilTemp = lerp(this.sensors.oilTemp, loadRatio > 0 ? oilLoaded + waterPenalty * 0.85 : (sp?.oilTemp ?? 36.0), 0.22);
 
-    this.sensors.motorBearingDEndTemp = lerp(this.sensors.motorBearingDEndTemp, loadRatio > 0 ? (this.isVsd ? 70 : 30) : 29, 0.15);
-    this.sensors.motorBearingNDEndTemp = lerp(this.sensors.motorBearingNDEndTemp, loadRatio > 0 ? (this.isVsd ? 61 : 27) : 28, 0.15);
-    const wTarget = loadRatio > 0 ? (this.isVsd ? 117 : 40) : 36;
-    this.sensors.motorTempU = lerp(this.sensors.motorTempU, wTarget - 1, 0.15);
+    this.sensors.motorBearingDEndTemp = lerp(this.sensors.motorBearingDEndTemp, loadRatio > 0 ? (lp?.motorBearingDEndTemp ?? (this.isVsd ? 70 : 30)) : (sp?.motorBearingDEndTemp ?? 29), 0.15);
+    this.sensors.motorBearingNDEndTemp = lerp(this.sensors.motorBearingNDEndTemp, loadRatio > 0 ? (lp?.motorBearingNDEndTemp ?? (this.isVsd ? 61 : 27)) : (sp?.motorBearingNDEndTemp ?? 28), 0.15);
+    const wTarget = loadRatio > 0 ? (lp?.motorTempV ?? (this.isVsd ? 117 : 40)) : (sp?.motorTempV ?? 36);
+    this.sensors.motorTempU = lerp(this.sensors.motorTempU, loadRatio > 0 ? (lp?.motorTempU ?? (wTarget - 1)) : (sp?.motorTempU ?? 36), 0.15);
     this.sensors.motorTempV = lerp(this.sensors.motorTempV, wTarget, 0.15);
-    this.sensors.motorTempW = lerp(this.sensors.motorTempW, wTarget + 1, 0.15);
+    this.sensors.motorTempW = lerp(this.sensors.motorTempW, loadRatio > 0 ? (lp?.motorTempW ?? (wTarget + 1)) : (sp?.motorTempW ?? 36), 0.15);
 
     // Electrical Power & Current
     let targetKw = 0;
@@ -4798,7 +5684,14 @@ class ZR630Simulator {
       targetKw = this.ratedKw * 0.45;
       targetAmps = this.isVsd ? 390 : 640;
     } else if (this.state === COMPRESSOR_STATES.LOADED) {
-      targetKw = this.isVsd ? this.ratedKw * loadRatio : 541.8 + (this.sensors.compressorOutletBar - 8.28) * 14;
+      if (this.isVsd) {
+        const minPct = this.vsdMinPct || 47.6;
+        const frac = Math.max(0, Math.min(1, (this.vsdSpeedPct - minPct) / Math.max(1, 100 - minPct)));
+        targetKw = this.vsdMinKw + frac * (this.ratedKw - this.vsdMinKw);
+      } else {
+        const baseKw = lp?.motorPowerKw ?? this.ratedKw;
+        targetKw = baseKw + (this.sensors.compressorOutletBar - 8.34) * 14;
+      }
       targetAmps = targetKw * 1.51;
     } else if (
       this.state === COMPRESSOR_STATES.UNLOADED ||
@@ -5158,6 +6051,10 @@ class ElektronikonFirmware {
         options: CCM_MODES,
         onSave: (val) => {
           st.ccmIndex = val;
+          if (val !== 2) {
+            this.sim.lanCommandRun = false;
+            this.sim.lanCommandLoad = false;
+          }
           this.sim.autoOperation = val === 2 || this.sim.state !== COMPRESSOR_STATES.STOPPED;
           this.sim.logEvent('CONFIG', `Thay đổi C.C.M. (Control Mode) → ${CCM_MODES[val]}`);
         },
@@ -5494,6 +6391,10 @@ class ElektronikonFirmware {
         options: CCM_MODES,
         onSave: (val) => {
           st.ccmIndex = val;
+          if (val !== 2) {
+            this.sim.lanCommandRun = false;
+            this.sim.lanCommandLoad = false;
+          }
           this.sim.autoOperation = val === 2 || this.sim.state !== COMPRESSOR_STATES.STOPPED;
           this.sim.logEvent('CONFIG', `Thay đổi C.C.M. → ${CCM_MODES[val]}`);
         },
@@ -6851,11 +7752,11 @@ class ElektronikonMk5sTouch {
     this.accumVolumeM3 = 114000;
     this.controllerTempC = 39;
 
-    // Match real WUX511751 Setpoint 1 (8.3 bar) & Setpoint 2 (7.2 bar)
-    this.sim.settings.band1.load = 8.3;
-    this.sim.settings.band1.unload = 8.8; // Indirect Stop = SP1 + 0.5 bar
-    this.sim.settings.band2.load = 7.2;
-    this.sim.settings.band2.unload = 7.5; // Video 3 (05:16): 7.2 / 7.5 / 8.2
+    // Preserve configured Setpoint 1 (8.30 bar) & Setpoint 2 (7.90 bar) from AirnetSystem without overwriting
+    if (!this.sim.settings.band1?.load) this.sim.settings.band1.load = 8.3;
+    if (!this.sim.settings.band1?.unload) this.sim.settings.band1.unload = 8.8;
+    if (!this.sim.settings.band2?.load) this.sim.settings.band2.load = 7.9;
+    if (!this.sim.settings.band2?.unload) this.sim.settings.band2.unload = 8.2;
 
     // Service subtab ('overview' | 'plan' | 'history')
     this.serviceTab = 'overview';
@@ -7253,9 +8154,15 @@ class ElektronikonMk5sTouch {
         if (!this.modal) break;
         if (this.modal.type === 'ccm') {
           st.ccmIndex = this.modal.selected;
+          if (st.ccmIndex !== 2) {
+            this.sim.lanCommandRun = false;
+            this.sim.lanCommandLoad = false;
+          }
           this.sim.autoOperation = st.ccmIndex === 2 || this.sim.state !== COMPRESSOR_STATES.STOPPED;
-          this.sim.logEvent('CONFIG', `Mk 5S Touch: Chuyển chế độ điều khiển → ${CCM_MODES[st.ccmIndex]}`);
-          this.onFeedback(`${this.sim.name}: Đã chuyển sang ${CCM_MODES[st.ccmIndex]}.`);
+          const sp = this.sim.activeBand;
+          const info = st.ccmIndex === 0 ? ` — Setpoint ${st.pressureBandIndex + 1}: ${sp.load.toFixed(2)} bar` : '';
+          this.sim.logEvent('CONFIG', `Mk 5S Touch: Chuyển chế độ điều khiển → ${CCM_MODES[st.ccmIndex]}${info}`);
+          this.onFeedback(`${this.sim.name}: Đã chuyển sang ${CCM_MODES[st.ccmIndex]}${info}.`);
         } else if (this.modal.type === 'lang') {
           st.language = MK5S_LANGS[this.modal.selected] || 'English';
         } else if (this.modal.type === 'sp_used') {
@@ -8486,15 +9393,45 @@ class AirnetSystem {
         canopyStyle: 'beige',
         nodeId: 1,
         isVsd: false,
-        ratedFlowLs: 1477,
-        ratedKw: 541.8,
+        ratedFlowLs: 1476,
+        ratedKw: 546.5,
+        band1: { load: 7.70, unload: 8.20 },
+        band2: { load: 7.60, unload: 8.20 },
         initialState: COMPRESSOR_STATES.LOADED,
-        initialFlowLs: 1477,
-        initialOutletBar: 8.25,
-        runningHours: 93430,
-        loadedHours: 75353,
-        motorStarts: 942,
-        servicePlan: { status: 'Due', nextType: 'I', hoursToService: 581, daysToService: 35 },
+        initialFlowLs: 1476,
+        initialOutletBar: 8.40,
+        runningHours: 86625,
+        loadedHours: 69078,
+        motorStarts: 643,
+        servicePlan: { status: 'Ok', nextType: 'n/a', hoursToService: 1385, daysToService: null },
+        loadedProfile: {
+          intercoolerBar: 2.60,
+          dpAirFilterBar: 0.015,
+          oilPressureBar: 2.38,
+          compressorOutletTemp: 28.0,
+          element1OutletTemp: 181.0,
+          element2InletTemp: 30.0,
+          element2OutletTemp: 153.0,
+          oilTemp: 36.0,
+          coolingWaterInTemp: 27.0,
+          lpCoolingWaterOutTemp: 37.8, // 38 °C display & 10.8 °C LP delta
+          coolingWaterOutTemp: 37.0,
+          motorBearingDEndTemp: 64.0,
+          motorBearingNDEndTemp: 45.0,
+          motorTempU: 85.0,
+          motorTempV: 85.0,
+          motorTempW: 85.0,
+          motorPowerKw: 546.5,
+        },
+        spm: {
+          motorDEnd: { dBc: 6, dBm: 12 },
+          motorNDEnd: { dBc: 7, dBm: 14 },
+          gearbox: { dBc: 30, dBm: 37 },
+          lpDEnd: { dBc: 42, dBm: 49 },
+          lpNDEnd: { dBc: 38, dBm: 47 },
+          hpDEnd: { dBc: 50, dBm: 57 },
+          hpNDEnd: { dBc: 45, dBm: 50 },
+        },
         weeklyStats: {
           volumeKm3: 443, loadedKwh: 45276, unloadedKwh: 31, serJl: 367.78,
           stoppedHrs: 76, runningHrs: 84, loadedHrs: 83, unloadedHrs: 0, usagePct: 52.4, unloadRatioPct: 0.2,
@@ -8504,23 +9441,53 @@ class AirnetSystem {
       new ZR630Simulator({
         id: 'B',
         name: 'Compressor B',
-        serialNumber: 'APFS90226302',
+        serialNumber: 'S90226302',
         machineType: 'Fixed speed compressor',
         description: 'ZR630-10-50 IP55 RD',
         model: 'ZR 630',
         canopyStyle: 'beige',
         nodeId: 2,
         isVsd: false,
-        ratedFlowLs: 1477,
-        ratedKw: 541.8,
-        initialState: COMPRESSOR_STATES.STOPPED, // Standby in LAN — exact match to both photo sets!
+        ratedFlowLs: 1476,
+        ratedKw: 546.5,
+        band1: { load: 7.90, unload: 8.40 },
+        band2: { load: 7.70, unload: 8.60 },
+        initialState: COMPRESSOR_STATES.LOADED, // Running 100% matching latest plant snapshot
         autoOperation: true,
-        initialFlowLs: 0,
-        initialOutletBar: 8.29,
-        runningHours: 96875,
-        loadedHours: 78110,
-        motorStarts: 1018,
-        servicePlan: { status: 'n/a', nextType: 'n/a', hoursToService: null, daysToService: null },
+        initialFlowLs: 1476,
+        initialOutletBar: 8.40,
+        runningHours: 90611,
+        loadedHours: 60774,
+        motorStarts: 774,
+        servicePlan: { status: 'Ok', nextType: 'I', hoursToService: 1396, daysToService: null },
+        loadedProfile: {
+          intercoolerBar: 2.34,
+          dpAirFilterBar: 0.005,
+          oilPressureBar: 2.43,
+          compressorOutletTemp: 29.0,
+          element1OutletTemp: 168.0,
+          element2InletTemp: 30.0,
+          element2OutletTemp: 154.0,
+          oilTemp: 36.0,
+          coolingWaterInTemp: 26.0,
+          lpCoolingWaterOutTemp: 36.8, // 37 °C display & 10.8 °C LP delta
+          coolingWaterOutTemp: 38.0,
+          motorBearingDEndTemp: 59.0,
+          motorBearingNDEndTemp: 43.0,
+          motorTempU: 78.0,
+          motorTempV: 78.0,
+          motorTempW: 78.0,
+          motorPowerKw: 546.5,
+        },
+        spm: {
+          motorDEnd: { dBc: 19, dBm: 29 },
+          motorNDEnd: { dBc: 13, dBm: 26 },
+          gearbox: { dBc: 31, dBm: 49 },
+          lpDEnd: { dBc: 39, dBm: 45 },
+          lpNDEnd: { dBc: 40, dBm: 48 },
+          hpDEnd: { dBc: 51, dBm: 58 },
+          hpNDEnd: { dBc: 46, dBm: 51 },
+        },
         weeklyStats: {
           volumeKm3: 843, loadedKwh: 86096, unloadedKwh: 68, serJl: 367.93,
           stoppedHrs: 0, runningHrs: 159, loadedHrs: 159, unloadedHrs: 0, usagePct: 99.7, unloadRatioPct: 0.1,
@@ -8530,22 +9497,71 @@ class AirnetSystem {
       new ZR630Simulator({
         id: 'C',
         name: 'Compressor C',
-        serialNumber: 'APFS90226303',
+        serialNumber: 'S90226303',
         machineType: 'Fixed speed compressor',
         description: 'ZR630-10-50 IP55 RD',
         model: 'ZR 630',
         canopyStyle: 'beige',
         nodeId: 3,
         isVsd: false,
-        ratedFlowLs: 1477,
-        ratedKw: 541.8,
-        initialState: COMPRESSOR_STATES.LOADED,
-        initialFlowLs: 1477,
-        initialOutletBar: 8.30,
-        runningHours: 96347,
-        loadedHours: 77420,
-        motorStarts: 976,
-        servicePlan: { status: 'Due', nextType: 'C', hoursToService: 1194, daysToService: 72 },
+        ratedFlowLs: 1476,
+        ratedKw: 546.5,
+        band1: { load: 8.00, unload: 8.60 },
+        band2: { load: 7.20, unload: 8.20 },
+        initialState: COMPRESSOR_STATES.STOPPED, // Standby (0.0%) matching latest plant snapshot
+        autoOperation: true,
+        initialFlowLs: 0,
+        initialOutletBar: 8.44,
+        runningHours: 90850,
+        loadedHours: 61378,
+        motorStarts: 971,
+        servicePlan: { status: 'Ok', nextType: 'I', hoursToService: 690, daysToService: null },
+        stoppedProfile: {
+          intercoolerBar: 0.04,
+          dpAirFilterBar: 0.029,
+          oilPressureBar: 0.09,
+          compressorOutletTemp: 27.0,
+          element1OutletTemp: 27.0,
+          element2InletTemp: 26.0,
+          element2OutletTemp: 27.0,
+          oilTemp: 27.0,
+          coolingWaterInTemp: 27.0,
+          lpCoolingWaterOutTemp: 27.0, // 0.0 °C LP delta when stopped
+          coolingWaterOutTemp: 27.0,
+          motorBearingDEndTemp: 27.0,
+          motorBearingNDEndTemp: 29.0,
+          motorTempU: 28.0,
+          motorTempV: 28.0,
+          motorTempW: 28.0,
+        },
+        loadedProfile: {
+          intercoolerBar: 2.45,
+          dpAirFilterBar: 0.029,
+          oilPressureBar: 2.40,
+          compressorOutletTemp: 29.0,
+          element1OutletTemp: 174.0,
+          element2InletTemp: 30.0,
+          element2OutletTemp: 153.0,
+          oilTemp: 36.0,
+          coolingWaterInTemp: 27.0,
+          lpCoolingWaterOutTemp: 37.8,
+          coolingWaterOutTemp: 37.5,
+          motorBearingDEndTemp: 61.0,
+          motorBearingNDEndTemp: 44.0,
+          motorTempU: 81.0,
+          motorTempV: 81.0,
+          motorTempW: 81.0,
+          motorPowerKw: 546.5,
+        },
+        spm: {
+          motorDEnd: { dBc: 0, dBm: 0 },
+          motorNDEnd: { dBc: 0, dBm: 0 },
+          gearbox: { dBc: 0, dBm: 0 },
+          lpDEnd: { dBc: 0, dBm: 3 },
+          lpNDEnd: { dBc: 0, dBm: 0 },
+          hpDEnd: { dBc: 9, dBm: 18 },
+          hpNDEnd: { dBc: 7, dBm: 16 },
+        },
         weeklyStats: {
           volumeKm3: 404, loadedKwh: 41343, unloadedKwh: 13, serJl: 368.71,
           stoppedHrs: 83, runningHrs: 76, loadedHrs: 76, unloadedHrs: 0, usagePct: 47.6, unloadRatioPct: 0.1,
@@ -8562,20 +9578,55 @@ class AirnetSystem {
         canopyStyle: 'grey',
         nodeId: 4,
         isVsd: true,
-        ratedFlowLs: 1791, // 71.9% = 1,288 l/s -> 1,477 + 1,477 + 1,288 = 4,242 l/s (~4,245 l/s!)
-        ratedKw: 678,      // 71.9% = 487.3 kW exact match!
+        ratedFlowLs: 1784, // 47.6% = 849 l/s at Min RPM 808 rpm
+        ratedKw: 678,
         vsdMinRpm: 808,
-        vsdMaxRpm: 1583,
+        vsdMaxRpm: 1573,
+        vsdMinPct: 47.6,
+        vsdMinKw: 333.3,
+        initialVsdPct: 47.6,
+        initialVsdRpm: 808,
+        band1: { load: 8.30, unload: 8.80 },
+        band2: { load: 7.90, unload: 8.20 },
         initialState: COMPRESSOR_STATES.LOADED,
-        initialFlowLs: 1392, // 77.5% matches Photo 5 (4,346 l/s total, 1,879 l/s available!)
-        initialOutletBar: 8.34,
-        runningHours: 18062,
-        loadedHours: 17793,
-        motorStarts: 284,
-        availableHours: 18306,
-        unavailableHours: 12,
-        eStopHours: 9,
-        servicePlan: { status: 'Ok', nextType: 'A', hoursToService: 1938, daysToService: 81 },
+        initialFlowLs: 849,
+        initialOutletBar: 8.47,
+        runningHours: 9059,
+        loadedHours: 8846,
+        motorStarts: 236,
+        availableHours: 9293,
+        unavailableHours: 5,
+        eStopHours: 3,
+        servicePlan: { status: 'Ok', nextType: 'I', hoursToService: 942, daysToService: null },
+        vsdBands: { b0_20: 0.0, b20_40: 0.0, b40_60: 38.0, b60_80: 35.0, b80_100: 27.0 },
+        loadedProfile: {
+          intercoolerBar: 2.44,
+          dpAirFilterBar: 0.001, // -1 mbar
+          oilPressureBar: 2.10,
+          compressorOutletTemp: 27.0,
+          element1OutletTemp: 171.0,
+          element2InletTemp: 27.0,
+          element2OutletTemp: 151.0,
+          oilTemp: 30.0,
+          coolingWaterInTemp: 26.0,
+          lpCoolingWaterOutTemp: 34.0, // 8.0 °C LP delta
+          coolingWaterOutTemp: 32.0,
+          motorBearingDEndTemp: 68.0,
+          motorBearingNDEndTemp: 59.0,
+          motorTempU: 113.0,
+          motorTempV: 113.0,
+          motorTempW: 113.0,
+          motorPowerKw: 333.3,
+        },
+        spm: {
+          motorDEnd: { dBc: 32, dBm: 36 },
+          motorNDEnd: { dBc: 23, dBm: 28 },
+          elem1DEnd: { dBc: 30, dBm: 37 },
+          elem1NDEnd: { dBc: 28, dBm: 37 },
+          elem2DEnd: { dBc: 33, dBm: 37 },
+          elem2NDEnd: { dBc: null, dBm: null },
+          gearbox: { dBc: 8, dBm: 20 },
+        },
         weeklyStats: {
           volumeKm3: 663, loadedKwh: 70169, unloadedKwh: 5, serJl: 381.20,
           stoppedHrs: 0, runningHrs: 159, loadedHrs: 159, unloadedHrs: 0, usagePct: 99.9, unloadRatioPct: 0.1,
@@ -8641,15 +9692,15 @@ class AirnetSystem {
       profile: 'New Profile 3',
       activeProfileId: 'np3',
       pressureBandLabel: 'Band',
-      pressureBar: 8.34,
-      pressureSensor1: 8.33,
-      pressureSensor2: 8.36,
+      pressureBar: 8.40,
+      pressureSensor1: 8.39,
+      pressureSensor2: 8.41,
       targetPressureBar: 8.30,
       bandLowBar: 7.80,
       bandHighBar: 8.60,
       bandState: 'NORMAL',
       fallbackActive: false,
-      plantDemandLs: 4346, // Exact Photo 5: 4,346 l/s total, 1,879 l/s available!
+      plantDemandLs: 3801, // Exact live balance: Comp A (1,476) + Comp B (1,476) + Comp C (0) + Comp D (849) = 3,801 l/s!
       coolingWaterInC: 28.5,
       autoDispatch: true,
       dispatchPolicy: 'equal_wear', // 'equal_wear' | 'energy_saving' | 'forced_sequence' | 'local' | 'central_stop'
@@ -8683,12 +9734,11 @@ class AirnetSystem {
       { id: 'np4', name: 'New Profile 4', group: '1 group', strategy: 'Forced Sequence', active: false },
     ];
 
-    // Exact Optimizer 4.0 Rules — Baseload and Standby compressors (Photo 2)
-    // A: Optimized, B: Standby, C: Optimized, D: Optimized
+    // Rules: A: Optimized, B: Optimized, C: Standby (0.0% stopped), D: Optimized
     this.compressorRules = {
       A: 'Optimized',
-      B: 'Standby',
-      C: 'Optimized',
+      B: 'Optimized',
+      C: 'Standby',
       D: 'Optimized',
     };
     this.spareCapacity = {
@@ -9046,9 +10096,13 @@ class AirnetSystem {
       this.airnet.dispatchPolicy = 'local';
       this.airnet.autoDispatch = false;
       this.compressors.forEach((c) => {
-        if (c.integrated) c.settings.ccmIndex = 0; // Local Control regulation
+        if (c.integrated) {
+          c.settings.ccmIndex = 0; // Local Control regulation on each compressor's own band
+          c.lanCommandRun = false;
+          c.lanCommandLoad = false;
+        }
       });
-      this.onFeedback('Local Control: Chuyển các máy sang vận hành độc lập theo áp suất cục bộ.');
+      this.onFeedback('Local Control: Mỗi máy nén khí tự vận hành theo dải áp suất cài đặt riêng.');
     } else {
       this.airnet.fallbackActive = false;
       this.airnet.autoDispatch = true;
@@ -9378,17 +10432,20 @@ class AirnetSystem {
     const vsdUnit = this.compressors.find((c) => c.isVsd);
     let vsdTargetPct = 71.9;
     if (vsdUnit) {
-      // Per Optimizer 4.0 Manual: if VSD is designated as Baseload, speed optimization is bypassed (runs 100% Max RPM)
-      if (this.compressorRules[vsdUnit.id] === 'Baseload' && vsdUnit.ccm === 'LAN Control' && !this.airnet.fallbackActive) {
+      const isVsdLan =
+        vsdUnit.ccm === 'LAN Control' &&
+        vsdUnit.integrated &&
+        !this.airnet.fallbackActive &&
+        this.airnet.dispatchPolicy !== 'local';
+      // Per Optimizer 4.0 Manual: if VSD is designated as Baseload in LAN, speed optimization is bypassed (100% Max RPM)
+      if (this.compressorRules[vsdUnit.id] === 'Baseload' && isVsdLan) {
         vsdTargetPct = 100;
       } else {
-        // Modulate toward active AIRNET Setpoint (or local regulation setpoint 1 when in Local Control)
-        const targetSp = vsdUnit.ccm === 'LAN Control' && !this.airnet.fallbackActive
-          ? this.activeBand.setpoint
-          : vsdUnit.activeBand.load;
+        // Modulate toward active AIRNET Setpoint (LAN) or this VSD's own Regulation Setpoint 1/2 (Local / Isolated)
+        const targetSp = isVsdLan ? this.activeBand.setpoint : vsdUnit.activeBand.load;
         const pressureErr = targetSp - this.airnet.pressureBar;
         const neededFlow = Math.max(0, this.airnet.plantDemandLs - fixedFlowLs) + pressureErr * 1050;
-        const minPct = (vsdUnit.vsdMinRpm / vsdUnit.vsdMaxRpm) * 100;
+        const minPct = vsdUnit.vsdMinPct || 47.6;
         vsdTargetPct = Math.max(minPct, Math.min(100, (neededFlow / vsdUnit.ratedFlowLs) * 100));
       }
     }
@@ -9673,7 +10730,7 @@ function renderRoomView(sys, metrics, uiState) {
             <div class="mp-row"><span>Running hours</span><strong class="mono">${c.counters.runningHours.toLocaleString('en-US')} h</strong></div>
             <div class="mp-row"><span>Loaded hours</span><strong class="mono">${c.counters.loadedHours.toLocaleString('en-US')} h</strong></div>
             <div class="mp-row"><span>Motor starts</span><strong class="mono">${c.counters.motorStarts.toLocaleString('en-US')}</strong></div>
-            <div class="mp-row"><span>RH to next service</span><strong class="mono">${c.servicePlan.hoursToService !== null ? c.servicePlan.hoursToService + ' h' : 'n/a'}</strong></div>
+            <div class="mp-row"><span>RH to next service</span><strong class="mono">${c.servicePlan.hoursToService !== null ? c.servicePlan.hoursToService.toLocaleString('en-US') + ' h' : 'n/a'}</strong></div>
           </div>
         </div>
         <div class="rm-col">
@@ -10336,7 +11393,7 @@ function renderSettingsView(sys, uiState) {
           : `<div class="profile-active-note">
               ${
                 sys.airnet.dispatchPolicy === 'equal_wear'
-                  ? '<b>Equal Wear (New Profile 3):</b> Gọi máy có tổng giờ chạy thấp nhất trước (A: 93,430h → C: 96,347h), xả tải máy giờ chạy cao nhất trước để cân bằng chu kỳ bảo dưỡng.'
+                  ? '<b>Equal Wear (New Profile 3):</b> Gọi máy có tổng giờ chạy thấp nhất trước (A: 86,625h → B: 90,611h → C: 90,850h), xả tải máy giờ chạy cao nhất trước để cân bằng chu kỳ bảo dưỡng.'
                   : sys.airnet.dispatchPolicy === 'energy_saving'
                   ? '<b>Energy Saving:</b> Ưu tiên tối ưu năng lượng (SER thấp nhất) — luôn dùng VSD (Comp D) điều tốc bám sát Setpoint và tránh chạy không tải.'
                   : sys.airnet.dispatchPolicy === 'local'
@@ -10716,7 +11773,14 @@ function renderIndividualDock() {
   const badge = c.getOperationalBadge();
 
   document.getElementById('sel-name').textContent = c.name;
-  document.getElementById('sel-model').textContent = `${c.model} • ${isMk5s ? 'Mk 5S Touch' : 'Mk IV'} • Node ${c.settings.nodeId} • ${c.ccm}`;
+  const bnd = c.activeBand;
+  const bandHint =
+    c.ccm === 'Local Control' || !c.integrated
+      ? c.isVsd
+        ? ` • SP${c.settings.pressureBandIndex + 1}: ${bnd.load.toFixed(2)} bar`
+        : ` • B${c.settings.pressureBandIndex + 1}: ${bnd.load.toFixed(2)}–${bnd.unload.toFixed(2)} bar`
+      : '';
+  document.getElementById('sel-model').textContent = `${c.model} • ${isMk5s ? 'Mk 5S Touch' : 'Mk IV'} • Node ${c.settings.nodeId} • ${c.ccm}${bandHint}`;
   const pill = document.getElementById('sel-state-pill');
   pill.textContent = badge.label;
   pill.className = `state-pill st-${badge.key}`;
@@ -10953,20 +12017,31 @@ function layoutKeypadTraces() {
   const down = document.getElementById('hw-down');
   if (!face || !svg || !lcd || !f1 || !f2 || !f3 || !up || !split || !down) return;
 
-  const fr = face.getBoundingClientRect();
-  if (fr.width === 0 || fr.height === 0) return;
+  const fw = face.clientWidth;
+  const fh = face.clientHeight;
+  if (fw === 0 || fh === 0) return;
 
+  // Use transform-invariant local offset coordinates so SVG traces stay exact even under CSS rotate(90deg)
   const rel = (el) => {
-    const r = el.getBoundingClientRect();
+    let x = 0;
+    let y = 0;
+    let cur = el;
+    while (cur && cur !== face) {
+      x += cur.offsetLeft;
+      y += cur.offsetTop;
+      cur = cur.offsetParent;
+    }
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
     return {
-      left: r.left - fr.left,
-      right: r.right - fr.left,
-      top: r.top - fr.top,
-      bottom: r.bottom - fr.top,
-      cx: r.left - fr.left + r.width / 2,
-      cy: r.top - fr.top + r.height / 2,
-      w: r.width,
-      h: r.height,
+      left: x,
+      right: x + w,
+      top: y,
+      bottom: y + h,
+      cx: x + w / 2,
+      cy: y + h / 2,
+      w,
+      h,
     };
   };
 
@@ -10984,9 +12059,9 @@ function layoutKeypadTraces() {
   const midY = rLcd.bottom + (rF1.top - rLcd.bottom) * 0.48;
   const trunkX = rLcd.right + (rSplit.left - rLcd.right) * 0.44;
   const lcdMidY = rSplit.cy;
-  const sw = Math.max(1.25, fr.width * 0.0036).toFixed(2);
+  const sw = Math.max(1.25, fw * 0.0036).toFixed(2);
 
-  svg.setAttribute('viewBox', `0 0 ${fr.width} ${fr.height}`);
+  svg.setAttribute('viewBox', `0 0 ${fw} ${fh}`);
   svg.innerHTML = `
     <polyline points="${tapF1X},${rLcd.bottom} ${tapF1X},${midY} ${rF1.cx},${midY} ${rF1.cx},${rF1.top}" fill="none" stroke="#365799" stroke-width="${sw}" />
     <line x1="${tapF2X}" y1="${rLcd.bottom}" x2="${rF2.cx}" y2="${rF2.top}" stroke="#365799" stroke-width="${sw}" />
@@ -11492,6 +12567,53 @@ document.getElementById('btn-sound').addEventListener('click', (e) => {
   document.getElementById('sound-icon').textContent = sound.enabled ? '🔊' : '🔇';
 });
 
+// Mobile Rotate / Full-System Landscape Toggle (works even when phone rotation lock is ON)
+const rotateBtn = document.getElementById('btn-rotate-view');
+function syncRotateButton() {
+  if (!rotateBtn) return;
+  const isForced = document.body.classList.contains('force-landscape');
+  rotateBtn.classList.toggle('active', isForced);
+  rotateBtn.textContent = isForced ? '↺ Dọc' : '↻ Xoay';
+}
+
+function scheduleTraceRelayout() {
+  requestAnimationFrame(layoutKeypadTraces);
+  setTimeout(layoutKeypadTraces, 120);
+  setTimeout(layoutKeypadTraces, 340);
+}
+
+if (rotateBtn) {
+  rotateBtn.addEventListener('click', () => {
+    sound.play(1750, 0.025);
+    if (window.innerWidth > window.innerHeight && !document.body.classList.contains('force-landscape')) {
+      showToast('Màn hình đã ở chế độ ngang hiển thị toàn bộ hệ thống.');
+      scheduleTraceRelayout();
+      return;
+    }
+    const nextForced = !document.body.classList.contains('force-landscape');
+    document.body.classList.toggle('force-landscape', nextForced);
+    syncRotateButton();
+    if (nextForced && currentLayout === 'focus-elektronikon') {
+      setLayoutMode('split-real');
+    }
+    showToast(
+      nextForced
+        ? 'Đã xoay ngang toàn hệ thống (AIRNET 1 + Mặt Compressor). Nhấn "↺ Dọc" để trở lại.'
+        : 'Đã trở về chế độ màn hình dọc.'
+    );
+    scheduleTraceRelayout();
+  });
+}
+
+function handleViewportOrientation() {
+  // Never double-rotate when the user physically rotates their phone into real landscape
+  if (window.innerWidth > window.innerHeight && document.body.classList.contains('force-landscape')) {
+    document.body.classList.remove('force-landscape');
+    syncRotateButton();
+  }
+  scheduleTraceRelayout();
+}
+
 // Utility tray buttons below Elektronikon cabinet
 document.getElementById('btn-unit-lan-start').addEventListener('click', () => {
   const c = sys.selectedCompressor;
@@ -11509,8 +12631,19 @@ document.getElementById('btn-unit-lan-stop').addEventListener('click', () => {
 document.getElementById('btn-unit-toggle-ccm').addEventListener('click', () => {
   const c = sys.selectedCompressor;
   c.settings.ccmIndex = c.settings.ccmIndex === 2 ? 0 : 2;
-  c.logEvent('CONFIG', `Đổi C.C.M. → ${c.ccm}`);
-  showToast(`${c.name}: Đã chuyển C.C.M. sang ${c.ccm}.`);
+  if (c.settings.ccmIndex !== 2) {
+    c.lanCommandRun = false;
+    c.lanCommandLoad = false;
+  }
+  const b = c.activeBand;
+  const localNote =
+    c.settings.ccmIndex === 0
+      ? c.isVsd
+        ? ` (theo Setpoint ${c.settings.pressureBandIndex + 1}: ${b.load.toFixed(2)} bar)`
+        : ` (theo Band ${c.settings.pressureBandIndex + 1}: ${b.load.toFixed(2)}–${b.unload.toFixed(2)} bar)`
+      : '';
+  c.logEvent('CONFIG', `Đổi C.C.M. → ${c.ccm}${localNote}`);
+  showToast(`${c.name}: Đã chuyển C.C.M. sang ${c.ccm}${localNote}.`);
   sys.emit();
 });
 
@@ -11788,8 +12921,9 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-window.addEventListener('resize', layoutKeypadTraces);
-window.addEventListener('load', layoutKeypadTraces);
+window.addEventListener('resize', handleViewportOrientation);
+window.addEventListener('orientationchange', handleViewportOrientation);
+window.addEventListener('load', scheduleTraceRelayout);
 if (typeof ResizeObserver !== 'undefined') {
   const faceEl = document.querySelector('.keypad-face');
   if (faceEl) {
