@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Atlas Copco AIRNET 1 (Optimizer 4.0) &amp; Elektronikon® ZR 630 / ZR 700 VSD (Offline)</title>
 
 
@@ -250,7 +250,7 @@ body {
 }
 
 .workspace.layout-focus-elektronikon {
-  grid-template-columns: minmax(640px, 840px);
+  grid-template-columns: minmax(0, 840px);
   justify-content: center;
 }
 
@@ -796,9 +796,10 @@ body {
     inset 0 -2px 5px rgba(0, 0, 0, 0.65);
 }
 
-/* Cream Membrane Keypad Plate */
+/* Cream Membrane Keypad Plate (Fluid cqi Container — Pixel-Perfect Match to Real ZR 630 Photo at ANY Viewport!) */
 .keypad-face {
   position: relative;
+  container-type: inline-size;
   background: linear-gradient(175deg, #e7e2d5 0%, #dcd6c7 52%, #d1cabe 100%);
   border-radius: 5px;
   width: 100%;
@@ -814,21 +815,22 @@ body {
   left: 0;
   right: 0;
   text-align: center;
-  font-size: clamp(16px, 2vw, 25px);
+  font-size: 4.1cqi;
   font-weight: 400;
   letter-spacing: 0.02em;
   color: #252422;
+  line-height: 1.1;
 }
 
 .elektronikon-title sup { font-size: 0.45em; vertical-align: super; }
 
 .keypad-unit-mark {
   position: absolute;
-  right: 22%;
-  bottom: 24%;
+  right: 21%;
+  bottom: 22%;
   font-family: Georgia, serif;
   font-style: italic;
-  font-size: 20px;
+  font-size: 3.6cqi;
   color: rgba(65, 58, 46, 0.34);
   pointer-events: none;
 }
@@ -843,11 +845,11 @@ body {
 
 .left-controls {
   position: absolute;
-  left: 4.4%;
-  top: 29.5%;
+  left: 4.5%;
+  top: 28.5%;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 4.4cqi;
   align-items: center;
 }
 
@@ -859,30 +861,32 @@ body {
   justify-content: center;
   transition: transform 0.07s ease, filter 0.12s ease;
   outline: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .hw-btn:active,
 .hw-btn.pressed { transform: translateY(1.5px) scale(0.95); }
 
 .btn-start {
-  width: 38px;
-  height: 38px;
+  width: 7.4cqi;
+  height: 7.4cqi;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fbf9f2 0%, #eae4d5 70%, #cfc8b6 100%);
-  box-shadow: 0 3px 5px rgba(55, 48, 36, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0.5cqi 0.9cqi rgba(55, 48, 36, 0.36), inset 0 0.35cqi 0.5cqi rgba(255, 255, 255, 0.9);
 }
 
-.start-bar { width: 3.2px; height: 16px; background: #1b1b19; border-radius: 1px; }
+.start-bar { width: 0.65cqi; height: 3.1cqi; background: #1b1b19; border-radius: 0.2cqi; }
 
 .btn-stop {
-  width: 38px;
-  height: 38px;
+  width: 7.4cqi;
+  height: 7.4cqi;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #41413f 0%, #242422 68%, #151513 100%);
-  box-shadow: 0 3px 5px rgba(30, 26, 20, 0.45);
+  box-shadow: 0 0.5cqi 0.9cqi rgba(30, 26, 20, 0.45);
 }
 
-.stop-ring { width: 17px; height: 17px; border-radius: 50%; border: 2.2px solid #ebe6da; }
+.stop-ring { width: 3.3cqi; height: 3.3cqi; border-radius: 50%; border: 0.44cqi solid #ebe6da; }
 
 .lcd-bezel {
   position: absolute;
@@ -891,8 +895,8 @@ body {
   width: 64.2%;
   height: 26.8%;
   background: #2f4109;
-  padding: 2.5px;
-  border-radius: 3px;
+  padding: 0.45cqi;
+  border-radius: 0.55cqi;
   box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.65), 0 1px 1px rgba(255, 255, 255, 0.7);
 }
 
@@ -909,7 +913,7 @@ body {
   overflow: hidden;
   display: flex;
   align-items: center;
-  padding: 5px 8px;
+  padding: 1.5cqi 2.2cqi;
 }
 
 .lcd-screen.power-off { background: linear-gradient(155deg, #4b5539 0%, #3d462e 100%); }
@@ -931,21 +935,97 @@ body {
 }
 
 .lcd-line {
-  font-family: 'Share Tech Mono', 'Consolas', monospace;
-  font-size: clamp(9px, 4.25cqi, 21px);
-  line-height: 1.15;
-  letter-spacing: 0.025em;
-  color: #263506;
-  text-shadow: 0.4px 0.7px 0 rgba(48, 70, 5, 0.25);
+  font-family: 'Consolas', 'Courier New', 'Liberation Mono', monospace;
+  font-size: clamp(7.5px, 3.75cqi, 19px);
+  line-height: 1.12;
+  letter-spacing: 0.015em;
+  color: #243305;
+  text-shadow: 0.3px 0.6px 0 rgba(48, 70, 5, 0.24);
   white-space: pre;
-  font-weight: 500;
+  font-weight: 600;
 }
 
+.lcd-line.lcd-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1.4ch;
+  align-items: baseline;
+  column-gap: 1.8ch;
+  width: 100%;
+}
+
+.lcd-lbl {
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: pre;
+}
+
+.lcd-val {
+  text-align: right;
+  white-space: pre;
+}
+
+.lcd-glyph {
+  text-align: right;
+  white-space: pre;
+  font-weight: 700;
+}
+
+.lcd-line.lcd-softkeys {
+  position: relative;
+  width: 100%;
+  height: 1.18em;
+}
+
+.lcd-sk-f1 {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: pre;
+}
+
+.lcd-sk-f2 {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: pre;
+}
+
+.lcd-sk-f3 {
+  position: absolute;
+  left: 79%;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: pre;
+}
+
+.lcd-sk-star-l {
+  position: absolute;
+  left: 32%;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: pre;
+}
+
+.lcd-sk-star-r {
+  position: absolute;
+  left: 65%;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: pre;
+}
+
+.lcd-line.lcd-fullblock {
+  overflow: hidden;
+  letter-spacing: 0;
+}
+
+/* Soft Keys F1 / F2 / F3 — Centered Directly Beneath LCD (center = 48.1%) */
 .fn-controls {
   position: absolute;
-  left: 33.4%;
-  top: 56.5%;
-  width: 29.2%;
+  left: 32.5%;
+  top: 56%;
+  width: 31.2%;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -953,50 +1033,49 @@ body {
 
 .btn-blue {
   background: radial-gradient(circle at 35% 28%, #5277be 0%, #3a5c9e 68%, #2b477e 100%);
-  box-shadow: 0 3px 5px rgba(34, 42, 62, 0.4), inset 0 1px 2px rgba(190, 215, 255, 0.45);
+  box-shadow: 0 0.5cqi 0.9cqi rgba(34, 42, 62, 0.4), inset 0 0.2cqi 0.4cqi rgba(190, 215, 255, 0.45);
 }
 
 .btn-blue:hover { filter: brightness(1.09); }
 
 .btn-fn {
-  width: 38px;
-  height: 38px;
+  width: 7.4cqi;
+  height: 7.4cqi;
   border-radius: 50%;
-  font-size: 14px;
+  font-size: 2.75cqi;
   font-weight: 700;
   color: #191d26;
 }
 
 .right-controls {
   position: absolute;
-  right: 5.5%;
-  top: 17%;
+  right: 4.8%;
+  top: 15.8%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2.2cqi;
   align-items: center;
 }
 
-.btn-nav { width: 38px; height: 38px; border-radius: 50%; }
+.btn-nav {
+  width: 7.4cqi;
+  height: 7.4cqi;
+  border-radius: 50%;
+}
+
+.btn-nav svg {
+  width: 3.9cqi;
+  height: 3.9cqi;
+}
 
 .btn-split-wrap {
-  width: 38px;
-  height: 38px;
+  width: 7.4cqi;
+  height: 7.4cqi;
   border-radius: 50%;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 3px 5px rgba(30, 34, 45, 0.45);
-}
-
-.workspace.layout-focus-elektronikon .btn-start,
-.workspace.layout-focus-elektronikon .btn-stop,
-.workspace.layout-focus-elektronikon .btn-fn,
-.workspace.layout-focus-elektronikon .btn-nav,
-.workspace.layout-focus-elektronikon .btn-split-wrap {
-  width: 46px;
-  height: 46px;
-  font-size: 16px;
+  box-shadow: 0 0.5cqi 0.9cqi rgba(30, 34, 45, 0.45);
 }
 
 .hw-btn-half {
@@ -1008,6 +1087,13 @@ body {
   align-items: center;
   justify-content: center;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.hw-btn-half svg {
+  width: 3.9cqi;
+  height: 2.1cqi;
 }
 
 .hw-btn-half.half-top {
@@ -1018,24 +1104,25 @@ body {
 .hw-btn-half.half-bottom { background: linear-gradient(180deg, #323338 0%, #1d1e21 100%); }
 .hw-btn-half:hover { filter: brightness(1.16); }
 
+/* 3 Status LEDs — Exact Same left/width as F1/F2/F3 so every LED sits Dead-Center underneath its F-button! */
 .led-row {
   position: absolute;
-  left: 34.4%;
+  left: 32.5%;
   top: 72%;
-  width: 27.2%;
+  width: 31.2%;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
 .led-unit {
-  width: 34px;
-  height: 58px;
+  width: 7.4cqi;
+  height: 11.2cqi;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
-  border-radius: 17px;
+  border-radius: 3.7cqi;
 }
 
 .led-unit.alarm-pill {
@@ -1044,22 +1131,27 @@ body {
 }
 
 .led {
-  width: 12px;
-  height: 12px;
+  width: 2.35cqi;
+  height: 2.35cqi;
   border-radius: 50%;
-  border: 1.5px solid rgba(35, 35, 32, 0.65);
+  border: 0.28cqi solid rgba(35, 35, 32, 0.65);
+}
+
+.led-icon {
+  width: 4.5cqi;
+  height: 4.5cqi;
 }
 
 .led-green.off { background: radial-gradient(circle at 35% 30%, #4d6245 0%, #243320 100%); }
 .led-green.on {
   background: radial-gradient(circle at 35% 30%, #e8ffcb 0%, #64f028 45%, #22a814 100%);
-  box-shadow: 0 0 10px 3px rgba(96, 245, 50, 0.72);
+  box-shadow: 0 0 1.6cqi 0.45cqi rgba(96, 245, 50, 0.72);
 }
 
 .led-red.off { background: radial-gradient(circle at 35% 30%, #7d6840 0%, #3d3320 100%); }
 .led-red.on {
   background: radial-gradient(circle at 35% 30%, #ffd7c2 0%, #ff4422 45%, #b81506 100%);
-  box-shadow: 0 0 10px 3px rgba(255, 56, 30, 0.8);
+  box-shadow: 0 0 1.6cqi 0.45cqi rgba(255, 56, 30, 0.8);
 }
 
 .led-red.blink-fast { animation: led-blink 0.45s steps(2, start) infinite; }
@@ -1067,7 +1159,7 @@ body {
 @keyframes led-blink {
   0%, 100% {
     background: radial-gradient(circle at 35% 30%, #ffd7c2 0%, #ff3b1c 45%, #b81506 100%);
-    box-shadow: 0 0 12px 4px rgba(255, 45, 20, 0.9);
+    box-shadow: 0 0 1.8cqi 0.6cqi rgba(255, 45, 20, 0.9);
   }
   50% {
     background: radial-gradient(circle at 35% 30%, #7d6840 0%, #3d3320 100%);
@@ -1077,7 +1169,7 @@ body {
 
 .keypad-footer {
   position: absolute;
-  bottom: 4%;
+  bottom: 3.8%;
   left: 4.2%;
   right: 4.2%;
   display: flex;
@@ -1085,10 +1177,10 @@ body {
   align-items: flex-end;
 }
 
-.ac-url { font-size: 10px; font-weight: 700; color: #1f1f1d; }
-.ac-logo { display: flex; flex-direction: column; gap: 1.5px; }
-.ac-bar { height: 3.5px; background: #1d1e1c; }
-.ac-wordmark { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 12px; color: #1d1e1c; line-height: 1.05; }
+.ac-url { font-size: 1.85cqi; font-weight: 700; color: #1f1f1d; }
+.ac-logo { display: flex; flex-direction: column; gap: 0.25cqi; }
+.ac-bar { height: 0.6cqi; background: #1d1e1c; }
+.ac-wordmark { font-family: Georgia, serif; font-style: italic; font-weight: 700; font-size: 2.25cqi; color: #1d1e1c; line-height: 1.05; }
 
 /* Centered 3D Physical Emergency Stop below Bezel (Exact match to Photo 6!) */
 .estop-center-mount {
@@ -2657,6 +2749,457 @@ body {
 }
 .mk5s-dot.active { background: #ffffff; }
 
+/* ==================== MOBILE PHONE & TABLET RESPONSIVE OPTIMIZATION ==================== */
+@media (max-width: 1020px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 10px;
+    gap: 12px;
+  }
+  .workspace.layout-focus-elektronikon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .airnet-station,
+  .compressor-station {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .topbar-brand {
+    flex: 1 1 100%;
+    justify-content: space-between;
+  }
+  .topbar h1 {
+    font-size: 11px;
+  }
+  .mode-switcher {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+  }
+  .mode-btn {
+    padding: 6px 4px;
+    font-size: 10px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .topbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .top-demand-inline {
+    flex: 1;
+    justify-content: space-between;
+    padding: 4px 8px;
+  }
+  .top-demand-inline input[type='range'] {
+    flex: 1;
+    min-width: 60px;
+    max-width: 160px;
+  }
+
+  /* Compact Mini Strip in Focus Mode */
+  .mini-airnet-strip {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .mini-strip-left {
+    gap: 6px;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .mini-kpi {
+    font-size: 10.5px;
+  }
+  .mini-strip-units {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+  }
+  .strip-unit-btn {
+    justify-content: center;
+    padding: 5px 6px;
+    font-size: 10.5px;
+  }
+
+  /* Optimizer 4.0 Hardware Shell on Tablet/Phone */
+  .optimizer-housing {
+    padding: 6px 7px 9px;
+    border-radius: 10px;
+  }
+  .housing-brand {
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+  .optimizer-bezel {
+    padding: 5px;
+  }
+  .opt-nav {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .opt-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .opt-tab {
+    padding: 7px 8px;
+    font-size: 9px;
+    flex-shrink: 0;
+  }
+  .opt-nav-right {
+    flex-shrink: 0;
+  }
+  .opt-screen {
+    min-height: 0;
+  }
+
+  /* AIRNET Topology: unobstructed SVG on top + clean Flow/Pressure HUD underneath */
+  .airnet-stage {
+    min-height: 0;
+    flex-direction: column;
+    padding: 36px 6px 8px;
+    gap: 8px;
+  }
+  .airnet-overlay-top {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+  }
+  .airnet-box-tag {
+    padding: 4px 12px;
+    font-size: 10.5px;
+  }
+  .airnet-zoom-col {
+    flex-direction: row;
+    gap: 5px;
+  }
+  .zoom-btn {
+    width: 26px;
+    height: 26px;
+    font-size: 14px;
+  }
+  .airnet-svg {
+    width: 100%;
+    height: auto;
+    max-height: none;
+    aspect-ratio: 920 / 490;
+  }
+  .airnet-hud {
+    position: static;
+    width: 100%;
+    justify-content: space-between;
+    padding: 8px 10px;
+    gap: 10px;
+  }
+  .hud-flow {
+    flex: 1;
+    min-width: 0;
+  }
+  .hud-pressure .ring-gauge svg {
+    width: 74px;
+    height: 74px;
+  }
+  .ring-value strong {
+    font-size: 15px;
+  }
+
+  /* Room View & Settings: Stack Sidebar on Top -> Full-Width Detail Below */
+  .rm-layout {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .rm-sidebar {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .rm-list {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 4px;
+    padding: 4px;
+  }
+  .rm-item {
+    flex: 0 0 148px;
+    border-bottom: none;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 5px;
+  }
+  .set-nav-sub,
+  .set-nav-main {
+    padding: 8px 10px;
+    font-size: 10.5px;
+  }
+  .rm-detail-cols,
+  .rm-airnet-grid,
+  .en-charts-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rm-meta-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rm-airnet-head {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rule-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .fseq-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .usage-bars-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .set-detail {
+    padding: 10px 8px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .band-table {
+    min-width: 470px;
+  }
+  .ev-table-wrap,
+  .maint-body,
+  .en-body {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .opt-login-card {
+    width: calc(100% - 20px);
+    max-width: 320px;
+    padding: 14px 14px;
+  }
+  .login-row {
+    grid-template-columns: 70px 1fr;
+  }
+
+  /* Right Station: Unit Switcher + Physical Cabinet */
+  .unit-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .unit-selector-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .unit-tab {
+    justify-content: center;
+    padding: 7px 4px;
+    font-size: 11px;
+  }
+  .dock-mode-pills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .dock-pill {
+    text-align: center;
+    padding: 6px 6px;
+  }
+
+  .zr-cabinet-real {
+    padding: 14px 10px 16px;
+    border-radius: 12px;
+  }
+  .elektronikon-bezel {
+    padding: 10px 10px;
+  }
+  .estop-center-mount {
+    margin-top: 14px;
+  }
+  .estop-btn-real {
+    width: 78px;
+    height: 78px;
+  }
+  .estop-cap {
+    width: 58px;
+    height: 58px;
+  }
+  .estop-cast-shadow {
+    bottom: -10px;
+    left: 12px;
+    width: 54px;
+    height: 22px;
+  }
+
+  /* Utility Tray & Fleet Startup on Mobile */
+  .tray-unit-line {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .sel-quick-btns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+  }
+  .sel-quick-btns .q-btn {
+    padding: 7px 4px;
+    text-align: center;
+    font-size: 10.5px;
+  }
+  .preset-mini-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 3px;
+  }
+  .preset-mini-row .tray-lbl,
+  .preset-mini-row .chip-btn {
+    flex-shrink: 0;
+  }
+  .chip-btn {
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+  .fault-strip {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .startup-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .action-btn {
+    padding: 9px 8px;
+    font-size: 11px;
+    text-align: center;
+  }
+  .fleet-row-top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .fleet-metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .toast {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    max-width: none;
+    font-size: 12px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .workspace {
+    padding: 6px;
+    gap: 8px;
+  }
+  .topbar-brand h1 {
+    font-size: 10.5px;
+  }
+  .mode-btn {
+    font-size: 9.5px;
+    padding: 6px 2px;
+  }
+  .zr-cabinet-real {
+    padding: 10px 7px 14px;
+  }
+  .elektronikon-bezel {
+    padding: 7px 7px;
+  }
+  .lcd-line {
+    font-size: clamp(7px, 3.65cqi, 15px);
+  }
+  .airnet-hud {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .hud-pressure {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Comp D (ZR 700 VSD — Elektronikon® Mk 5S Touch) Compact Mobile Fit */
+  .mk5s-housing {
+    padding: 8px 7px 8px;
+  }
+  .mk5s-glass-bezel {
+    padding: 8px 6px;
+    border-radius: 9px;
+  }
+  .mk5s-hardware {
+    grid-template-columns: 36px minmax(0, 1fr) 24px;
+    gap: 6px;
+  }
+  .mk5s-btn-pill {
+    padding: 4px 3px;
+    gap: 10px;
+  }
+  .mk5s-hw-btn {
+    width: 24px;
+    height: 24px;
+  }
+  .mk5s-i-bar {
+    height: 11px;
+  }
+  .mk5s-o-ring {
+    width: 14px;
+    height: 14px;
+  }
+  .mk5s-right-leds {
+    gap: 12px;
+  }
+  .mk5s-gicon svg {
+    width: 17px;
+    height: 17px;
+  }
+  .mk5s-touch-viewport {
+    height: 208px;
+  }
+  .mk5s-top-title {
+    font-size: 11px;
+  }
+  .mk5s-rail-left {
+    width: 24px;
+  }
+  .mk5s-rail-btn {
+    width: 21px;
+    height: 22px;
+    font-size: 11.5px;
+  }
+  .mk5s-main-wrap {
+    grid-template-columns: minmax(0, 1fr) 36px;
+    gap: 3px;
+    padding: 3px;
+  }
+  .mk5s-press-val {
+    font-size: 17px;
+  }
+  .mk5s-press-lbl {
+    font-size: 9.5px;
+  }
+  .mk5s-stat-card strong {
+    font-size: 11px;
+  }
+  .mk5s-swipe-hint {
+    font-size: 8.5px;
+  }
+  .mk5s-brand-emboss {
+    font-size: 9.5px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2943,18 +3486,18 @@ body {
 
               <!-- Right Navigation: Up, Split Enter/Back, Down -->
               <div class="right-controls">
-                <button id="hw-up" class="hw-btn btn-blue btn-nav" title="Lên / Tăng giá trị [↑]" aria-label="Up">
+                <button id="hw-up" class="hw-btn btn-blue btn-nav" title="Cuộn lên / Tăng giá trị [↑] — Giữ 3s tại Mainscreen để mở nhanh C.C.M. (LAN/Local)" aria-label="Up">
                   <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 4l-6 7h4v9h4v-9h4z" fill="#1e2229" /></svg>
                 </button>
-                <div class="btn-split-wrap" role="group" aria-label="Enter and Back">
-                  <button id="hw-enter" class="hw-btn-half half-top" title="Chọn / Vào menu (→) [Enter]">
+                <div class="btn-split-wrap" role="group" aria-label="Tabulator Enter and Escape">
+                  <button id="hw-enter" class="hw-btn-half half-top" title="Phím lập bảng / Chọn mục (→) [Enter]">
                     <svg viewBox="0 0 24 12" width="21" height="11"><path d="M4 5h10V2.5L20 6l-6 3.5V7H4z" fill="#1a1d24" /></svg>
                   </button>
-                  <button id="hw-back" class="hw-btn-half half-bottom" title="Quay lại (←) [Esc]">
+                  <button id="hw-back" class="hw-btn-half half-bottom" title="Quay lại / Hủy (←) [Esc]">
                     <svg viewBox="0 0 24 12" width="21" height="11"><path d="M20 5H10V2.5L4 6l6 3.5V7h10z" fill="#4f74b8" /></svg>
                   </button>
                 </div>
-                <button id="hw-down" class="hw-btn btn-blue btn-nav" title="Xuống / Giảm giá trị [↓]" aria-label="Down">
+                <button id="hw-down" class="hw-btn btn-blue btn-nav" title="Cuộn xuống / Giảm giá trị (nhấn giữ để cuộn liên tục) [↓]" aria-label="Down">
                   <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 20l6-7h-4V4h-4v9H6z" fill="#1e2229" /></svg>
                 </button>
               </div>
@@ -3682,7 +4225,14 @@ class ZR630Simulator {
   }
 
   get isAvailableForLan() {
-    return this.voltageOn && !this.eStopPressed && !this.hasShutdown && this.ccm === 'LAN Control' && this.integrated;
+    return (
+      this.voltageOn &&
+      !this.eStopPressed &&
+      !this.hasShutdown &&
+      this.ccm === 'LAN Control' &&
+      this.integrated &&
+      this.autoOperation
+    );
   }
 
   get isRunning() {
@@ -3899,10 +4449,14 @@ class ZR630Simulator {
     }
   }
 
-  // Authentic Elektronikon Mk IV Mainscreen F3=Unload / F3=Load (§5.7 — NOT available on VSD)
+  // Authentic Elektronikon Mk IV Mainscreen F3=Unload / F3=Load (§5.7 & Plant SOP — NOT available on VSD)
   manualUnload() {
     if (this.isVsd) return { ok: false, reason: 'Chức năng Unload/Load thủ công không áp dụng trên máy VSD (ZR 700 VSD).' };
-    if (this.state === COMPRESSOR_STATES.LOADED || this.state === COMPRESSOR_STATES.UNLOADED) {
+    if (
+      this.state === COMPRESSOR_STATES.STARTING ||
+      this.state === COMPRESSOR_STATES.LOADED ||
+      this.state === COMPRESSOR_STATES.UNLOADED
+    ) {
       this.state = COMPRESSOR_STATES.MANUAL_UNLOAD;
       this.autoOperation = false; // Manual §5.7: Auto Operation LED goes out!
       this.lanCommandLoad = false;
@@ -4386,6 +4940,16 @@ function formatRow(label, value = '', rightGlyph = ' ') {
   return line + ' ' + rightGlyph;
 }
 
+function makeRow(label, value = '', rightGlyph = ' ', selected = false) {
+  return {
+    text: formatRow(label, value, rightGlyph),
+    label: String(label),
+    value: String(value),
+    glyph: String(rightGlyph),
+    selected,
+  };
+}
+
 function formatSoftKeys(f1 = '', f2 = '', f3 = '', alarmAsterisks = false) {
   const chars = Array(COLS).fill(' ');
   const place = (text, start) => {
@@ -4394,7 +4958,7 @@ function formatSoftKeys(f1 = '', f2 = '', f3 = '', alarmAsterisks = false) {
     }
   };
   if (f1) place(f1, 0);
-  if (f2) place(f2, Math.max(12, Math.floor((COLS - f2.length) / 2) - 1));
+  if (f2) place(f2, Math.max(12, Math.floor((COLS - f2.length) / 2)));
   if (f3) place(f3, Math.max(27, COLS - 2 - f3.length));
 
   // Authentic Mk IV flashing *** around soft keys on active shutdown/warning/service
@@ -4405,6 +4969,18 @@ function formatSoftKeys(f1 = '', f2 = '', f3 = '', alarmAsterisks = false) {
     place('***', rightStarPos);
   }
   return chars.join('');
+}
+
+function makeSoftKeysRow(f1 = '', f2 = '', f3 = '', alarmAsterisks = false) {
+  return {
+    text: formatSoftKeys(f1, f2, f3, alarmAsterisks),
+    isSoftKeys: true,
+    f1: String(f1 || ''),
+    f2: String(f2 || ''),
+    f3: String(f3 || ''),
+    alarmAsterisks: Boolean(alarmAsterisks),
+    selected: false,
+  };
 }
 
 class ElektronikonFirmware {
@@ -5423,6 +5999,17 @@ class ElektronikonFirmware {
     }
   }
 
+  // Authentic Plant SOP (Operating Procedure — Group Controller ES16 & Operator Notebook):
+  // Hold ↑ (Up Arrow) for 3 seconds -> jumps directly to Extra (C.C.M. / Pressure Band / Node ID)
+  longPressUp() {
+    if (!this.sim.voltageOn || this.displayTestActive) return;
+    if (this.confirmAction) return;
+    if (this.screen === 'MAINSCREEN' || this.screen === 'MAIN_SCROLL' || this.screen === 'MEASURED_DATA') {
+      this.gotoScreen('EXTRA', 0, 0, true);
+      this.onFeedback('Giữ phím ↑ (thực tế 3 giây): Đã mở nhanh C.C.M. / Extra → Nhấn F2 (Modify) để đổi LAN/Local.');
+    }
+  }
+
   // Tab / Enter key (→)
   pressEnter() {
     if (!this.sim.voltageOn || this.displayTestActive) return;
@@ -5520,9 +6107,7 @@ class ElektronikonFirmware {
       this.sim.emit();
       return;
     }
-    if (this.screen === 'EDIT_PARAM') {
-      this.pressF1(); // Program
-    }
+    // Note: On EDIT_PARAM, real Mk IV saves ONLY with F1 (Program) and cancels with F3 (Cancel) or ← (Back).
   }
 
   pressBack() {
@@ -5551,6 +6136,10 @@ class ElektronikonFirmware {
       this.gotoScreen('MENU', 0, 0, true);
       return;
     }
+    if (this.screen === 'MENU' || this.screen === 'EXTRA') {
+      this.goMainscreen();
+      return;
+    }
     if (this.screen === 'EDIT_PARAM' && this.editItem) {
       this.editItem.onSave(this.editValue);
       this.onFeedback(`Đã lưu tham số ${this.editItem.label}.`);
@@ -5572,7 +6161,9 @@ class ElektronikonFirmware {
       this.goBack();
       return;
     }
-    this.goMainscreen();
+    // Authentic SUB0902263 §3.3 / Diagram 55363PEN / §5.5:
+    // On all submenus (F1 = "Menu" or "Back"), F1 steps up one level to the parent menu.
+    this.goBack();
   }
 
   pressF2() {
@@ -5580,10 +6171,12 @@ class ElektronikonFirmware {
 
     if (this.confirmAction) return;
 
-    if (this.screen === 'EDIT_PARAM' && this.editItem && this.editItem.type === 'number') {
-      // Authentic Mk IV F2 = Limits (shows Min / Max bounds!)
-      this.showLimits = !this.showLimits;
-      this.sim.emit();
+    if (this.screen === 'EDIT_PARAM') {
+      // Only numeric parameters expose F2 = Limits; enum parameters (C.C.M., Pressure Band Used) have blank F2 (no-op!)
+      if (this.editItem && this.editItem.type === 'number') {
+        this.showLimits = !this.showLimits;
+        this.sim.emit();
+      }
       return;
     }
 
@@ -5599,10 +6192,23 @@ class ElektronikonFirmware {
     }
 
     if (this.screen === 'CLOCK_MENU') {
-      this.sim.clockFunction.activated = !this.sim.clockFunction.activated;
-      this.sim.logEvent('CONFIG', `Clock Function → ${this.sim.clockFunction.activated ? 'Activated' : 'Not Activated'}`);
-      this.onFeedback(`Clock Function: ${this.sim.clockFunction.activated ? 'Activated' : 'Not Activated'}.`);
-      this.sim.emit();
+      // Authentic SUB0902263 §3.18 (p.42): F2 (Modify) blinks Not Activated/Activated, confirm with F1 (Program) / F3 (Cancel)
+      const hasAnyCmd = CLOCK_DAYS.some((d) => (this.sim.clockFunction.schedule[d] || []).length > 0);
+      this.startEdit({
+        key: 'clockActivated',
+        label: 'Clock Function',
+        type: 'enum',
+        options: ['Not Activated', 'Activated'],
+        getRaw: () => (this.sim.clockFunction.activated ? 1 : 0),
+        onSave: (val) => {
+          if (val === 1 && !hasAnyCmd) {
+            this.onFeedback('Cần lập trình ít nhất 1 lệnh ngày/giờ trước khi kích hoạt Clock Function (§3.18).', 'warn');
+            return;
+          }
+          this.sim.clockFunction.activated = val === 1;
+          this.sim.logEvent('CONFIG', `Clock Function → ${this.sim.clockFunction.activated ? 'Activated' : 'Not Activated'}`);
+        },
+      });
       return;
     }
 
@@ -5617,16 +6223,7 @@ class ElektronikonFirmware {
       return;
     }
 
-    if (this.screen === 'SERVICE_NEXT') {
-      this.serviceShowPrev = !this.serviceShowPrev;
-      this.sim.emit();
-      return;
-    }
-
-    // Authentic Mk IV F2 = Help on Mainscreen / Menu / Status / Measured / Counters / Saved
-    if (this.screen !== 'HELP' && this.screen !== 'EDIT_CLOCK') {
-      this.gotoScreen('HELP', 0, 0, true);
-    }
+    // All other screens on ZR 630 Mk IV (Mainscreen, Main Scroll, Menu, Status, Measured, Counters, Service, Service Next, Saved) have BLANK F2 -> strict no-op!
   }
 
   pressF3() {
@@ -5658,7 +6255,7 @@ class ElektronikonFirmware {
         return;
       }
       if (!this.sim.isVsd) {
-        if (this.sim.state === COMPRESSOR_STATES.LOADED) {
+        if (this.sim.state === COMPRESSOR_STATES.LOADED || this.sim.state === COMPRESSOR_STATES.STARTING) {
           this.sim.manualUnload();
           return;
         }
@@ -5691,6 +6288,8 @@ class ElektronikonFirmware {
     }
 
     if (this.screen === 'SERVICE_NEXT') {
+      // Only "Next Timer" view exposes F3=Reset; "Previous Timer" has blank F3 (no-op!)
+      if (this.serviceShowPrev) return;
       this.confirmAction = {
         prompt: `Reset Service Timer (${this.sim.servicePlan.nextType})?`,
         onYes: () => {
@@ -5713,6 +6312,23 @@ class ElektronikonFirmware {
         },
       };
       this.sim.emit();
+      return;
+    }
+
+    if (this.screen === 'CLOCK_DAYS') {
+      // Authentic SUB0902263 §3.18 (p.44): F3 = Delete all commands of selected day
+      const day = CLOCK_DAYS[this.cursor];
+      if (day) {
+        this.confirmAction = {
+          prompt: `Delete all ${day} commands?`,
+          onYes: () => {
+            this.sim.clockFunction.schedule[day] = [];
+            this.sim.logEvent('CONFIG', `Đã xóa toàn bộ lệnh ngày ${day}.`);
+            this.onFeedback(`Đã xóa toàn bộ lệnh ngày ${day}.`);
+          },
+        };
+        this.sim.emit();
+      }
       return;
     }
 
@@ -5760,45 +6376,42 @@ class ElektronikonFirmware {
         const val = typeof it.getValue === 'function' ? it.getValue() : it.value || '';
         const isSelected = idx === this.cursor;
         let glyph = ' ';
-        if (isSelected && (selectable || it.protKey || it.snap)) {
+        // Authentic ZR 630 Mk IV right-edge cursor & scroll indicators (Photos 3, 4, 5, 6, 8):
+        // Selected row gets ↵; row 0 gets ↑ whenever cursor > 0; row 2 gets ↓ whenever cursor < last item.
+        if (isSelected) {
           glyph = '↵';
-        } else if (row === 0 && this.scrollTop > 0) {
+        } else if (row === 0 && this.cursor > 0) {
           glyph = '↑';
-        } else if (row === 2 && this.scrollTop + 3 < items.length) {
+        } else if (row === 2 && this.cursor < items.length - 1) {
           glyph = '↓';
-        } else if (isSelected) {
-          glyph = '↵';
         }
         const hideBlink = it.blink && !this.blinkOn;
         const lbl = hideBlink ? ' '.repeat(it.label.length) : it.label;
-        lines.push({
-          text: formatRow(lbl, val, glyph),
-          selected: isSelected,
-        });
+        lines.push(makeRow(lbl, val, glyph, isSelected));
       } else {
-        lines.push({ text: ' '.repeat(COLS), selected: false });
+        lines.push(makeRow('', '', ' ', false));
       }
     }
-    lines.push({ text: formatSoftKeys(f1, f2, f3), selected: false });
+    lines.push(makeSoftKeysRow(f1, f2, f3));
     return lines;
   }
 
   renderLines() {
     if (!this.sim.voltageOn) {
-      return Array(4).fill({ text: ' '.repeat(COLS), selected: false });
+      return Array(4).fill(makeRow('', '', ' ', false));
     }
 
     if (this.displayTestActive) {
-      return Array(4).fill({ text: '█'.repeat(COLS), selected: false });
+      return Array(4).fill({ text: '█'.repeat(COLS), fullBlock: true, selected: false });
     }
 
     // Confirmation overlay (Delete / Reset Yes/No)
     if (this.confirmAction) {
       return [
-        { text: formatRow('Confirm Action', '', ' '), selected: false },
-        { text: formatRow(this.confirmAction.prompt, '', ' '), selected: true },
-        { text: ' '.repeat(COLS), selected: false },
-        { text: formatSoftKeys('Yes', '', 'No'), selected: false },
+        makeRow('Confirm Action', '', ' ', false),
+        makeRow(this.confirmAction.prompt, '', ' ', true),
+        makeRow('', '', ' ', false),
+        makeSoftKeysRow('Yes', '', 'No'),
       ];
     }
 
@@ -5807,29 +6420,32 @@ class ElektronikonFirmware {
 
     switch (this.screen) {
       case 'MAINSCREEN': {
-        const line1 = formatRow('Compressor Outlet', outletStr, ' ');
+        const line1 = makeRow('Compressor Outlet', outletStr, ' ', false);
         const hasIssue = this.sim.hasShutdown || this.sim.hasWarning || this.sim.hasServiceWarning;
 
-        let line2 = ' '.repeat(COLS);
+        let line2 = makeRow('', '', ' ', false);
         if (this.sim.hasShutdown) {
           const msg = this.blinkOn ? `*** Shutdown: ${this.sim.activeShutdowns[0].label}` : `    Shutdown: ${this.sim.activeShutdowns[0].label}`;
-          line2 = formatRow(msg.slice(0, 38), '', '!');
+          line2 = makeRow(msg.slice(0, 38), '', '!', false);
         } else if (this.sim.hasWarning) {
           const msg = this.blinkOn ? `*** Shutd. Warn.: ${this.sim.activeWarnings[0].label}` : `    Shutd. Warn.: ${this.sim.activeWarnings[0].label}`;
-          line2 = formatRow(msg.slice(0, 38), '', '!');
+          line2 = makeRow(msg.slice(0, 38), '', '!', false);
         } else if (this.sim.hasServiceWarning) {
           const srvLbl = this.sim.activeServiceWarnings[0]?.label || `Plan ${this.sim.servicePlan.nextType}`;
           const msg = this.blinkOn ? `*** Service Req.: ${srvLbl}` : `    Service Req.: ${srvLbl}`;
-          line2 = formatRow(msg.slice(0, 38), '', '!');
+          line2 = makeRow(msg.slice(0, 38), '', '!', false);
         }
 
-        const line3 = formatRow(this.sim.getStatusText(), '', '↓');
+        const line3 = makeRow(this.sim.getStatusText(), '', '↓', false);
 
-        // Exact Mk IV §3.7/§5.7 soft keys: F1=Menu, F2=Help, F3=Unload/Load (Fixed Speed only!) or Reset
+        // Exact Mk IV §3.7/§5.7 & Plant SOP soft keys: F1=Menu, F2=blank, F3=Unload/Load (Fixed Speed only!) or Reset
         let f3 = '';
         if (this.sim.hasShutdown) {
           f3 = 'Reset';
-        } else if (!this.sim.isVsd && this.sim.state === COMPRESSOR_STATES.LOADED) {
+        } else if (
+          !this.sim.isVsd &&
+          (this.sim.state === COMPRESSOR_STATES.LOADED || this.sim.state === COMPRESSOR_STATES.STARTING)
+        ) {
           f3 = 'Unload';
         } else if (
           !this.sim.isVsd &&
@@ -5840,29 +6456,26 @@ class ElektronikonFirmware {
           f3 = 'Reset';
         }
 
-        const f2 = hasIssue ? '' : 'Help';
-        const line4 = formatSoftKeys('Menu', f2, f3, hasIssue && this.blinkOn);
-        return [
-          { text: line1, selected: false },
-          { text: line2, selected: false },
-          { text: line3, selected: false },
-          { text: line4, selected: false },
-        ];
+        // Real ZR 630 (Photo 9): F1=Menu, F2=blank, F3=Unload/Load (when running) or Reset (when alarm/warn) or blank (when stopped OK)
+        const line4 = makeSoftKeysRow('Menu', '', f3, hasIssue && this.blinkOn);
+        return [line1, line2, line3, line4];
       }
 
       case 'MAIN_SCROLL': {
+        // Real ZR 630 (Photos 3 & 6): F1=Menu, F2=blank, F3=Extra
         return this.renderList(this.getMeasuredItems(), {
           f1: 'Menu',
-          f2: 'Help',
+          f2: '',
           f3: 'Extra',
           selectable: true,
         });
       }
 
       case 'MENU': {
+        // Real ZR 630 (Photos 4 & 5): F1=Mainscreen, F2=blank, F3=blank
         return this.renderList(this.getMainMenuItems(), {
           f1: 'Mainscreen',
-          f2: 'Help',
+          f2: '',
           f3: '',
           selectable: true,
         });
@@ -5872,15 +6485,15 @@ class ElektronikonFirmware {
         const cats = this.getStatusCategories();
         if (cats.length === 0) {
           return [
-            { text: formatRow('Status Data', '', ' '), selected: false },
-            { text: formatRow('All Conditions Are OK', '', ' '), selected: false },
-            { text: formatRow(this.sim.ccm, this.sim.pressureBandName, ' '), selected: false },
-            { text: formatSoftKeys('Mainscreen', 'Help', ''), selected: false },
+            makeRow('Status Data', '', ' ', false),
+            makeRow('All Conditions Are OK', '', ' ', false),
+            makeRow(this.sim.ccm, this.sim.pressureBandName, ' ', false),
+            makeSoftKeysRow('Menu', '', ''),
           ];
         }
         return this.renderList(cats, {
-          f1: 'Mainscreen',
-          f2: 'Help',
+          f1: 'Menu',
+          f2: '',
           f3: 'Reset',
           selectable: true,
         });
@@ -5889,42 +6502,42 @@ class ElektronikonFirmware {
       case 'STATUS_DETAIL': {
         const catId = this.detailContext?.catId;
         let title = 'Status Detail';
-        let row2 = '';
-        let row3 = '';
+        let row2 = makeRow('', '', ' ', false);
+        let row3 = makeRow('', '', ' ', false);
         if (catId === 'SHUTDOWN' && this.sim.activeShutdowns[0]) {
           const sd = this.sim.activeShutdowns[0];
           title = `${this.blinkOn ? '*** ' : '    '}${sd.label}`;
-          row2 = formatRow('Actual', sd.value || 'Active', '!');
-          row3 = formatRow('Shutdown Limit', sd.limit || 'Tripped', ' ');
+          row2 = makeRow('Actual', sd.value || 'Active', '!', false);
+          row3 = makeRow('Shutdown Limit', sd.limit || 'Tripped', ' ', false);
         } else if (catId === 'PROTECTION' && this.sim.activeWarnings[0]) {
           const w = this.sim.activeWarnings[0];
           title = `${this.blinkOn ? '*** ' : '    '}${w.label}`;
-          row2 = formatRow('Actual', w.value || 'High', '!');
-          row3 = formatRow('Warning Limit', w.limit || '-', ' ');
+          row2 = makeRow('Actual', w.value || 'High', '!', false);
+          row3 = makeRow('Warning Limit', w.limit || '-', ' ', false);
         } else if (catId === 'SERVICE') {
           const sv = this.sim.activeServiceWarnings[0];
           if (sv) {
             title = `${this.blinkOn ? '*** ' : '    '}${sv.label}`;
-            row2 = formatRow('Actual', sv.value, '!');
-            row3 = formatRow('Service Limit', sv.limit, ' ');
+            row2 = makeRow('Actual', sv.value, '!', false);
+            row3 = makeRow('Service Limit', sv.limit, ' ', false);
           } else {
             title = `${this.blinkOn ? '*** ' : '    '}Service Plan Due`;
-            row2 = formatRow('Next Service Level', this.sim.servicePlan.nextType, ' ');
-            row3 = formatRow('Remaining', `${this.sim.servicePlan.hoursToService} hrs`, ' ');
+            row2 = makeRow('Next Service Level', this.sim.servicePlan.nextType, ' ', false);
+            row3 = makeRow('Remaining', `${this.sim.servicePlan.hoursToService} hrs`, ' ', false);
           }
         }
         return [
-          { text: formatRow(title, '', ' '), selected: false },
-          { text: row2 || ' '.repeat(COLS), selected: false },
-          { text: row3 || ' '.repeat(COLS), selected: false },
-          { text: formatSoftKeys('Mainscreen', 'Help', 'Reset'), selected: false },
+          makeRow(title, '', ' ', false),
+          row2,
+          row3,
+          makeSoftKeysRow('Menu', '', 'Reset'),
         ];
       }
 
       case 'MEASURED_DATA': {
         return this.renderList(this.getMeasuredItems(), {
-          f1: 'Mainscreen',
-          f2: 'Help',
+          f1: 'Menu',
+          f2: '',
           f3: 'Extra',
           selectable: false,
         });
@@ -5936,17 +6549,17 @@ class ElektronikonFirmware {
         const fmtV = (v) => (p.unit === 'bar' ? this.fmtP(v, p.dec) : this.fmtT(v));
         const warnLbl = p.isServiceWarn ? 'Service Warn.' : 'Shutd. Warn.';
         return [
-          { text: formatRow(item.label, item.value, ' '), selected: false },
-          { text: formatRow(warnLbl, fmtV(p.warn), ' '), selected: false },
-          { text: formatRow('Shutdown', p.shutdown !== null ? fmtV(p.shutdown) : 'None', ' '), selected: false },
-          { text: formatSoftKeys('Mainscreen', 'Help', ''), selected: false },
+          makeRow(item.label, item.value, ' ', false),
+          makeRow(warnLbl, fmtV(p.warn), ' ', false),
+          makeRow('Shutdown', p.shutdown !== null ? fmtV(p.shutdown) : 'None', ' ', false),
+          makeSoftKeysRow('Menu', '', ''),
         ];
       }
 
       case 'COUNTERS': {
         return this.renderList(this.getCounterItems(), {
-          f1: 'Mainscreen',
-          f2: 'Help',
+          f1: 'Menu',
+          f2: '',
           f3: '',
           selectable: false,
         });
@@ -5954,7 +6567,7 @@ class ElektronikonFirmware {
 
       case 'TEST': {
         return this.renderList(this.getTestItems(), {
-          f1: 'Mainscreen',
+          f1: 'Menu',
           f2: 'Run',
           f3: '',
           selectable: true,
@@ -5963,8 +6576,8 @@ class ElektronikonFirmware {
 
       case 'TEST_OUTPUTS': {
         return this.renderList(this.sim.getRelayOutputs(), {
-          f1: 'Mainscreen',
-          f2: 'Help',
+          f1: 'Menu',
+          f2: '',
           f3: '',
           selectable: false,
         });
@@ -5972,8 +6585,8 @@ class ElektronikonFirmware {
 
       case 'MODIFY_PARAMS': {
         return this.renderList(this.getModifySubmenus(), {
-          f1: 'Mainscreen',
-          f2: 'Help',
+          f1: 'Menu',
+          f2: '',
           f3: '',
           selectable: true,
         });
@@ -5981,7 +6594,7 @@ class ElektronikonFirmware {
 
       case 'MOD_PARAMETERS': {
         return this.renderList(this.getParameterItems(), {
-          f1: 'Mainscreen',
+          f1: 'Menu',
           f2: 'Modify',
           f3: '',
           selectable: true,
@@ -5990,7 +6603,7 @@ class ElektronikonFirmware {
 
       case 'MOD_PROTECTIONS': {
         return this.renderList(this.getProtectionItems(), {
-          f1: 'Mainscreen',
+          f1: 'Menu',
           f2: 'Modify',
           f3: '',
           selectable: true,
@@ -5999,7 +6612,7 @@ class ElektronikonFirmware {
 
       case 'MOD_SERVICE_PLAN': {
         return this.renderList(this.getServicePlanItems(), {
-          f1: 'Mainscreen',
+          f1: 'Menu',
           f2: 'Modify',
           f3: '',
           selectable: true,
@@ -6008,7 +6621,7 @@ class ElektronikonFirmware {
 
       case 'MOD_CONFIGURATION': {
         return this.renderList(this.getConfigurationItems(), {
-          f1: 'Mainscreen',
+          f1: 'Menu',
           f2: 'Modify',
           f3: '',
           selectable: true,
@@ -6018,10 +6631,10 @@ class ElektronikonFirmware {
       case 'CLOCK_MENU': {
         const status = this.sim.clockFunction.activated ? 'Activated' : 'Not Activated';
         return [
-          { text: formatRow('Clock Function', status, '↵'), selected: true },
-          { text: formatRow('Press -> for Mon-Sun Schedule', '', ' '), selected: false },
-          { text: formatRow('F2=Toggle  F3=Delete All', '', ' '), selected: false },
-          { text: formatSoftKeys('Mainscreen', 'Modify', 'Delete'), selected: false },
+          makeRow('Clock Function', '', '↵', true),
+          makeRow('', status, ' ', false),
+          makeRow('-> Days   F2=Modify   F3=Delete', '', ' ', false),
+          makeSoftKeysRow('Menu', 'Modify', 'Delete'),
         ];
       }
 
@@ -6031,9 +6644,9 @@ class ElektronikonFirmware {
           value: `${(this.sim.clockFunction.schedule[d] || []).length} cmd`,
         }));
         return this.renderList(items, {
-          f1: 'Mainscreen',
-          f2: 'Help',
-          f3: '',
+          f1: 'Menu',
+          f2: '',
+          f3: 'Delete',
           selectable: true,
         });
       }
@@ -6042,7 +6655,7 @@ class ElektronikonFirmware {
         const items = this.getClockDayEntries();
         const cur = items[this.cursor];
         return this.renderList(items, {
-          f1: 'Mainscreen',
+          f1: 'Menu',
           f2: 'Modify',
           f3: cur && cur.idx >= 0 ? 'Delete' : '',
           selectable: true,
@@ -6057,10 +6670,10 @@ class ElektronikonFirmware {
         const mmDisp = this.clockEditField === 1 && !this.blinkOn ? '  ' : mm;
         const cmdDisp = this.clockEditField === 2 && !this.blinkOn ? ' '.repeat(cmd.length) : cmd;
         return [
-          { text: formatRow(`Clock: ${this.selectedClockDay}`, 'Tab -> Field', ' '), selected: false },
-          { text: formatRow(`${hhDisp}:${mmDisp}`, cmdDisp, ' '), selected: true },
-          { text: formatRow('Use Up/Down to change value', '', ' '), selected: false },
-          { text: formatSoftKeys('Program', '', 'Cancel'), selected: false },
+          makeRow(`Clock: ${this.selectedClockDay}`, 'Tab -> Field', ' ', false),
+          makeRow(`${hhDisp}:${mmDisp}`, cmdDisp, ' ', true),
+          makeRow('Use Up/Down to change value', '', ' ', false),
+          makeSoftKeysRow('Program', '', 'Cancel'),
         ];
       }
 
@@ -6082,30 +6695,30 @@ class ElektronikonFirmware {
         }
         const displayedVal = this.blinkOn ? valStr : ' '.repeat(valStr.length);
 
-        let topLine = ' '.repeat(COLS);
-        let bottomLine = ' '.repeat(COLS);
+        let topLine = makeRow('', '', ' ', false);
+        let bottomLine = makeRow('', '', ' ', false);
         if (this.showLimits && it && it.type === 'number') {
           const minStr = it.format ? it.format(it.min) : String(it.min);
           const maxStr = it.format ? it.format(it.max) : String(it.max);
-          topLine = formatRow('Min Limit', minStr, ' ');
-          bottomLine = formatRow('Max Limit', maxStr, ' ');
+          topLine = makeRow('Min Limit', minStr, ' ', false);
+          bottomLine = makeRow('Max Limit', maxStr, ' ', false);
         }
 
         return [
-          { text: topLine, selected: false },
-          { text: formatRow(it ? it.label : '', displayedVal, ' '), selected: true },
-          { text: bottomLine, selected: false },
-          { text: formatSoftKeys('Program', it && it.type === 'number' ? 'Limits' : '', 'Cancel'), selected: false },
+          topLine,
+          makeRow(it ? it.label : '', displayedVal, ' ', true),
+          bottomLine,
+          makeSoftKeysRow('Program', it && it.type === 'number' ? 'Limits' : '', 'Cancel'),
         ];
       }
 
       case 'SERVICE': {
         const sv = this.sim.service;
         return [
-          { text: formatRow('Service Timer', '->', '↵'), selected: true },
-          { text: formatRow('Running Hours', `${this.sim.counters.runningHours} hrs`, ' '), selected: false },
-          { text: formatRow('Life Time', `${sv.lifeTimeHours} hrs`, '↓'), selected: false },
-          { text: formatSoftKeys('Mainscreen', 'Help', ''), selected: false },
+          makeRow('Service Timer', '->', '↵', true),
+          makeRow('Running Hours', `${this.sim.counters.runningHours} hrs`, ' ', false),
+          makeRow('Life Time', `${sv.lifeTimeHours} hrs`, '↓', false),
+          makeSoftKeysRow('Menu', '', ''),
         ];
       }
 
@@ -6119,24 +6732,24 @@ class ElektronikonFirmware {
           : sv.levelA.remaining;
         if (!this.serviceShowPrev) {
           return [
-            { text: formatRow('Next Timer', `Level ${nextType}`, ' '), selected: false },
-            { text: formatRow('Running Hours', `${sv.nextTargetHours} hrs`, ' '), selected: false },
-            { text: formatRow('Remaining', `${remHrs} hrs`, '↓'), selected: false },
-            { text: formatSoftKeys('Mainscreen', 'Prev', 'Reset'), selected: false },
+            makeRow('Next Timer', `Level ${nextType}`, ' ', false),
+            makeRow('Running Hours', `${sv.nextTargetHours} hrs`, ' ', false),
+            makeRow('Remaining', `${remHrs} hrs`, '↓', false),
+            makeSoftKeysRow('Back', '', 'Reset'),
           ];
         }
         return [
-          { text: formatRow('Previous Timer', `Level ${sv.lastServiceLevel}`, '↑'), selected: false },
-          { text: formatRow('Done At', `${sv.lastServiceHours} hrs`, ' '), selected: false },
-          { text: formatRow('Running Hours', `${this.sim.counters.runningHours} hrs`, ' '), selected: false },
-          { text: formatSoftKeys('Mainscreen', 'Next', ''), selected: false },
+          makeRow('Previous Timer', `Level ${sv.lastServiceLevel}`, '↑', false),
+          makeRow('Done At', `${sv.lastServiceHours} hrs`, ' ', false),
+          makeRow('Running Hours', `${this.sim.counters.runningHours} hrs`, ' ', false),
+          makeSoftKeysRow('Back', '', ''),
         ];
       }
 
       case 'SAVED_DATA': {
         return this.renderList(this.getSavedDataItems(), {
-          f1: 'Mainscreen',
-          f2: 'Help',
+          f1: 'Menu',
+          f2: '',
           f3: '',
           selectable: true,
         });
@@ -6145,19 +6758,19 @@ class ElektronikonFirmware {
       case 'SAVED_DETAIL': {
         const snap = this.detailContext?.snap;
         return [
-          { text: formatRow(snap.label, snap.detail.slice(5, 16), ' '), selected: false },
-          { text: formatRow('Outlet / Oil', `${this.fmtP(snap.outletBar, 1)} / ${snap.oilBar.toFixed(2)}`, ' '), selected: false },
-          { text: formatRow('Elem1 / Hrs', `${this.fmtT(snap.elem1Temp)} / ${snap.runningHours}h`, ' '), selected: false },
-          { text: formatSoftKeys('Mainscreen', 'Help', ''), selected: false },
+          makeRow(snap.label, snap.detail.slice(5, 16), ' ', false),
+          makeRow('Outlet / Oil', `${this.fmtP(snap.outletBar, 1)} / ${snap.oilBar.toFixed(2)}`, ' ', false),
+          makeRow('Elem1 / Hrs', `${this.fmtT(snap.elem1Temp)} / ${snap.runningHours}h`, ' ', false),
+          makeSoftKeysRow('Menu', '', ''),
         ];
       }
 
       case 'HELP': {
         return [
-          { text: formatRow('Atlas Copco Elektronikon Mk IV', '', ' '), selected: false },
-          { text: formatRow('www.atlascopco.com', '', ' '), selected: false },
-          { text: formatRow(this.sim.model, `Node ${this.sim.settings.nodeId}`, ' '), selected: false },
-          { text: formatSoftKeys('Mainscreen', '', 'Back'), selected: false },
+          makeRow('Atlas Copco Elektronikon Mk IV', '', ' ', false),
+          makeRow('www.atlascopco.com', '', ' ', false),
+          makeRow(this.sim.model, `Node ${this.sim.settings.nodeId}`, ' ', false),
+          makeSoftKeysRow('Mainscreen', '', 'Back'),
         ];
       }
 
@@ -8208,7 +8821,7 @@ class AirnetSystem {
       if (c.hasShutdown || c.eStopPressed || !c.voltageOn || !c.integrated) {
         flowNotAvailableLs += Math.max(0, c.ratedFlowLs - c.sensors.flowLs);
         if (c.hasShutdown || c.eStopPressed) alarmCount += 1;
-      } else if (c.ccm !== 'LAN Control' && c.state === COMPRESSOR_STATES.STOPPED) {
+      } else if ((c.ccm !== 'LAN Control' || !c.autoOperation) && c.state === COMPRESSOR_STATES.STOPPED) {
         flowNotAvailableLs += c.ratedFlowLs;
       } else {
         flowAvailableLs += Math.max(0, c.ratedFlowLs - c.sensors.flowLs);
@@ -10126,7 +10739,29 @@ function renderIndividualDock() {
     lcdScreen.classList.toggle('power-off', !c.voltageOn);
     const lines = fw.renderLines();
     lines.forEach((lineObj, i) => {
-      lcdLines[i].textContent = lineObj.text;
+      const el = lcdLines[i];
+      if (!el) return;
+      if (lineObj.fullBlock) {
+        el.className = 'lcd-line lcd-fullblock';
+        el.textContent = lineObj.text;
+      } else if (lineObj.isSoftKeys) {
+        el.className = 'lcd-line lcd-softkeys';
+        const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        el.innerHTML =
+          `<span class="lcd-sk-f1">${esc(lineObj.f1)}</span>` +
+          (lineObj.alarmAsterisks ? `<span class="lcd-sk-star-l">***</span>` : '') +
+          `<span class="lcd-sk-f2">${esc(lineObj.f2)}</span>` +
+          (lineObj.alarmAsterisks ? `<span class="lcd-sk-star-r">***</span>` : '') +
+          `<span class="lcd-sk-f3">${esc(lineObj.f3)}</span>`;
+      } else {
+        el.className = 'lcd-line lcd-row';
+        const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const g = lineObj.glyph && lineObj.glyph.trim() ? lineObj.glyph : '';
+        el.innerHTML =
+          `<span class="lcd-lbl">${esc(lineObj.label ?? lineObj.text)}</span>` +
+          `<span class="lcd-val">${esc(lineObj.value ?? '')}</span>` +
+          `<span class="lcd-glyph">${esc(g)}</span>`;
+      }
     });
 
     // 3 Status LEDs (Mk IV)
@@ -10331,19 +10966,20 @@ function layoutKeypadTraces() {
 
   const tapF1X = rLcd.left + rLcd.w * 0.14;
   const tapF2X = rF2.cx;
-  const tapF3X = rLcd.right - rLcd.w * 0.14;
+  const tapF3X = rLcd.right - rLcd.w * 0.18;
   const midY = rLcd.bottom + (rF1.top - rLcd.bottom) * 0.48;
-  const trunkX = rLcd.right + (rSplit.left - rLcd.right) * 0.42;
+  const trunkX = rLcd.right + (rSplit.left - rLcd.right) * 0.44;
   const lcdMidY = rSplit.cy;
+  const sw = Math.max(1.25, fr.width * 0.0036).toFixed(2);
 
   svg.setAttribute('viewBox', `0 0 ${fr.width} ${fr.height}`);
   svg.innerHTML = `
-    <polyline points="${tapF1X},${rLcd.bottom} ${tapF1X},${midY} ${rF1.cx},${midY} ${rF1.cx},${rF1.top}" fill="none" stroke="#365799" stroke-width="1.9" />
-    <line x1="${tapF2X}" y1="${rLcd.bottom}" x2="${rF2.cx}" y2="${rF2.top}" stroke="#365799" stroke-width="1.9" />
-    <polyline points="${tapF3X},${rLcd.bottom} ${tapF3X},${midY} ${rF3.cx},${midY} ${rF3.cx},${rF3.top}" fill="none" stroke="#365799" stroke-width="1.9" />
-    <line x1="${rLcd.right}" y1="${lcdMidY}" x2="${rSplit.left}" y2="${rSplit.cy}" stroke="#365799" stroke-width="1.9" />
-    <polyline points="${trunkX},${lcdMidY} ${trunkX},${rUp.cy} ${rUp.left},${rUp.cy}" fill="none" stroke="#365799" stroke-width="1.9" />
-    <polyline points="${trunkX},${lcdMidY} ${trunkX},${rDown.cy} ${rDown.left},${rDown.cy}" fill="none" stroke="#365799" stroke-width="1.9" />
+    <polyline points="${tapF1X},${rLcd.bottom} ${tapF1X},${midY} ${rF1.cx},${midY} ${rF1.cx},${rF1.top}" fill="none" stroke="#365799" stroke-width="${sw}" />
+    <line x1="${tapF2X}" y1="${rLcd.bottom}" x2="${rF2.cx}" y2="${rF2.top}" stroke="#365799" stroke-width="${sw}" />
+    <polyline points="${tapF3X},${rLcd.bottom} ${tapF3X},${midY} ${rF3.cx},${midY} ${rF3.cx},${rF3.top}" fill="none" stroke="#365799" stroke-width="${sw}" />
+    <line x1="${rLcd.right}" y1="${lcdMidY}" x2="${rSplit.left}" y2="${rSplit.cy}" stroke="#365799" stroke-width="${sw}" />
+    <polyline points="${trunkX},${lcdMidY} ${trunkX},${rUp.cy} ${rUp.left},${rUp.cy}" fill="none" stroke="#365799" stroke-width="${sw}" />
+    <polyline points="${trunkX},${lcdMidY} ${trunkX},${rDown.cy} ${rDown.left},${rDown.cy}" fill="none" stroke="#365799" stroke-width="${sw}" />
   `;
 }
 
@@ -10835,10 +11471,104 @@ bindHw('hw-stop', (fw) => fw.pressStop(), 1250);
 bindHw('hw-f1', (fw) => fw.pressF1(), 1750);
 bindHw('hw-f2', (fw) => fw.pressF2(), 1750);
 bindHw('hw-f3', (fw) => fw.pressF3(), 1750);
-bindHw('hw-up', (fw) => fw.pressUp(), 1950);
-bindHw('hw-down', (fw) => fw.pressDown(), 1650);
 bindHw('hw-enter', (fw) => fw.pressEnter(), 2200);
 bindHw('hw-back', (fw) => fw.pressBack(), 1450);
+
+// Authentic SUB0902263 §3.4 & Plant SOP scroll keys (↑ / ↓):
+// - Up (↑): on MAINSCREEN/MAIN_SCROLL/MEASURED_DATA, holding ↑ (1.2s sim / 3s real SOP) jumps directly to Extra (C.C.M. LAN/Local)!
+//           In lists & EDIT_PARAM/EDIT_CLOCK, holding ↑ auto-repeats scrolling/incrementing (§3.4).
+// - Down (↓): short press scrolls down / decrements; holding ↓ auto-repeats scrolling/decrementing (§3.4).
+{
+  const upBtn = document.getElementById('hw-up');
+  let upHoldTimer = null;
+  let upRepeatInterval = null;
+  let upLongTriggered = false;
+  const cancelUp = () => {
+    if (upHoldTimer) {
+      clearTimeout(upHoldTimer);
+      upHoldTimer = null;
+    }
+    if (upRepeatInterval) {
+      clearInterval(upRepeatInterval);
+      upRepeatInterval = null;
+    }
+  };
+  upBtn.addEventListener('pointerdown', () => {
+    upLongTriggered = false;
+    cancelUp();
+    const fw = sys.selectedFirmware;
+    const canJumpExtra =
+      fw.screen === 'MAINSCREEN' ||
+      ((fw.screen === 'MAIN_SCROLL' || fw.screen === 'MEASURED_DATA') && fw.cursor === 0);
+    if (canJumpExtra) {
+      upHoldTimer = setTimeout(() => {
+        upLongTriggered = true;
+        sound.play(2150, 0.05);
+        sys.selectedFirmware.longPressUp();
+      }, 1200);
+    } else {
+      upHoldTimer = setTimeout(() => {
+        upLongTriggered = true;
+        sound.play(1950, 0.02);
+        sys.selectedFirmware.pressUp();
+        upRepeatInterval = setInterval(() => {
+          sound.play(1950, 0.015);
+          sys.selectedFirmware.pressUp();
+        }, 180);
+      }, 450);
+    }
+  });
+  upBtn.addEventListener('pointerup', cancelUp);
+  upBtn.addEventListener('pointerleave', cancelUp);
+  upBtn.addEventListener('pointercancel', cancelUp);
+  upBtn.addEventListener('click', () => {
+    if (upLongTriggered) {
+      upLongTriggered = false;
+      return;
+    }
+    sound.play(1950);
+    sys.selectedFirmware.pressUp();
+  });
+
+  const downBtn = document.getElementById('hw-down');
+  let downHoldTimer = null;
+  let downRepeatInterval = null;
+  let downLongTriggered = false;
+  const cancelDown = () => {
+    if (downHoldTimer) {
+      clearTimeout(downHoldTimer);
+      downHoldTimer = null;
+    }
+    if (downRepeatInterval) {
+      clearInterval(downRepeatInterval);
+      downRepeatInterval = null;
+    }
+  };
+  downBtn.addEventListener('pointerdown', () => {
+    downLongTriggered = false;
+    cancelDown();
+    downHoldTimer = setTimeout(() => {
+      downLongTriggered = true;
+      sound.play(1650, 0.02);
+      sys.selectedFirmware.pressDown();
+      downRepeatInterval = setInterval(() => {
+        sound.play(1650, 0.015);
+        sys.selectedFirmware.pressDown();
+      }, 180);
+    }, 450);
+  });
+  downBtn.addEventListener('pointerup', cancelDown);
+  downBtn.addEventListener('pointerleave', cancelDown);
+  downBtn.addEventListener('pointercancel', cancelDown);
+  downBtn.addEventListener('click', () => {
+    if (downLongTriggered) {
+      downLongTriggered = false;
+      return;
+    }
+    sound.play(1650);
+    sys.selectedFirmware.pressDown();
+  });
+}
 
 estopBtn.addEventListener('click', () => {
   const c = sys.selectedCompressor;
@@ -10986,6 +11716,12 @@ window.addEventListener('keydown', (e) => {
 
 window.addEventListener('resize', layoutKeypadTraces);
 window.addEventListener('load', layoutKeypadTraces);
+if (typeof ResizeObserver !== 'undefined') {
+  const faceEl = document.querySelector('.keypad-face');
+  if (faceEl) {
+    new ResizeObserver(() => requestAnimationFrame(layoutKeypadTraces)).observe(faceEl);
+  }
+}
 
 sys.subscribe(renderAll);
 renderAll();
