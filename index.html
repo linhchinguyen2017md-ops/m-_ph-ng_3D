@@ -269,7 +269,7 @@
         
         <div class="search-wrapper">
             <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" class="search-input" placeholder="Tìm nhanh thiết bị, quy trình, sự cố (VD: ZR630, CTCS, Tuabin)...">
+            <input type="text" id="searchInput" class="search-input" placeholder="Tìm nhanh thiết bị, quy trình, sự cố (VD: ZR630, ZR700, CTCS, Tuabin)...">
         </div>
     </header>
 
@@ -285,6 +285,7 @@
                 <li><a href="binhngung.html"><span class="link-text">Mô tả Bình ngưng</span></a></li>
                 <li><a href="binhgianhiet.html"><span class="link-text">Mô tả Bình gia nhiệt</span></a></li>
                 <li><a href="ZR630.html"><span class="link-text">Máy nén khí ZR 630</span><span class="badge-sim">Mô phỏng</span></a></li>
+                <li><a href="AtlasCopco_AIRNET1_ZR630_ZR700_Offline.html"><span class="link-text">Hệ thống khí nén Atlas Copco AIRNET1 (ZR630 - ZR700)</span><span class="badge-sim">Mô phỏng</span></a></li>
                 <li><a href="vale.html"><span class="link-text">Mô tả Van (Valve)</span></a></li>
                 <li><a href="pump.html"><span class="link-text">Mô tả Bơm</span></a></li>
                 <li><a href="scada_pump.html"><span class="link-text">SCADA Bơm</span><span class="badge-sim">SCADA</span></a></li>
@@ -342,8 +343,17 @@
         const cards = document.querySelectorAll('.card');
         const noResult = document.getElementById('noResult');
 
+        function normalizeText(str) {
+            return str
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd')
+                .trim();
+        }
+
         searchInput.addEventListener('input', function () {
-            const keyword = this.value.toLowerCase().trim();
+            const keyword = normalizeText(this.value);
             let totalVisibleCards = 0;
 
             cards.forEach(card => {
@@ -351,7 +361,7 @@
                 let visibleItems = 0;
 
                 items.forEach(item => {
-                    const text = item.textContent.toLowerCase();
+                    const text = normalizeText(item.textContent);
                     if (text.includes(keyword)) {
                         item.style.display = '';
                         visibleItems++;
