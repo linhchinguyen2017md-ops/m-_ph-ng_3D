@@ -2064,24 +2064,28 @@ body {
 }
 
 .mk5s-gicon.off {
-  color: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.035);
   filter: none;
 }
 
 .mk5s-gicon.red.on {
-  color: #ef4444;
-  filter: drop-shadow(0 0 8px rgba(239, 68, 68, 0.9));
+  color: #ff2222;
+  filter: drop-shadow(0 0 9px rgba(255, 34, 34, 0.95));
+}
+
+@keyframes mk5sRedBlink {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 11px rgba(255, 30, 30, 1)); }
+  50% { opacity: 0.42; filter: drop-shadow(0 0 4px rgba(255, 30, 30, 0.65)); }
 }
 
 .mk5s-gicon.red.blink-fast {
-  color: #ef4444;
-  filter: drop-shadow(0 0 10px rgba(239, 68, 68, 1));
-  animation: pulse-dot 0.45s infinite;
+  color: #ff1e1e;
+  animation: mk5sRedBlink 0.6s ease-in-out infinite;
 }
 
 .mk5s-gicon.blue.on {
-  color: #38bdf8;
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.9));
+  color: #1d88ff;
+  filter: drop-shadow(0 0 9px rgba(29, 136, 255, 0.95));
 }
 
 .mk5s-gicon.green.on {
@@ -2349,20 +2353,50 @@ body {
 }
 
 .mk5s-rtile {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  gap: 2px;
+  font-size: 15px;
   line-height: 1;
+  padding: 2px;
 }
-.mk5s-rtile small { font-size: 8.5px; margin-top: 2px; }
-.mk5s-rtile.sd { background: #dc2626; border-color: #fca5a5; animation: pulse-dot 0.55s infinite; }
-.mk5s-rtile.wrn { background: #d97706; border-color: #fde68a; }
-.mk5s-rtile.srv { background: #0284c7; border-color: #bae6fd; }
-.mk5s-rtile.st-loaded { background: #657483; border-color: #cbd5e1; }
-.mk5s-run-ic { font-size: 16px; font-weight: 700; }
+.mk5s-svg-ic { display: block; flex-shrink: 0; }
+.mk5s-rtile.dim { color: rgba(255, 255, 255, 0.28); background: #5a6470; }
+.mk5s-rtile small,
+.mk5s-op-lbl { font-size: 8px; font-weight: 800; letter-spacing: 0.03em; margin-top: 1px; }
+.mk5s-rtile-cnt {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  background: #ffffff;
+  color: #b91c1c;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 12px;
+  min-width: 12px;
+  padding: 0 3px;
+  border-radius: 99px;
+}
+.mk5s-rtile.sd { background: #dc2626; color: #ffffff; border-color: #fca5a5; animation: pulse-dot 0.6s infinite; }
+.mk5s-rtile.wrn { background: #d97706; color: #ffffff; border-color: #fde68a; }
+.mk5s-rtile.srv {
+  background: #58697c;
+  color: #38bdf8;
+  border-color: #38bdf8;
+  box-shadow: inset 0 0 8px rgba(56, 189, 248, 0.25);
+}
+.mk5s-rtile-op {
+  color: #ffffff;
+  background: #67727e;
+}
+.mk5s-rtile-op.st-stopped { color: #cbd5e1; }
+.mk5s-rtile-op.st-shutdown { background: #67727e; color: #ffffff; }
+.mk5s-tile.tile-sd { border-color: #ef4444; background: rgba(220, 38, 38, 0.25); }
+.mk5s-tile.tile-wrn { border-color: #f59e0b; background: rgba(217, 119, 6, 0.22); }
 
 /* QUICK ACCESS SCREEN (Exact Video 2 04:17 & Video 3 05:29) */
 .mk5s-quick-wrap {
@@ -2532,21 +2566,101 @@ body {
 .mk5s-ev-title { font-weight: 600; }
 .mk5s-ev-ts { font-size: 10px; opacity: 0.92; }
 
-/* STATUS CHECKMARK & RESET */
-.mk5s-status-ok {
+/* STATUS SCREEN — Exact 1:1 Match to Real WUX511751 Photos 1, 3, 7 & Video 5 */
+.mk5s-status-canvas {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0;
+  background: #6c7f95;
+}
+.mk5s-status-ok-wrap {
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px;
+}
+.mk5s-status-ok {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 38px;
-  font-weight: 700;
   color: #ffffff;
 }
+.mk5s-status-live-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-left: 4px solid #52e33b;
+  border-radius: 4px;
+  padding: 6px 9px;
+  color: #ffffff;
+}
+.mk5s-status-live-card.st-running { border-left-color: #22c6ff; }
+.mk5s-status-live-card.st-starting { border-left-color: #f59e0b; }
+.mk5s-status-live-card.st-standby { border-left-color: #38bdf8; }
+.mk5s-status-live-card.st-stopped { border-left-color: #94a3b8; }
+.mk5s-slc-ic { display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.mk5s-slc-info { min-width: 0; flex: 1; }
+.mk5s-slc-info strong { display: block; font-size: 11px; line-height: 1.25; }
+.mk5s-slc-meta { font-size: 9.5px; color: #dbeafe; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.mk5s-status-banner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: rgba(15, 23, 42, 0.38);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 10px;
+  color: #ffffff;
+}
+.mk5s-status-banner.st-shutdown { background: rgba(185, 28, 28, 0.62); }
+.mk5s-sb-ic { display: inline-flex; align-items: center; flex-shrink: 0; }
+.mk5s-sb-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mk5s-sb-cnt { background: rgba(0, 0, 0, 0.35); padding: 1px 6px; border-radius: 99px; font-size: 9px; font-weight: 800; }
+
+.mk5s-status-list { flex: 1; }
+.mk5s-status-row {
+  width: 100%;
+  padding: 9px 11px;
+  background: rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 11px;
+}
+.mk5s-status-row:hover { background: rgba(255, 255, 255, 0.14); }
+.mk5s-st-left { display: inline-flex; align-items: center; gap: 7px; min-width: 0; text-align: left; font-weight: 600; }
+.mk5s-st-ic { display: inline-flex; align-items: center; font-style: normal; opacity: 0.95; flex-shrink: 0; }
+.mk5s-st-right { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.mk5s-st-val { font-size: 10.5px; color: #f8fafc; }
+.mk5s-st-tri { display: inline-flex; align-items: center; }
+.mk5s-st-chev { font-size: 17px; line-height: 1; font-weight: 300; color: #ffffff; }
+
 .mk5s-status-ftr {
   display: flex;
   justify-content: center;
-  padding: 6px;
+  padding: 7px 6px 8px;
+  background: transparent;
 }
+.mk5s-reset-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: transform 0.12s ease;
+}
+.mk5s-reset-btn:hover { transform: scale(1.08); }
+.mk5s-reset-btn:active { transform: scale(0.95); }
 .mk5s-reset-circle {
   width: 28px;
   height: 28px;
@@ -2581,29 +2695,48 @@ body {
   padding: 3px;
 }
 .mk5s-srv-center {
+  position: relative;
   flex: 1;
   display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 30px 34px 10px;
+}
+.mk5s-srv-bars-area {
+  width: 100%;
+  display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 26px 12px 10px;
+  gap: 6px;
 }
 .mk5s-srv-line {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  width: 100%;
 }
-.mk5s-srv-lv { font-weight: 700; font-size: 13px; }
+.mk5s-srv-line.overdue .mk5s-srv-lv { color: #ff4d4f; }
+.mk5s-srv-lv { font-weight: 800; font-size: 12px; width: 14px; text-align: right; color: #ffffff; }
 .mk5s-srv-barwrap {
   position: relative;
   flex: 1;
-  height: 24px;
-  background: #67707a;
-  border: 1px solid #cbd5e1;
+  height: 21px;
+  background: rgba(15, 23, 42, 0.22);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 2px;
   overflow: hidden;
+}
+.mk5s-srv-barwrap.overdue {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #ff2d2d;
+}
+.mk5s-srv-barwrap.overdue .mk5s-srv-bartxt {
+  color: #ff1e1e;
+  font-weight: 800;
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.25);
 }
 .mk5s-srv-barfill {
   height: 100%;
-  background: #84cc16;
+  background: #22c55e;
 }
 .mk5s-srv-bartxt {
   position: absolute;
@@ -2611,12 +2744,36 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   color: #ffffff;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
 }
-.mk5s-srv-foot { display: flex; justify-content: flex-end; }
+.mk5s-srv-side-ind {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.mk5s-srv-op-ic.due { color: #4ade80; }
+.mk5s-srv-op-ic.ok { color: #38bdf8; }
+.mk5s-srv-blue-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0ea5e9;
+  box-shadow: 0 0 6px #38bdf8;
+}
+.mk5s-srv-clk-ic { font-size: 12px; color: #38bdf8; }
+.mk5s-srv-foot {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+}
 .mk5s-srv-tabs {
   display: flex;
   flex-direction: column;
@@ -5919,12 +6076,12 @@ body.force-landscape .toast {
       <div class="sop-header fc-header">
         <div>
           <h3>🚨 Trung Tâm Mô Phỏng Lỗi &amp; Cảnh Báo Hệ Thống Khí Nén</h3>
-          <small>15 lỗi Máy nén khí • Sụt áp ống góp IA (4 mốc) &amp; OP4.0 • 10 lỗi Bộ sấy khí BD+ kèm hướng dẫn xử lý khẩn cấp</small>
+          <small>17 lỗi Máy nén khí (ZR630/ZR700VSD) • Sụt áp ống góp IA (4 mốc) &amp; OP4.0 • 10 lỗi Bộ sấy khí BD+</small>
         </div>
         <button id="btn-fc-close" class="sop-close-btn" title="Đóng [Esc]">✕</button>
       </div>
       <div class="sop-tabs">
-        <button class="sop-tab active" data-fc-tab="comp">⚙️ Lỗi Máy Nén (15)</button>
+        <button class="sop-tab active" data-fc-tab="comp">⚙️ Lỗi Máy Nén (17)</button>
         <button class="sop-tab" data-fc-tab="sys">💨 Sụt áp IA &amp; OP4.0</button>
         <button class="sop-tab" data-fc-tab="dryer">💧 Lỗi Bộ Sấy Khí (10)</button>
       </div>
@@ -6299,13 +6456,17 @@ body.force-landscape .toast {
                   <div id="mk5s-screen" class="mk5s-touch-viewport" aria-live="polite"></div>
                 </div>
 
-                <!-- Right 4 Glowing Glass Icon LEDs (Red Alarm, Blue Service, Green Auto, Orange Voltage) -->
+                <!-- Right 4 Glowing Glass Icon LEDs (Red Alarm, Blue Service, Green Auto, Orange Voltage — Exact Photos 1–7!) -->
                 <div class="mk5s-right-leds">
                   <div id="mk5s-led-alarm" class="mk5s-gicon red off" title="Cảnh báo / Trip (Đỏ sáng = Warning, Đỏ nháy = Shutdown)">
-                    <svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3L2 20h20L12 3zm0 5.5v5.5m0 2.5v1" stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity="0.22" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path d="M12 2.8 L22 20.2 H2 Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                      <rect x="11" y="9" width="2" height="6" rx="0.8" fill="#180404"/>
+                      <circle cx="12" cy="17.5" r="1.15" fill="#180404"/>
+                    </svg>
                   </div>
                   <div id="mk5s-led-service" class="mk5s-gicon blue off" title="Đến kỳ bảo trì bảo dưỡng (Xanh dương)">
-                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg viewBox="0 0 24 24" width="21" height="21"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </div>
                   <div id="mk5s-led-auto" class="mk5s-gicon green on" title="Máy đang chạy / Tự động (Xanh lá)">
                     <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 9 9m0 0a9 9 0 0 1-9 9m0 0a9 9 0 0 1-9-9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
@@ -6436,6 +6597,7 @@ body.force-landscape .toast {
           <div id="preset-row-mk5s" class="preset-mini-row hidden">
             <span class="tray-lbl">Cảm ứng ZR700:</span>
             <button class="chip-btn" data-mk5s-preset="mk5s_main">Màn hình chính</button>
+            <button class="chip-btn" data-mk5s-preset="mk5s_status">Status</button>
             <button class="chip-btn" data-mk5s-preset="mk5s_quick">Truy cập nhanh</button>
             <button class="chip-btn" data-mk5s-preset="mk5s_menu">Menu (6 mục)</button>
             <button class="chip-btn" data-mk5s-preset="mk5s_ccm">Đổi LAN/Local</button>
@@ -6466,7 +6628,7 @@ body.force-landscape .toast {
             <label><input type="checkbox" data-fault="highElem1Temp" /> Quá nhiệt E1</label>
             <label><input type="checkbox" data-fault="coolingWaterFail" /> Mất CCW</label>
             <label><input type="checkbox" data-fault="lowOilPressure" /> Áp dầu thấp</label>
-            <button class="chip-btn danger-chip" data-open-fault-center="comp">🚨 Đầy đủ (15 lỗi)…</button>
+            <button class="chip-btn danger-chip" data-open-fault-center="comp">🚨 Đầy đủ (17 lỗi)…</button>
           </div>
 
           <div id="fault-strip-dryer" class="fault-strip hidden">
@@ -7042,6 +7204,8 @@ class ZR630Simulator {
       blowoffStuckOpen: false,
       blowoffStuckClosed: false,
       autoDrainFault: false,
+      mainMotorConverterAlarm: false,
+      serviceDue: false,
     };
 
     this.stateTimer = 0;
@@ -7501,15 +7665,17 @@ class ZR630Simulator {
   }
 
   resetNextService() {
-    this.service.lastServiceLevel = this.servicePlan.nextType === 'n/a' ? 'A' : this.servicePlan.nextType;
+    this.faults.serviceDue = false;
+    this.service.lastServiceLevel = this.servicePlan.nextType === 'n/a' ? 'I' : this.servicePlan.nextType;
     this.service.lastServiceHours = this.counters.runningHours;
-    this.service.levelI.remaining = this.service.levelI.interval;
-    this.service.levelA.remaining = this.service.levelA.interval;
+    this.service.levelI.remaining = this.service.levelI.interval; // 2000 / 2000 hrs (Photo 6!)
+    this.service.levelA.remaining = Math.min(2000, this.service.levelA.interval); // 2000 / 4000 hrs (Photo 6!)
     this.service.nextTargetHours = this.counters.runningHours + this.service.levelI.interval;
     this.servicePlan.status = 'Ok';
     this.servicePlan.hoursToService = this.service.levelI.interval;
     this.servicePlan.daysToService = Math.round(this.service.levelI.interval / 24);
-    this.logEvent('INFO', `Reset Service Timer (${this.service.lastServiceLevel}) thành công tại ${this.counters.runningHours} hrs.`, 'Service reset');
+    this.activeServiceWarnings = this.activeServiceWarnings.filter((w) => w.code !== 'SV-01');
+    this.logEvent('INFO', `Reset Service Timer (${this.service.lastServiceLevel}) thành công tại ${this.counters.runningHours} hrs (I: 2000/2000h, A: 2000/4000h).`, 'Service reset');
     this.emit();
   }
 
@@ -7550,8 +7716,21 @@ class ZR630Simulator {
       motorOverload: 'Lỗi Motor Overload (Quá tải động cơ)',
       blowoffStuckOpen: 'Van xả tải (Blow-off Valve) kẹt mở',
       blowoffStuckClosed: 'Van xả tải (Blow-off Valve) kẹt đóng',
-      autoDrainFault: 'Lỗi van xả nước ngưng Auto Drain (MNK)',
+      autoDrainFault: this.isVsd ? 'Condensate Drain IC not OK (Van xả nước ngưng)' : 'Electr. Condensate Drain Open (Van xả nước ngưng)',
+      mainMotorConverterAlarm: 'Main Motor Converter Alarm (Lỗi biến tần VSD)',
+      serviceDue: 'Đến kỳ bảo dưỡng định kỳ (Service Due -1 / 2000 hrs)',
     };
+    if (faultName === 'serviceDue') {
+      if (enabled) {
+        this.servicePlan.status = 'Due';
+        this.servicePlan.hoursToService = -1;
+        this.service.levelI.remaining = -1;
+      } else {
+        this.servicePlan.status = 'Ok';
+        this.servicePlan.hoursToService = 2000;
+        this.service.levelI.remaining = 2000;
+      }
+    }
     this.logEvent(enabled ? 'WARN' : 'INFO', `${enabled ? 'Kích hoạt' : 'Gỡ bỏ'}: ${labels[faultName] || faultName}`, 'Fault simulation');
     this.emit();
   }
@@ -7824,17 +8003,17 @@ class ZR630Simulator {
     // === EVN Appendix S902263 01-03v0 §3.22 Dynamic Protection Checks ===
     const p = this.protections;
 
-    // 1. Dp Air Filter (Service Warning at 0.052 bar, Shutdown at 0.070 bar)
+    // 1. Dp Air Filter (Service Warning at -0.052 bar, Shutdown at -0.070 bar — exact Photo 2 Mk IV LCD!)
     this.setServiceWarning(
       'SV-02',
       'Dp Air Filter',
       this.sensors.dpAirFilterBar >= p.dpAirFilter.warn,
-      `${this.sensors.dpAirFilterBar.toFixed(3)} bar`,
-      `${p.dpAirFilter.warn.toFixed(3)} bar`
+      `${(-this.sensors.dpAirFilterBar).toFixed(3)} bar`,
+      `${(-p.dpAirFilter.warn).toFixed(3)} bar`
     );
     if (this.sensors.dpAirFilterBar >= p.dpAirFilter.shutdown && !this.hasShutdown) {
-      this.triggerShutdown('SD-02', 'Dp Air Filter', `${this.sensors.dpAirFilterBar.toFixed(3)} bar`, `${p.dpAirFilter.shutdown.toFixed(3)} bar`);
-      this.logEvent('ALARM', `Dp Air Filter shutdown: ${this.sensors.dpAirFilterBar.toFixed(3)} bar`, 'Shutdown originator');
+      this.triggerShutdown('SD-02', 'Dp Air Filter', `${(-this.sensors.dpAirFilterBar).toFixed(3)} bar`, `${(-p.dpAirFilter.shutdown).toFixed(3)} bar`);
+      this.logEvent('ALARM', `Dp Air Filter shutdown: ${(-this.sensors.dpAirFilterBar).toFixed(3)} bar`, 'Shutdown originator');
     }
 
     // 2. Element 1 Outlet Temp (Shut.Warn 225°C, Shutdown 235°C)
@@ -7971,21 +8150,47 @@ class ZR630Simulator {
     }
 
     if (this.faults.starterFeedback && !this.hasShutdown) {
-      this.triggerShutdown('SD-20', 'Starter Feedback', 'Contact Open', 'MCC Feedback');
+      this.triggerShutdown('SD-20', 'Starter Feedback Contact', 'Closed', 'Closed');
       this.logEvent('ALARM', 'Lỗi Starter Feedback Contact (Tiếp điểm phụ tủ MCC / máy cắt không phản hồi)!', 'Shutdown originator');
     }
 
     if (this.faults.motorOverload && !this.hasShutdown) {
-      this.triggerShutdown('SD-21', 'Motor Overload', `${Math.round(this.sensors.motorCurrentA)} A`, 'Overload Relay');
-      this.logEvent('ALARM', 'Motor Overload Trip! Không Reset ngay — vần trục & đo cách điện Megger trước khi chạy lại!', 'Shutdown originator');
+      this.triggerShutdown('SD-21', 'Overload Motor', 'Closed', 'Closed');
+      this.logEvent('ALARM', 'Overload Motor Trip! Không Reset ngay — vần trục & đo cách điện Megger trước khi chạy lại!', 'Shutdown originator');
     }
+
+    if (this.faults.mainMotorConverterAlarm && !this.hasShutdown) {
+      this.triggerShutdown('SD-22', 'Main Motor Converter Alarm', 'Fault', 'Converter');
+      this.logEvent('ALARM', 'Main Motor Converter Alarm (Lỗi biến tần VSD động cơ chính)!', 'Shutdown originator');
+    }
+
+    if (this.faults.autoDrainFault) {
+      if (this.isVsd) {
+        // Real WUX511751 Photo 7: "Condensate Drain IC not OK"
+        this.setWarning('WR-25', 'Condensate Drain IC not OK', true, '', 'IC Drain');
+      } else if (!this.hasShutdown) {
+        // Real ZR630 Mk IV Photo 2: "Electr. Condensate Drain   Open / Shutdown   Open"
+        this.triggerShutdown('SD-25', 'Electr. Condensate Drain', 'Open', 'Open');
+        this.logEvent('ALARM', 'Electr. Condensate Drain Open — Shutdown bảo vệ chống ngập bình tách IC/AC!', 'Shutdown originator');
+      }
+    } else {
+      this.setWarning('WR-25', 'Condensate Drain IC not OK', false);
+    }
+
+    // Service Plan Due (Photos 2, 4, 5 — Level I -1/2000 hrs)
+    this.setServiceWarning(
+      'SV-01',
+      'Running Hours',
+      Boolean(this.faults.serviceDue || this.servicePlan.status === 'Due'),
+      `${this.counters.runningHours} hrs`,
+      '2000 4000 8000'
+    );
 
     this.setWarning('WR-20', 'Cooler Tube Leak', this.faults.coolerTubeLeak, 'Nước CCW lọt khí', 'Moisture Trap');
     this.setWarning('WR-21', 'Loading Fail (Unloader)', this.faults.loadingFail && this.state === COMPRESSOR_STATES.LOADED, 'IC = 0.0 bar', 'Unloader Valve');
     this.setWarning('WR-22', 'Unload Fail (>8.6 bar)', this.faults.unloadFail && this.state === COMPRESSOR_STATES.LOADED, `${this.sensors.compressorOutletBar.toFixed(1)} bar`, 'Safety Valve 11b');
     this.setWarning('WR-23', 'Blow-off Stuck Open', this.faults.blowoffStuckOpen && isRunning, 'Xả ồn Silencer', 'Sụt áp IA');
     this.setWarning('WR-24', 'Blow-off Stuck Closed', this.faults.blowoffStuckClosed && isRunning, 'Quá tải Unload', 'Motor Overload');
-    this.setWarning('WR-25', 'Auto Drain Fault', this.faults.autoDrainFault, 'Ngập bình tách', 'Xả van tay');
     this.setWarning('WR-26', 'Oil Filter DP High', this.faults.cloggedOilFilter, `${this.sensors.oilPressureBar.toFixed(2)} bar`, '< 1.30 bar');
 
     // 1-second trend sampling
@@ -9338,12 +9543,17 @@ class ElektronikonFirmware {
       return;
     }
 
-    // Authentic Mk IV Mainscreen F3 = Unload / Load (NOT for VSD!) or Reset on Shutdown
+    // Authentic Mk IV Mainscreen F3 = Unload / Load (NOT for VSD!) or Reset on Shutdown / Service Due
     if (this.screen === 'MAINSCREEN') {
       if (this.sim.hasShutdown) {
         const res = this.sim.resetAlarms();
         if (!res.ok) this.onFeedback(res.reason, 'warn');
         else this.onFeedback('Đã Reset Shutdown.');
+        return;
+      }
+      if (this.sim.faults.serviceDue || this.sim.servicePlan.status === 'Due') {
+        this.sim.resetNextService();
+        this.onFeedback('Đã Reset cảnh báo bảo dưỡng định kỳ (Running Hours).');
         return;
       }
       if (!this.sim.isVsd) {
@@ -9515,14 +9725,46 @@ class ElektronikonFirmware {
 
     switch (this.screen) {
       case 'MAINSCREEN': {
+        // Exact Real ZR 630 Mk IV LCD Shutdown Display (Photo 2 Rows 2–7):
+        // Line 0: <Label>                         <Actual / Open / Closed>
+        // Line 1: (blank)
+        // Line 2: Shutdown     Minimum / Maximum  <Limit>  (or Shutdown       Open/Closed)
+        // Line 3: Menu     ***             *** Reset
+        if (this.sim.hasShutdown && this.sim.activeShutdowns[0]) {
+          const sd = this.sim.activeShutdowns[0];
+          const isMin = sd.code === 'SD-07' || sd.code === 'SD-02';
+          const isDigital = sd.value === 'Open' || sd.value === 'Closed';
+          // Show live dropping sensor values (Oil Pressure -> 0.07 bar, Dp Air Filter -> -0.072 bar) matching Photo 2!
+          let liveVal = sd.value || 'Active';
+          if (sd.code === 'SD-07') liveVal = this.fmtP(s.oilPressureBar, 2);
+          else if (sd.code === 'SD-02') liveVal = `${(-s.dpAirFilterBar).toFixed(3)} bar`;
+          const line0 = makeRow(sd.label, liveVal, ' ', false);
+          const line1 = makeRow('', '', ' ', false);
+          const line2 = isDigital
+            ? makeRow('Shutdown', `${sd.limit || sd.value}         `, ' ', false)
+            : isMin
+            ? makeRow('Shutdown    Minimum', sd.limit || '', ' ', false)
+            : makeRow('Shutdown    Maximum', sd.limit || '', ' ', false);
+          const line3 = makeSoftKeysRow('Menu', '', 'Reset', this.blinkOn);
+          return [line0, line1, line2, line3];
+        }
+
+        // Exact Real ZR 630 Mk IV Service Due LCD Screen (Photo 2 Row 1):
+        // Running Hours / Level   2000  4000  8000 / <hrs> hrs / Menu  ***  *** Reset
+        if (this.sim.faults.serviceDue || this.sim.servicePlan.status === 'Due') {
+          return [
+            makeRow('Running Hours', '', ' ', false),
+            makeRow('Level', '2000  4000  8000', ' ', false),
+            makeRow('', `${this.sim.counters.runningHours} hrs`, ' ', false),
+            makeSoftKeysRow('Menu', '', 'Reset', this.blinkOn),
+          ];
+        }
+
         const line1 = makeRow('Compressor Outlet', outletStr, ' ', false);
-        const hasIssue = this.sim.hasShutdown || this.sim.hasWarning || this.sim.hasServiceWarning;
+        const hasIssue = this.sim.hasWarning || this.sim.hasServiceWarning;
 
         let line2 = makeRow('', '', ' ', false);
-        if (this.sim.hasShutdown) {
-          const msg = this.blinkOn ? `*** Shutdown: ${this.sim.activeShutdowns[0].label}` : `    Shutdown: ${this.sim.activeShutdowns[0].label}`;
-          line2 = makeRow(msg.slice(0, 38), '', '!', false);
-        } else if (this.sim.hasWarning) {
+        if (this.sim.hasWarning) {
           const msg = this.blinkOn ? `*** Shutd. Warn.: ${this.sim.activeWarnings[0].label}` : `    Shutd. Warn.: ${this.sim.activeWarnings[0].label}`;
           line2 = makeRow(msg.slice(0, 38), '', '!', false);
         } else if (this.sim.hasServiceWarning) {
@@ -9535,9 +9777,7 @@ class ElektronikonFirmware {
 
         // Exact Mk IV §3.7/§5.7 & Plant SOP soft keys: F1=Menu, F2=blank, F3=Unload/Load (Fixed Speed only!) or Reset
         let f3 = '';
-        if (this.sim.hasShutdown) {
-          f3 = 'Reset';
-        } else if (
+        if (
           !this.sim.isVsd &&
           (this.sim.state === COMPRESSOR_STATES.LOADED || this.sim.state === COMPRESSOR_STATES.STARTING)
         ) {
@@ -9596,36 +9836,53 @@ class ElektronikonFirmware {
 
       case 'STATUS_DETAIL': {
         const catId = this.detailContext?.catId;
+        if (catId === 'SHUTDOWN' && this.sim.activeShutdowns[0]) {
+          const sd = this.sim.activeShutdowns[0];
+          const isMin = sd.code === 'SD-07' || sd.code === 'SD-02';
+          const isDigital = sd.value === 'Open' || sd.value === 'Closed';
+          return [
+            makeRow(sd.label, sd.value || 'Active', ' ', false),
+            makeRow('', '', ' ', false),
+            isDigital
+              ? makeRow('Shutdown', `${sd.limit || sd.value}         `, ' ', false)
+              : isMin
+              ? makeRow('Shutdown    Minimum', sd.limit || '', ' ', false)
+              : makeRow('Shutdown    Maximum', sd.limit || '', ' ', false),
+            makeSoftKeysRow('Menu', '', 'Reset', this.blinkOn),
+          ];
+        }
+        if (catId === 'SERVICE') {
+          // Exact Real ZR 630 Photo 2 Row 1: Running Hours / Level 2000 4000 8000 / 56006 hrs / Menu *** *** Reset
+          const sv = this.sim.activeServiceWarnings.find((x) => x.code !== 'SV-01');
+          if (sv) {
+            return [
+              makeRow(sv.label, sv.value, ' ', false),
+              makeRow('', '', ' ', false),
+              makeRow('Service Warn.', sv.limit, ' ', false),
+              makeSoftKeysRow('Menu', '', 'Reset', this.blinkOn),
+            ];
+          }
+          return [
+            makeRow('Running Hours', '', ' ', false),
+            makeRow('Level', '2000  4000  8000', ' ', false),
+            makeRow('', `${this.sim.counters.runningHours} hrs`, ' ', false),
+            makeSoftKeysRow('Menu', '', 'Reset', this.blinkOn),
+          ];
+        }
         let title = 'Status Detail';
         let row2 = makeRow('', '', ' ', false);
         let row3 = makeRow('', '', ' ', false);
-        if (catId === 'SHUTDOWN' && this.sim.activeShutdowns[0]) {
-          const sd = this.sim.activeShutdowns[0];
-          title = `${this.blinkOn ? '*** ' : '    '}${sd.label}`;
-          row2 = makeRow('Actual', sd.value || 'Active', '!', false);
-          row3 = makeRow('Shutdown Limit', sd.limit || 'Tripped', ' ', false);
-        } else if (catId === 'PROTECTION' && this.sim.activeWarnings[0]) {
+        if (catId === 'PROTECTION' && this.sim.activeWarnings[0]) {
           const w = this.sim.activeWarnings[0];
-          title = `${this.blinkOn ? '*** ' : '    '}${w.label}`;
+          title = w.label;
           row2 = makeRow('Actual', w.value || 'High', '!', false);
           row3 = makeRow('Warning Limit', w.limit || '-', ' ', false);
-        } else if (catId === 'SERVICE') {
-          const sv = this.sim.activeServiceWarnings[0];
-          if (sv) {
-            title = `${this.blinkOn ? '*** ' : '    '}${sv.label}`;
-            row2 = makeRow('Actual', sv.value, '!', false);
-            row3 = makeRow('Service Limit', sv.limit, ' ', false);
-          } else {
-            title = `${this.blinkOn ? '*** ' : '    '}Service Plan Due`;
-            row2 = makeRow('Next Service Level', this.sim.servicePlan.nextType, ' ', false);
-            row3 = makeRow('Remaining', `${this.sim.servicePlan.hoursToService} hrs`, ' ', false);
-          }
         }
         return [
           makeRow(title, '', ' ', false),
           row2,
           row3,
-          makeSoftKeysRow('Menu', '', 'Reset'),
+          makeSoftKeysRow('Menu', '', 'Reset', this.blinkOn),
         ];
       }
 
@@ -9951,7 +10208,9 @@ class ElektronikonMk5sTouch {
 
     // Active detail selections
     this.selectedAlarmKey = null;
+    this.selectedStatusIssue = null;
     this.selectedSnapshotIdx = 0;
+    this._lastIssueSig = '';
 
     // Authentic dark modal popup state (CCM, Setpoint, Language, Digital SP, Security Code, Week Timer add)
     this.modal = null;
@@ -10123,6 +10382,10 @@ class ElektronikonMk5sTouch {
     switch (preset) {
       case 'mk5s_main':
         this.screen = 'MAIN';
+        break;
+      case 'mk5s_status':
+        this.stack = ['MENU', 'DATA'];
+        this.screen = 'DATA_STATUS';
         break;
       case 'mk5s_quick':
         this.screen = 'QUICK';
@@ -10384,6 +10647,10 @@ class ElektronikonMk5sTouch {
         this.selectedAlarmKey = value;
         this.navigate('MS_ALARM_DETAIL', true);
         break;
+      case 'open-status-detail':
+        this.selectedStatusIssue = Number(value) || 0;
+        this.navigate('DATA_STATUS_DETAIL', true);
+        break;
       case 'open-snapshot':
         this.selectedSnapshotIdx = Number(value) || 0;
         this.navigate('EVENT_SNAP_MENU', true);
@@ -10458,6 +10725,225 @@ class ElektronikonMk5sTouch {
         <button class="mk5s-dot ${activePage === 'QUICK' ? 'active' : ''}" data-mk5s-act="page" data-mk5s-val="QUICK"></button>
       </div>
     `;
+  }
+
+  // Authentic Atlas Copco Elektronikon® Touch SVG Status Symbols (Manual 85263D–85270D, 85290D, 85298D)
+  _getOpStatusMeta() {
+    const c = this.sim;
+    if (c.hasShutdown || c.eStopPressed) {
+      return {
+        key: 'shutdown',
+        code: '85268D',
+        short: 'TRIP',
+        label: 'Shutdown — Không vào tải được',
+        sub: c.activeShutdowns[0]?.label || 'Emergency Stop / Trip',
+      };
+    }
+    if (c.state === COMPRESSOR_STATES.LOADED) {
+      return {
+        key: 'loaded',
+        code: '85267D',
+        short: 'LOAD',
+        label: 'Loaded — Máy chạy có tải',
+        sub: `VSD ${c.vsdRpm} rpm (${c.vsdSpeedPct.toFixed(0)}%)`,
+      };
+    }
+    if (c.state === COMPRESSOR_STATES.MANUAL_UNLOAD) {
+      return {
+        key: 'running',
+        code: '85265D',
+        short: 'MAN.UNL',
+        label: 'Manual Unload — Chạy không tải tay',
+        sub: `VSD ${c.vsdRpm} rpm (Không tải)`,
+      };
+    }
+    if (c.state === COMPRESSOR_STATES.UNLOADED) {
+      return {
+        key: 'running',
+        code: '85264D',
+        short: 'UNLOAD',
+        label: 'Unloaded — Máy chạy không tải',
+        sub: `VSD ${c.vsdRpm} rpm (Không tải)`,
+      };
+    }
+    if (c.state === COMPRESSOR_STATES.STARTING) {
+      return {
+        key: 'starting',
+        code: '85263D',
+        short: 'START',
+        label: 'Starting — Động cơ đang khởi động',
+        sub: 'Đang tăng tốc VSD...',
+      };
+    }
+    if (c.autoOperation) {
+      return {
+        key: 'standby',
+        code: '85263D',
+        short: 'STBY',
+        label: 'Standby — Động cơ đang chờ tự động',
+        sub: 'Sẵn sàng tự khởi động theo áp suất',
+      };
+    }
+    return {
+      key: 'stopped',
+      code: '85270D',
+      short: 'STOP',
+      label: 'Manual Stop — Dừng thủ công',
+      sub: 'Nhấn phím I để khởi động máy',
+    };
+  }
+
+  _opStatusIconSvg(size = 24) {
+    const meta = this._getOpStatusMeta();
+    // Exact Atlas Copco C-block compression chamber outline used in 85263D, 85264D, 85265D, 85267D, 85268D
+    const chamber = `<path d="M12 13 V10.5 Q12 8.5 14 8.5 H23 Q25 8.5 25 10.5 V21.5 Q25 23.5 23 23.5 H14 Q12 23.5 12 21.5 V19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>`;
+    const topDown = `<path d="M18.5 2.5 V6.3 M16.4 4.5 L18.5 6.7 L20.6 4.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const botUp = `<path d="M18.5 29.5 V25.7 M16.4 27.5 L18.5 25.3 L20.6 27.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`;
+
+    if (meta.code === '85267D') {
+      // Loaded: inward left arrow into compression chamber (Video 5 00:04 & Manual 85267D)
+      return `<svg class="mk5s-svg-ic" viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true">
+        ${chamber}${topDown}${botUp}
+        <path d="M4.5 16 H15.5 M12.6 13.2 L15.8 16 L12.6 18.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+    }
+    if (meta.code === '85264D' || meta.code === '85265D') {
+      // Unloaded / Manual Unload: split bypass arrows on left (Manual 85264D / 85265D)
+      return `<svg class="mk5s-svg-ic" viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true">
+        ${chamber}${topDown}${botUp}
+        <path d="M4.5 14.2 H7.5 V8.5 M5.6 10.4 L7.5 8.2 L9.4 10.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M4.5 17.8 H7.5 V23.5 M5.6 21.6 L7.5 23.8 L9.4 21.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+        ${meta.code === '85265D' ? `<circle cx="19" cy="16" r="2.2" fill="currentColor"/>` : ''}
+      </svg>`;
+    }
+    if (meta.code === '85263D') {
+      // Standby / Starting: chamber + top/bottom arrows + stopwatch badge (Manual 85263D)
+      return `<svg class="mk5s-svg-ic" viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true">
+        ${chamber}${topDown}${botUp}
+        <circle cx="25.5" cy="25.5" r="4.2" fill="#46525f" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M25.5 23.3 V25.5 L27.1 26.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>`;
+    }
+    if (meta.code === '85268D') {
+      // Cannot Load / Shutdown: chamber + bold diagonal slash (Manual 85268D)
+      return `<svg class="mk5s-svg-ic" viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true">
+        ${chamber}${topDown}${botUp}
+        <line x1="5" y1="5" x2="27" y2="27" stroke="#ff5c5c" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>`;
+    }
+    // Manual Stop (Manual 85270D: raised stop hand outline)
+    return `<svg class="mk5s-svg-ic" viewBox="0 0 32 32" width="${size}" height="${size}" aria-hidden="true">
+      <path d="M11 16 V8.5 a1.4 1.4 0 0 1 2.8 0 V14 M13.8 14 V6.8 a1.4 1.4 0 0 1 2.8 0 V14 M16.6 14 V7.5 a1.4 1.4 0 0 1 2.8 0 V14.5 M19.4 14.5 V10.2 a1.4 1.4 0 0 1 2.8 0 V20.5 c0 4.2-2.6 6.8-6.4 6.8 h-1.6 c-3.2 0-5.4-1.8-6.8-5.1 l-1.9-4.4 a1.4 1.4 0 0 1 2.5-1.2 l1.8 2.4 V16 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+  }
+
+  _warnTriSvg(size = 20, stroke = 'currentColor') {
+    return `<svg class="mk5s-svg-ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">
+      <path d="M12 3.2 L21.4 19.6 Q22 20.6 20.8 20.6 H3.2 Q2 20.6 2.6 19.6 Z" fill="none" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="12" y1="9.2" x2="12" y2="14.4" stroke="${stroke}" stroke-width="2.1" stroke-linecap="round"/>
+      <circle cx="12" cy="17.5" r="1.25" fill="${stroke}"/>
+    </svg>`;
+  }
+
+  _serviceHandSvg(size = 20) {
+    return `<svg class="mk5s-svg-ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">
+      <path d="M14.8 4.4 a3.8 3.8 0 0 0-4.9 4.9 l-5.2 5.2 a1.8 1.8 0 0 0 2.5 2.5 l5.2-5.2 a3.8 3.8 0 0 0 4.9-4.9 l-2.1 2.1 -2.5-2.5 2.1-2.1 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+    </svg>`;
+  }
+
+  _shieldStarSvg(size = 16) {
+    // Exact 85298D Protection Shield icon seen on real WUX511751 Status photo
+    return `<svg class="mk5s-svg-ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">
+      <path d="M12 2.5 L20 5.5 V11.5 C20 16.4 16.6 20.2 12 21.8 C7.4 20.2 4 16.4 4 11.5 V5.5 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <polygon points="12,7.2 13.3,10.2 16.5,10.5 14,12.6 14.8,15.8 12,14.1 9.2,15.8 10,12.6 7.5,10.5 10.7,10.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+    </svg>`;
+  }
+
+  _resetIconSvg(size = 22) {
+    // Exact 85290D White Circular Reset Arrow button seen at bottom center of Status screen
+    return `<svg class="mk5s-svg-ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">
+      <circle cx="12" cy="12" r="10.2" fill="#ffffff"/>
+      <path d="M12 6.4 A5.6 5.6 0 1 1 7.2 14.8" fill="none" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="12,3.8 12,8.8 8.3,6.3" fill="#475569"/>
+    </svg>`;
+  }
+
+  _dataChartSvg(size = 15) {
+    return `<svg class="mk5s-svg-ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="15" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <polyline points="6,14 9.5,11 12.5,13 17.5,8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+  }
+
+  _srvTabSvg(kind, size = 20) {
+    if (kind === 'overview') {
+      return `<svg class="mk5s-svg-ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">
+        <path d="M13 4.5a3.5 3.5 0 0 0-4.4 4.4l-4.2 4.2a1.6 1.6 0 0 0 2.3 2.3l4.2-4.2A3.5 3.5 0 0 0 15.3 6.8l-1.8 1.8-2.2-2.2 1.7-1.9z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="12.5" y="13" width="8.5" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="14.5" y1="15.5" x2="19" y2="15.5" stroke="currentColor" stroke-width="1.4"/>
+        <line x1="14.5" y1="17.8" x2="17.8" y2="17.8" stroke="currentColor" stroke-width="1.4"/>
+      </svg>`;
+    }
+    if (kind === 'plan') {
+      return `<svg class="mk5s-svg-ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">
+        <path d="M10.5 4.2a3.2 3.2 0 0 0-4 4l-2.4 2.4a1.5 1.5 0 0 0 2.1 2.1l2.4-2.4a3.2 3.2 0 0 0 4-4l-1.6 1.6-2-2 1.5-1.7z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="12.5" y="11" width="8.5" height="9.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <line x1="14.5" y1="14" x2="19" y2="14" stroke="currentColor" stroke-width="1.4"/>
+        <line x1="14.5" y1="16.4" x2="19" y2="16.4" stroke="currentColor" stroke-width="1.4"/>
+        <line x1="14.5" y1="18.6" x2="17.5" y2="18.6" stroke="currentColor" stroke-width="1.4"/>
+      </svg>`;
+    }
+    return `<svg class="mk5s-svg-ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">
+      <path d="M11 4.2a3.2 3.2 0 0 0-4 4l-2.4 2.4a1.5 1.5 0 0 0 2.1 2.1l2.4-2.4a3.2 3.2 0 0 0 4-4l-1.6 1.6-2-2 1.5-1.7z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="16.8" cy="16.2" r="4.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M16.8 14 v2.4 l1.7 1.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  _getStatusIssues() {
+    const c = this.sim;
+    return [
+      ...c.activeShutdowns.map((x) => ({
+        code: x.code,
+        label: x.label,
+        val: x.code === 'SD-22' || x.code === 'SD-01' ? '' : (x.value || ''),
+        limit: x.limit || '',
+        kind: 'sd',
+        hasChevron: true,
+        sevText: 'SHUTDOWN (TRIP)',
+        iconType: /temp|outlet|inlet|winding|bearing/i.test(x.label)
+          ? 'temp'
+          : /press|filter|oil/i.test(x.label)
+          ? 'press'
+          : 'shield',
+      })),
+      ...c.activeWarnings.map((x) => ({
+        code: x.code,
+        label: x.label,
+        val: x.code === 'WR-25' ? '' : (x.value || ''),
+        limit: x.limit || '',
+        kind: x.code === 'WR-25' ? 'sd' : 'wrn',
+        hasChevron: x.code !== 'WR-25',
+        sevText: x.code === 'WR-25' ? 'ALARM (CONDENSATE DRAIN)' : 'WARNING (CẢNH BÁO)',
+        iconType: /temp|outlet|inlet|winding|bearing/i.test(x.label)
+          ? 'temp'
+          : /press|filter|oil/i.test(x.label)
+          ? 'press'
+          : 'shield',
+      })),
+      ...c.activeServiceWarnings
+        .filter((x) => x.code !== 'SV-01')
+        .map((x) => ({
+          code: x.code,
+          label: x.label,
+          val: x.value || '',
+          limit: x.limit || '',
+          kind: 'srv',
+          hasChevron: true,
+          sevText: 'SERVICE WARNING',
+          iconType: 'shield',
+        })),
+    ];
   }
 
   _renderModal() {
@@ -10568,6 +11054,13 @@ class ElektronikonMk5sTouch {
     const st = c.settings;
     let bodyHtml = '';
 
+    // Auto-present authentic Status screen on newly triggered Shutdown/Alarm (Photos 1, 3, 7) when sitting on MAIN
+    const curIssueSig = this._getStatusIssues().map((i) => `${i.code}:${i.label}`).join('|');
+    if (curIssueSig && curIssueSig !== this._lastIssueSig && this.screen === 'MAIN' && !this.modal && this.cleanRemaining === 0) {
+      this.screen = 'DATA_STATUS';
+    }
+    this._lastIssueSig = curIssueSig;
+
     // 0. CLEAN SCREEN (Exact Video 4 03:14: framed 15s countdown!)
     if (this.screen === 'CLEAN_SCREEN') {
       return `
@@ -10633,14 +11126,23 @@ class ElektronikonMk5sTouch {
               </div>
             </div>
 
-            <!-- Right Vertical 3 Status Tiles -->
+            <!-- Right Vertical 3 Status Tiles (Exact Atlas Copco Positions 4, 5, 6: Alarm / Service / Operating Status) -->
             <div class="mk5s-main-rightcol">
-              <button class="mk5s-card mk5s-rtile ${c.hasShutdown ? 'sd' : hasWarn ? 'wrn' : ''}" data-mk5s-act="goto" data-mk5s-val="DATA_STATUS" title="Trạng thái / Báo động">⚠</button>
-              <button class="mk5s-card mk5s-rtile ${hasSrv ? 'srv' : ''}" data-mk5s-act="goto" data-mk5s-val="SERVICE_VIEW" title="Bảo dưỡng định kỳ">🔧</button>
-              <button class="mk5s-card mk5s-rtile st-${c.getOperationalBadge().key}" data-mk5s-act="page" data-mk5s-val="QUICK" title="Trạng thái chạy: ${c.getStatusText()}">
-                <span class="mk5s-run-ic">${c.state === COMPRESSOR_STATES.LOADED ? '⭱' : c.isRunning ? '⭳' : '⏻'}</span>
-                <small class="mono">${c.state === COMPRESSOR_STATES.LOADED ? `${c.vsdSpeedPct.toFixed(0)}%` : 'STBY'}</small>
+              <button class="mk5s-card mk5s-rtile mk5s-rtile-alarm ${c.hasShutdown ? 'sd' : hasWarn ? 'wrn' : 'dim'}" data-mk5s-act="goto" data-mk5s-val="DATA_STATUS" title="Trạng thái báo động (Status)">
+                ${this._warnTriSvg(18, c.hasShutdown || hasWarn ? '#ffffff' : 'currentColor')}
+                ${c.activeShutdowns.length + c.activeWarnings.length > 0 ? `<span class="mk5s-rtile-cnt">${c.activeShutdowns.length + c.activeWarnings.length}</span>` : ''}
               </button>
+              <button class="mk5s-card mk5s-rtile mk5s-rtile-srv ${hasSrv ? 'srv' : 'dim'}" data-mk5s-act="goto" data-mk5s-val="SERVICE_VIEW" title="Bảo dưỡng định kỳ (Service)">
+                ${this._serviceHandSvg(18)}
+              </button>
+              ${(() => {
+                const op = this._getOpStatusMeta();
+                return `
+                  <button class="mk5s-card mk5s-rtile mk5s-rtile-op st-${op.key}" data-mk5s-act="goto" data-mk5s-val="DATA_OUTPUTS" title="${op.label} (${op.sub}) — Chạm xem Outputs">
+                    ${this._opStatusIconSvg(26)}
+                  </button>
+                `;
+              })()}
             </div>
           </div>
         </div>
@@ -10739,12 +11241,13 @@ class ElektronikonMk5sTouch {
 
     // 4. DATA (5 tiles — Video 4 00:00 & Video 5 02:01)
     if (this.screen === 'DATA') {
+      const issueCnt = this._getStatusIssues().length;
       const tiles = [
-        { id: 'DATA_STATUS', ic: '⚠', label: 'Status' },
-        { id: 'DATA_INPUTS', ic: '⇥', label: 'Inputs' },
-        { id: 'DATA_OUTPUTS', ic: '⇤', label: 'Outputs' },
-        { id: 'DATA_COUNTERS', ic: '⏱', label: 'Counters' },
-        { id: 'DATA_AUX', ic: '⧉', label: 'Aux. Equipment' },
+        { id: 'DATA_STATUS', ic: this._warnTriSvg(22, c.hasShutdown ? '#ff6b6b' : c.hasWarning ? '#fbbf24' : '#ffffff'), label: issueCnt > 0 ? `Status (${issueCnt})` : 'Status', cls: c.hasShutdown ? 'tile-sd' : c.hasWarning ? 'tile-wrn' : '' },
+        { id: 'DATA_INPUTS', ic: '⇥', label: 'Inputs', cls: '' },
+        { id: 'DATA_OUTPUTS', ic: '⇤', label: 'Outputs', cls: '' },
+        { id: 'DATA_COUNTERS', ic: '⏱', label: 'Counters', cls: '' },
+        { id: 'DATA_AUX', ic: '⧉', label: 'Aux. Equipment', cls: '' },
       ];
       return `
         ${this._topBar('Data')}
@@ -10753,7 +11256,7 @@ class ElektronikonMk5sTouch {
           <div class="mk5s-canvas">
             <div class="mk5s-tile-grid g5">
               ${tiles.map((t) => `
-                <button class="mk5s-tile" data-mk5s-act="goto" data-mk5s-val="${t.id}">
+                <button class="mk5s-tile ${t.cls}" data-mk5s-act="goto" data-mk5s-val="${t.id}">
                   <span class="mk5s-tile-ic">${t.ic}</span>
                   <span class="mk5s-tile-lbl">${t.label}</span>
                 </button>
@@ -10764,36 +11267,92 @@ class ElektronikonMk5sTouch {
       `;
     }
 
-    // 4a. DATA -> STATUS (Big ✓ checkmark when OK per Video 5 02:14; or Alarm list + bottom Reset ↻ per Photo!)
+    // 4a. DATA -> STATUS (Exact 1:1 Match to Real WUX511751 Photos 1, 3, 7 & Video 5 02:14!)
+    // On real Elektronikon® Touch, Status NEVER displays machine operating state (Load/Unload/RPM):
+    //  - Normal OK: ONLY a centered crisp white checkmark ✓ (Video 5 02:14)
+    //  - Active Alarm/Shutdown: ONLY active alarm rows + bottom-center circular Reset ↻ (Photos 1, 3, 7)
     if (this.screen === 'DATA_STATUS') {
-      const issues = [
-        ...c.activeShutdowns.map((x) => ({ label: x.label, val: x.value, kind: 'sd' })),
-        ...c.activeWarnings.map((x) => ({ label: x.label, val: x.value, kind: 'wrn' })),
-        ...c.activeServiceWarnings.map((x) => ({ label: x.label, val: x.value, kind: 'srv' })),
-      ];
-      bodyHtml = issues.length === 0
-        ? `<div class="mk5s-status-ok">✓</div>`
-        : `
-          <div class="mk5s-list">
-            ${issues.map((i) => `
-              <div class="mk5s-lrow alarm-${i.kind}">
-                <span>🛡 ${i.label}</span>
-                <span class="mk5s-lval">${i.kind === 'sd' ? '⚠' : '!'} ›</span>
-              </div>
-            `).join('')}
-          </div>
-          <div class="mk5s-status-ftr">
-            <button class="mk5s-reset-circle" data-mk5s-act="reset-alarms" title="Reset Alarms / Shutdown">↻</button>
+      const issues = this._getStatusIssues();
+
+      if (issues.length === 0) {
+        bodyHtml = `
+          <div class="mk5s-status-ok-wrap">
+            <div class="mk5s-status-ok" title="OK — Không có cảnh báo / sự cố">
+              <svg viewBox="0 0 36 36" width="42" height="42" aria-hidden="true">
+                <path d="M7 19.5 L14.5 27 L29.5 10.5" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
           </div>
         `;
+      } else {
+        bodyHtml = `
+          <div class="mk5s-list mk5s-status-list">
+            ${issues.map((i, idx) => {
+              const leftIc = i.iconType === 'temp' ? '🌡' : i.iconType === 'press' ? '⇢⇠' : this._shieldStarSvg(16);
+              const triStroke = i.kind === 'sd' ? '#ff3b3b' : '#fbbf24';
+              return `
+                <button class="mk5s-lrow clickable mk5s-status-row" data-mk5s-act="open-status-detail" data-mk5s-val="${idx}">
+                  <span class="mk5s-st-left"><i class="mk5s-st-ic">${leftIc}</i><span>${i.label}</span></span>
+                  <span class="mk5s-st-right">
+                    ${i.val ? `<strong class="mk5s-st-val mono">${i.val}</strong>` : ''}
+                    <span class="mk5s-st-tri">${this._warnTriSvg(16, triStroke)}</span>
+                    ${i.hasChevron ? `<span class="mk5s-st-chev">›</span>` : ''}
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+          <div class="mk5s-status-ftr">
+            <button class="mk5s-reset-btn" data-mk5s-act="reset-alarms" title="Reset Alarms / Shutdown">
+              ${this._resetIconSvg(26)}
+            </button>
+          </div>
+        `;
+      }
       return `
         ${this._topBar('Status')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '📉', target: 'DATA', title: 'Data' },
-            { ic: '⚠', target: 'DATA_STATUS', title: 'Status', active: true },
+            { ic: this._dataChartSvg(15), target: 'DATA', title: 'Data' },
+            { ic: this._warnTriSvg(15, 'currentColor'), target: 'DATA_STATUS', title: 'Status', active: true },
           ])}
-          <div class="mk5s-canvas col">${bodyHtml}</div>
+          <div class="mk5s-canvas col mk5s-status-canvas">${bodyHtml}</div>
+        </div>
+      `;
+    }
+
+    // 4a-detail. DATA -> STATUS -> ACTIVE ALARM DETAIL (Clicking › on any active status row!)
+    if (this.screen === 'DATA_STATUS_DETAIL') {
+      const issues = this._getStatusIssues();
+      const item = issues[this.selectedStatusIssue] || issues[0];
+      if (!item) {
+        this.screen = 'DATA_STATUS';
+        return this.renderHtml();
+      }
+      const triStroke = item.kind === 'sd' ? '#ff3b3b' : '#fbbf24';
+      return `
+        ${this._topBar('Status')}
+        <div class="mk5s-shell">
+          ${this._leftRail([
+            { ic: this._dataChartSvg(15), target: 'DATA', title: 'Data' },
+            { ic: this._warnTriSvg(15, triStroke), target: 'DATA_STATUS', title: 'Status' },
+          ])}
+          <div class="mk5s-canvas col mk5s-alarm-det">
+            <div class="mk5s-adet-top">
+              <div class="mk5s-adet-name">${this._warnTriSvg(16, triStroke)} ${item.label}</div>
+              <div class="mk5s-adet-cur mono">${item.val || 'Active'}</div>
+            </div>
+            <div class="mk5s-adet-rule"></div>
+            <div class="mk5s-adet-grid">
+              <div><small>Level</small><strong style="color:${triStroke};">${item.sevText}</strong></div>
+              <div><small>Limit</small><span class="mk5s-cyan-pill mono">${item.limit || 'Triggered'}</span></div>
+            </div>
+            <div class="mk5s-status-ftr" style="margin-top:auto;">
+              <button class="mk5s-reset-btn" data-mk5s-act="reset-alarms" title="Reset Alarms / Shutdown">
+                ${this._resetIconSvg(26)}
+              </button>
+            </div>
+          </div>
         </div>
       `;
     }
@@ -10823,7 +11382,7 @@ class ElektronikonMk5sTouch {
         ['⊶', 'Emergency Stop', c.eStopPressed ? 'Active' : 'OK'],
         ['⊶', 'Remote Start/Stop', 'Stopped'],
         ['⊶', 'Pressure Setting Selection', `Setpoint ${st.pressureBandIndex + 1}`],
-        ['⊶', 'Condensate Drain IC', 'No Water'],
+        ['⊶', 'Condensate Drain IC', c.faults.autoDrainFault ? 'Water / Fault' : 'No Water'],
         ['⊶', 'Condensate Drain AC', 'No Water'],
         ['🌡', 'DT LP Cooling Water', `${dtLp} °C`],
       ];
@@ -11008,23 +11567,54 @@ class ElektronikonMk5sTouch {
       `;
     }
 
-    // 5a. SERVICE -> SERVICE VIEW (Exact green countdown bar from Video 4 02:39!)
+    // 5a. SERVICE -> SERVICE VIEW (Exact Match to Real WUX511751 Photos 5 & 6!)
     if (this.screen === 'SERVICE_VIEW') {
-      const rem = c.servicePlan.hoursToService ?? 1938;
-      const pct = Math.max(5, Math.min(100, (rem / 2000) * 100));
+      const isDue = Boolean(c.faults.serviceDue || c.servicePlan.status === 'Due' || (c.service.levelI?.remaining ?? 1) <= 0);
+      const remI = isDue ? -1 : (c.service.levelI?.remaining ?? c.servicePlan.hoursToService ?? 2000);
+      const remA = Math.max(0, Math.min(4000, c.service.levelA?.remaining ?? 2000));
+      const pctI = Math.max(0, Math.min(100, (remI / 2000) * 100));
+      const pctA = remA > 0 ? 100 : 0; // Photo 6 shows full bright green bars for A (2000/4000 hrs) & I (2000/2000 hrs)!
       let inner = '';
       if (this.serviceTab === 'overview') {
         inner = `
           <div class="mk5s-srv-center">
-            <div class="mk5s-srv-line">
-              <span class="mk5s-srv-lv">I</span>
-              <div class="mk5s-srv-barwrap">
-                <div class="mk5s-srv-barfill" style="width:${pct}%"></div>
-                <span class="mk5s-srv-bartxt mono">${rem} / 2000 hrs</span>
-              </div>
+            <div class="mk5s-srv-bars-area">
+              ${
+                isDue
+                  ? `
+                    <div class="mk5s-srv-line overdue">
+                      <span class="mk5s-srv-lv">I</span>
+                      <div class="mk5s-srv-barwrap overdue">
+                        <span class="mk5s-srv-bartxt mono">-1 / 2000 hrs</span>
+                      </div>
+                    </div>
+                  `
+                  : `
+                    <div class="mk5s-srv-line">
+                      <span class="mk5s-srv-lv">A</span>
+                      <div class="mk5s-srv-barwrap">
+                        <div class="mk5s-srv-barfill" style="width:${pctA}%"></div>
+                        <span class="mk5s-srv-bartxt mono">${remA} / 4000 hrs</span>
+                      </div>
+                    </div>
+                    <div class="mk5s-srv-line">
+                      <span class="mk5s-srv-lv">I</span>
+                      <div class="mk5s-srv-barwrap">
+                        <div class="mk5s-srv-barfill" style="width:${pctI}%"></div>
+                        <span class="mk5s-srv-bartxt mono">${remI} / 2000 hrs</span>
+                      </div>
+                    </div>
+                  `
+              }
+            </div>
+            <div class="mk5s-srv-side-ind">
+              <span class="mk5s-srv-op-ic ${isDue ? 'due' : 'ok'}">${this._opStatusIconSvg(18)}</span>
+              ${isDue ? `<span class="mk5s-srv-blue-dot" title="Service Due"></span>` : `<span class="mk5s-srv-clk-ic" title="Service OK">⏱</span>`}
             </div>
             <div class="mk5s-srv-foot">
-              <button class="mk5s-reset-circle" data-mk5s-act="reset-service" title="Reset Service Timer">↻</button>
+              <button class="mk5s-reset-btn" data-mk5s-act="reset-service" title="Reset Service Timer (2000/2000 hrs & 2000/4000 hrs)">
+                ${this._resetIconSvg(24)}
+              </button>
             </div>
           </div>
         `;
@@ -11054,9 +11644,9 @@ class ElektronikonMk5sTouch {
           <div class="mk5s-srv-split">
             <div class="mk5s-canvas col">${inner}</div>
             <div class="mk5s-srv-tabs">
-              <button class="${this.serviceTab === 'overview' ? 'active' : ''}" data-mk5s-act="set-srv-tab" data-mk5s-val="overview" title="Overview">🔧</button>
-              <button class="${this.serviceTab === 'plan' ? 'active' : ''}" data-mk5s-act="set-srv-tab" data-mk5s-val="plan" title="Service Plan">📋</button>
-              <button class="${this.serviceTab === 'history' ? 'active' : ''}" data-mk5s-act="set-srv-tab" data-mk5s-val="history" title="Service History">⏱</button>
+              <button class="${this.serviceTab === 'overview' ? 'active' : ''}" data-mk5s-act="set-srv-tab" data-mk5s-val="overview" title="Service Overview">${this._srvTabSvg('overview', 20)}</button>
+              <button class="${this.serviceTab === 'plan' ? 'active' : ''}" data-mk5s-act="set-srv-tab" data-mk5s-val="plan" title="Service Plan">${this._srvTabSvg('plan', 20)}</button>
+              <button class="${this.serviceTab === 'history' ? 'active' : ''}" data-mk5s-act="set-srv-tab" data-mk5s-val="history" title="Service History">${this._srvTabSvg('history', 20)}</button>
             </div>
           </div>
         </div>
@@ -14471,10 +15061,18 @@ class AirnetSystem {
         items.push({ severity: 'trip', source: c.name, text: `TRIP: ${sd.label} (${sd.value})`, targetId: c.id, faultKey: sd.code });
       }
       for (const wr of c.activeWarnings) {
-        items.push({ severity: 'warn', source: c.name, text: `Cảnh báo: ${wr.label} (${wr.value})`, targetId: c.id, faultKey: wr.code });
+        const valPart = wr.value ? ` (${wr.value})` : '';
+        items.push({ severity: 'warn', source: c.name, text: `Cảnh báo: ${wr.label}${valPart}`, targetId: c.id, faultKey: wr.code });
       }
       for (const sv of c.activeServiceWarnings) {
-        items.push({ severity: 'warn', source: c.name, text: `Lọc gió: ${sv.label} (${sv.value})`, targetId: c.id, faultKey: 'cloggedAirFilter' });
+        const isPlanDue = sv.code === 'SV-01';
+        items.push({
+          severity: 'warn',
+          source: c.name,
+          text: isPlanDue ? `Đến kỳ bảo dưỡng: ${sv.label} (${sv.value})` : `Lọc gió: ${sv.label} (${sv.value})`,
+          targetId: c.id,
+          faultKey: isPlanDue ? 'serviceDue' : 'cloggedAirFilter',
+        });
       }
     }
     for (const d of this.dryers) {
@@ -14517,6 +15115,9 @@ class AirnetSystem {
       c.activeShutdowns = [];
       c.activeWarnings = [];
       c.activeServiceWarnings = [];
+      c.servicePlan.status = 'Ok';
+      c.servicePlan.hoursToService = 2000;
+      c.service.levelI.remaining = 2000;
       c.minStopCountdown = 0;
       c.startMemorized = false;
       c.setControlMode(2, 'airnet');
@@ -15796,7 +16397,16 @@ function renderTrendGraphs(sys) {
           <div class="gantt-row">
             <span class="gantt-name">${r.name}</span>
             <div class="gantt-strip">
-              ${r.blocks.map((st) => `<i class="g-seg g-${st}"></i>`).join('')}
+              ${r.blocks
+                .map((st) => {
+                  const lbl =
+                    st === 'loaded' ? 'Loaded (Có tải)' :
+                    st === 'running' ? 'Unloaded (Không tải)' :
+                    st === 'starting' ? 'Starting (Khởi động)' :
+                    st === 'shutdown' ? 'Shutdown (Trip)' : 'Stopped / Standby';
+                  return `<i class="g-seg g-${st}" title="${r.name}: ${lbl}"></i>`;
+                })
+                .join('')}
             </div>
           </div>`
         )
@@ -16617,14 +17227,40 @@ const COMP_FAULTS_META = [
   {
     key: 'autoDrainFault',
     cat: 'Van xả',
-    title: 'Lỗi van xả nước ngưng Auto Drain (MNK)',
-    severity: 'ALARM',
-    limit: 'Ngập nước bình tách IC/AC',
-    symptom: 'Nước ngưng không thoát (kẹt đóng → nguy cơ thủy kích cấp 2 HP) hoặc xì mất khí liên tục (kẹt mở).',
-    cause: 'Cặn rỉ sét bám mặt gương van xả hoặc hỏng bộ hẹn giờ/solenoid van xả nước ngưng.',
+    title: 'Lỗi van xả nước ngưng (Condensate Drain)',
+    severity: 'TRIP',
+    limit: 'ZR630: Electr. Drain Open | ZR700: Drain IC not OK',
+    symptom: 'ZR630 báo "Electr. Condensate Drain Open (Shutdown)"; ZR700VSD báo "Condensate Drain IC not OK" trên màn hình Status.',
+    cause: 'Cặn rỉ sét bám mặt gương van xả điện tử, tắc lưới lọc hoặc hỏng cuộn coil/bo mạch van xả ngưng IC/AC.',
     action: [
       'Mở ngay van xả nước bằng tay (Manual Drain) tại bình tách nước Intercooler & Aftercooler.',
-      'Vệ sinh lưới lọc và mặt gương van xả nước ngưng tự động.',
+      'Vệ sinh lưới lọc, kiểm tra nguồn cấp & thay thế/sửa van xả nước ngưng tự động trước khi Reset.',
+    ],
+  },
+  {
+    key: 'mainMotorConverterAlarm',
+    cat: 'Biến tần VSD (Comp D)',
+    title: 'Main Motor Converter Alarm (Lỗi biến tần ZR700)',
+    severity: 'TRIP',
+    limit: 'Shutdown Biến tần VSD (WUX511751)',
+    symptom: 'Màn hình Status ZR700VSD hiển thị "Main Motor Converter Alarm" kèm tam giác đỏ & đèn LED đỏ nhấp nháy.',
+    cause: 'Quá dòng/quá áp DC bus, sụt áp lưới 10kV, quá nhiệt tủ biến tần hoặc lỗi giao tiếp CAN tới Converter.',
+    action: [
+      'Chạm dấu › trên dòng Main Motor Converter Alarm hoặc vào Event History → Saved Data xem mã lỗi & dòng điện lúc Trip.',
+      'Kiểm tra quạt làm mát tủ biến tần, nguồn điện 10kV và liên hệ bộ phận Điện kiểm tra Converter trước khi nhấn Reset ↻.',
+    ],
+  },
+  {
+    key: 'serviceDue',
+    cat: 'Bảo dưỡng định kỳ',
+    title: 'Đến kỳ bảo dưỡng (Service Due -1 / 2000 hrs)',
+    severity: 'ALARM',
+    limit: 'Level I: 2000h | Level A: 4000h | B: 8000h',
+    symptom: 'Đèn cờ-lê xanh dương sáng trên ZR700VSD (mục Service hiện vạch đỏ -1 / 2000 hrs); ZR630 báo Running Hours Level 2000 4000 8000.',
+    cause: 'Số giờ chạy đã chạm mốc bảo dưỡng định kỳ Level I (2,000h) hoặc Level A (4,000h).',
+    action: [
+      'Thực hiện bảo dưỡng PM định kỳ (lọc gió, bơm mỡ vòng bi, kiểm tra SPM, vệ sinh van xả ngưng).',
+      'Vào mục Service → nhấn nút Reset tròn ↻ để đưa bộ đếm về 2000 / 2000 hrs (Level I) & 2000 / 4000 hrs (Level A).',
     ],
   },
 ];
@@ -17258,10 +17894,21 @@ function renderAirnetSvg() {
            <line x1="77" y1="11" x2="103" y2="11" stroke="#7c7358" stroke-width="1" />
            <line x1="77" y1="14" x2="103" y2="14" stroke="#7c7358" stroke-width="1" />`;
 
+      const isOnlyServicePlanDue =
+        !c.hasShutdown &&
+        !c.eStopPressed &&
+        !c.hasWarning &&
+        c.activeServiceWarnings.length === 1 &&
+        c.activeServiceWarnings[0].code === 'SV-01';
       const hasFaultBadge = c.hasShutdown || c.eStopPressed
         ? `<g class="svg-alarm-blink" transform="translate(88, -10)">
              <polygon points="10,0 20,17 0,17" fill="#ef4444" stroke="#fff" stroke-width="1.2"/>
              <text x="10" y="13.5" text-anchor="middle" fill="#fff" font-size="10" font-weight="900">!</text>
+           </g>`
+        : isOnlyServicePlanDue
+        ? `<g transform="translate(89, -10)">
+             <circle cx="9" cy="9" r="8.5" fill="#1d78ff" stroke="#fff" stroke-width="1.2"/>
+             <text x="9" y="12.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="800">🔧</text>
            </g>`
         : c.hasWarning || c.hasServiceWarning
         ? `<g class="svg-alarm-blink" transform="translate(88, -10)">
