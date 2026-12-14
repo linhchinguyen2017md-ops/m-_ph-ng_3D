@@ -1963,29 +1963,36 @@ body {
   padding: 0 2px;
 }
 
-.mk5s-swipe-hint {
-  font-size: 9.5px;
-  color: #828b96;
+.mk5s-emboss-bot {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 8px;
+  padding: 0 4px;
 }
 
 .mk5s-brand-emboss {
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  color: #171615;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.17);
+  letter-spacing: 0.08em;
+  color: #161719;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.16), 0 -1px 0 rgba(0, 0, 0, 0.7);
 }
 .mk5s-brand-emboss sup { font-size: 7px; }
 
-/* Glossy Black Glass Faceplate Recessed Inside Housing */
+/* Glossy Black Glass Faceplate Recessed Inside Housing (Exact Photo 1, 4, 7 Match!) */
 .mk5s-glass-bezel {
-  background: linear-gradient(155deg, #12151a 0%, #07080a 52%, #0c0e12 100%);
-  border: 2px solid #3c3e42;
-  border-radius: 12px;
-  padding: 14px 12px;
+  position: relative;
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 36%, transparent 37%),
+    linear-gradient(160deg, #101216 0%, #050608 55%, #0a0c10 100%);
+  border: 2px solid #35383d;
+  border-radius: 13px;
+  padding: 15px 13px;
   box-shadow:
-    inset 0 2px 10px rgba(0, 0, 0, 0.9),
-    0 2px 6px rgba(0, 0, 0, 0.65);
+    inset 0 2px 12px rgba(0, 0, 0, 0.95),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 3px 10px rgba(0, 0, 0, 0.72);
 }
 
 .mk5s-hardware {
@@ -2109,7 +2116,7 @@ body {
 .mk5s-touch-viewport {
   position: relative;
   height: 222px;
-  background: #9ca5b0;
+  background: #5b6571;
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -2130,16 +2137,16 @@ body {
   letter-spacing: 0.08em;
 }
 
-/* Authentic Bright Atlas Copco Cyan Topbar */
+/* Authentic Bright Atlas Copco Cyan Topbar (Exact Photo 1, 3, 4, 5, 6, 7!) */
 .mk5s-topbar {
-  height: 28px;
-  background: linear-gradient(180deg, #1ac4df 0%, #09abc8 100%);
+  height: 27px;
+  background: linear-gradient(180deg, #00bcd9 0%, #00a5c2 100%);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 6px;
+  padding: 0 5px;
   flex-shrink: 0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 
 .mk5s-home-btn,
@@ -2147,71 +2154,69 @@ body {
   background: transparent;
   border: none;
   color: #ffffff;
-  font-size: 16px;
-  width: 26px;
-  height: 24px;
+  width: 24px;
+  height: 22px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 3px;
+  border-radius: 2px;
+  padding: 0;
 }
 .mk5s-home-btn:hover,
 .mk5s-user-btn:hover { background: rgba(255, 255, 255, 0.22); }
 
 .mk5s-top-title {
   flex: 1;
-  font-size: 12.5px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   color: #ffffff;
-  padding-left: 6px;
-  letter-spacing: 0.02em;
+  padding-left: 5px;
+  letter-spacing: 0.015em;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-/* Main Shell: Light-Grey Left Breadcrumb Rail + Content */
+/* Main Shell: Seamless Cool Steel-Grey Left Breadcrumb Rail + Matte Dark Slate Grid */
 .mk5s-shell {
   flex: 1;
   display: flex;
   min-height: 0;
-  background: #a4adb7;
+  background: #5b6571;
 }
 
 .mk5s-rail-left {
-  width: 30px;
-  background: #c5ccd4;
-  border-right: 1px solid #8c95a0;
+  width: 28px;
+  background: #87929e;
+  border-right: 1px solid #4e5762;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 3px;
-  gap: 2px;
+  padding-top: 4px;
+  gap: 3px;
   flex-shrink: 0;
 }
 
 .mk5s-rail-btn {
-  width: 26px;
+  width: 24px;
   height: 24px;
   background: transparent;
   border: none;
   color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 3px;
-  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.22);
+  border-radius: 2px;
+  padding: 0;
 }
-.mk5s-rail-btn:hover { background: rgba(0, 180, 216, 0.35); }
-.mk5s-rail-btn.active { background: rgba(9, 171, 200, 0.55); }
+.mk5s-rail-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.mk5s-rail-btn.active { color: rgba(34, 42, 52, 0.55); background: transparent; }
 
 .mk5s-canvas {
   flex: 1;
-  background: #87909b;
+  background: #76828f;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2224,35 +2229,37 @@ body {
   justify-content: flex-start;
 }
 
-/* Flat Steel-Grey Cards */
+/* Flat Matte Steel-Grey Atlas Copco Cards (Exact Photo 4 & PPTX Slide 26!) */
 .mk5s-card {
-  background: #7f8893;
-  border: 1px solid #aeb6c0;
+  background: #778390;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 1px;
   color: #ffffff;
   cursor: pointer;
   transition: background 0.12s ease;
 }
-.mk5s-card:hover { background: #737d89; }
+.mk5s-card:hover { background: #6e7b88; }
 
-/* MAIN SCREEN (Video 5 00:01–01:30) */
+/* MAIN SCREEN (Exact Photo 4 WUX511751 & Video 5 00:01–01:30!) */
 .mk5s-main-wrap {
   flex: 1;
   display: grid;
   grid-template-columns: 1fr 48px;
-  gap: 4px;
-  padding: 4px;
+  gap: 3px;
+  padding: 3px;
   min-width: 0;
+  background: #5b6571;
 }
 
 .mk5s-main-leftcol {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
 }
 
 .mk5s-press-card {
-  flex: 1.05;
+  flex: 1.08;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2261,8 +2268,11 @@ body {
 }
 
 .mk5s-press-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   color: #f1f5f9;
   align-self: flex-start;
 }
@@ -2270,35 +2280,38 @@ body {
 .mk5s-press-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
+  align-self: center;
+  padding-right: 12px;
 }
 
 .mk5s-press-val {
-  font-size: 22px;
-  font-weight: 700;
+  font-size: 21px;
+  font-weight: 600;
   color: #ffffff;
+  letter-spacing: -0.01em;
 }
-.mk5s-press-val span { font-size: 11px; font-weight: 600; }
+.mk5s-press-val span { font-size: 11px; font-weight: 500; opacity: 0.96; }
 
 .mk5s-vbar {
-  width: 6px;
+  width: 5px;
   height: 46px;
-  background: #5c6570;
-  border-radius: 2px;
+  background: #555f6b;
+  border-radius: 1px;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
 }
 .mk5s-vbar-fill {
   width: 100%;
-  background: #76d72c;
+  background: #52e33b;
 }
 
 .mk5s-bottom-row {
   flex: 1;
   display: grid;
-  grid-template-columns: 0.9fr 1fr 1.15fr;
-  gap: 4px;
+  grid-template-columns: 0.92fr 1.02fr 1.12fr;
+  gap: 3px;
 }
 
 .mk5s-stat-card,
@@ -2310,46 +2323,61 @@ body {
   text-align: left;
 }
 
-.mk5s-mini-ic { font-size: 11px; opacity: 0.9; }
-.mk5s-stat-card strong { font-size: 13px; text-align: center; color: #ffffff; }
-.mk5s-stat-card strong span { font-size: 9px; font-weight: 500; }
+.mk5s-mini-ic { display: inline-flex; align-items: center; color: #ffffff; opacity: 0.92; }
+.mk5s-stat-card strong { font-size: 13.5px; font-weight: 600; text-align: center; color: #ffffff; }
+.mk5s-stat-card strong span { font-size: 9px; font-weight: 400; opacity: 0.92; }
 
 .mk5s-hbar {
   height: 5px;
-  background: #5b6470;
+  background: #555f6b;
   border-radius: 1px;
   overflow: hidden;
 }
 .mk5s-hbar-fill { height: 100%; }
-.mk5s-hbar-fill.green { background: #76d72c; }
-.mk5s-hbar-fill.cyan { background: #38bdf8; }
+.mk5s-hbar-fill.green { background: #52e33b; }
+.mk5s-hbar-fill.cyan { background: #26c6f9; }
 
 .mk5s-hist-bars {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 3px;
   align-items: end;
-  height: 32px;
-  padding: 0 2px;
+  height: 30px;
+  padding: 0 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+.mk5s-hist-bars::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 48%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  pointer-events: none;
 }
 .mk5s-hist-bars span {
-  background: #5d6875;
+  position: relative;
+  z-index: 1;
+  background: transparent;
   border-radius: 1px 1px 0 0;
 }
-.mk5s-hist-bars span.hi { background: #38bdf8; }
+.mk5s-hist-bars span.hi { background: #26c6f9; }
 
 .mk5s-hist-lbls {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   font-size: 8px;
   text-align: center;
-  color: #e2e8f0;
+  color: #f1f5f9;
+  font-weight: 500;
 }
 
 .mk5s-main-rightcol {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .mk5s-rtile {
@@ -2359,15 +2387,11 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  font-size: 15px;
   line-height: 1;
   padding: 2px;
 }
 .mk5s-svg-ic { display: block; flex-shrink: 0; }
-.mk5s-rtile.dim { color: rgba(255, 255, 255, 0.28); background: #5a6470; }
-.mk5s-rtile small,
-.mk5s-op-lbl { font-size: 8px; font-weight: 800; letter-spacing: 0.03em; margin-top: 1px; }
+.mk5s-rtile.dim { color: rgba(34, 42, 52, 0.46); background: #778390; }
 .mk5s-rtile-cnt {
   position: absolute;
   top: 2px;
@@ -2381,20 +2405,19 @@ body {
   padding: 0 3px;
   border-radius: 99px;
 }
-.mk5s-rtile.sd { background: #dc2626; color: #ffffff; border-color: #fca5a5; animation: pulse-dot 0.6s infinite; }
-.mk5s-rtile.wrn { background: #d97706; color: #ffffff; border-color: #fde68a; }
+.mk5s-rtile.sd { background: #778390; color: #ff3030; border-color: rgba(255, 48, 48, 0.7); animation: pulse-dot 0.65s infinite; }
+.mk5s-rtile.wrn { background: #778390; color: #fbbf24; border-color: rgba(251, 191, 36, 0.7); }
 .mk5s-rtile.srv {
-  background: #58697c;
-  color: #38bdf8;
-  border-color: #38bdf8;
-  box-shadow: inset 0 0 8px rgba(56, 189, 248, 0.25);
+  background: #778390;
+  color: #29c5f6;
+  border-color: rgba(41, 197, 246, 0.35);
 }
 .mk5s-rtile-op {
   color: #ffffff;
-  background: #67727e;
+  background: #778390;
 }
-.mk5s-rtile-op.st-stopped { color: #cbd5e1; }
-.mk5s-rtile-op.st-shutdown { background: #67727e; color: #ffffff; }
+.mk5s-rtile-op.st-stopped { color: #dce4ec; }
+.mk5s-rtile-op.st-shutdown { background: #778390; color: #ffffff; }
 .mk5s-tile.tile-sd { border-color: #ef4444; background: rgba(220, 38, 38, 0.25); }
 .mk5s-tile.tile-wrn { border-color: #f59e0b; background: rgba(217, 119, 6, 0.22); }
 
@@ -2430,7 +2453,10 @@ body {
   background: transparent;
   border: none;
   color: #ffffff;
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
   cursor: pointer;
 }
 .mk5s-qsp-gear:hover { transform: scale(1.12); }
@@ -2467,7 +2493,7 @@ body {
   justify-content: space-between;
   padding: 0 8px;
 }
-.mk5s-sig-bars { font-size: 14px; letter-spacing: 1px; color: #ffffff; }
+.mk5s-sig-bars { display: inline-flex; align-items: center; color: #ffffff; }
 .mk5s-sig-txt { font-size: 10px; font-weight: 600; color: #e2e8f0; }
 
 .mk5s-q-right {
@@ -2495,7 +2521,7 @@ body {
   font-weight: 700;
   color: #e2e8f0;
 }
-.mk5s-qbig { font-size: 18px; line-height: 1; }
+.mk5s-qbig { display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; line-height: 1; color: #ffffff; }
 .mk5s-qbtn small { font-size: 9px; color: #f1f5f9; }
 
 /* MENU & SUBMENU GRIDS */
@@ -2528,14 +2554,14 @@ body {
   background: rgba(255, 255, 255, 0.15);
   border-color: rgba(255, 255, 255, 0.35);
 }
-.mk5s-tile-ic { font-size: 21px; line-height: 1.05; font-weight: 700; }
+.mk5s-tile-ic { display: inline-flex; align-items: center; justify-content: center; min-height: 26px; font-size: 16px; line-height: 1.05; font-weight: 700; color: #ffffff; }
 .mk5s-tile-lbl { font-size: 9.5px; font-weight: 600; text-align: center; line-height: 1.15; }
 
 /* FLAT SCROLLABLE LISTS */
 .mk5s-list {
   flex: 1;
   overflow-y: auto;
-  background: #87909b;
+  background: #76828f;
   display: flex;
   flex-direction: column;
 }
@@ -2561,7 +2587,8 @@ body {
 .mk5s-lrow.sub { padding-left: 22px; background: rgba(0, 0, 0, 0.1); font-size: 10.5px; }
 .mk5s-lrow.alarm-sd { background: rgba(220, 38, 38, 0.55); }
 .mk5s-lrow.alarm-wrn, .mk5s-lrow.alarm-srv { background: rgba(217, 119, 6, 0.5); }
-.mk5s-ric { font-style: normal; opacity: 0.85; margin-right: 4px; }
+.mk5s-lrow > span:first-child { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+.mk5s-ric { display: inline-flex; align-items: center; justify-content: center; font-style: normal; opacity: 0.92; flex-shrink: 0; }
 .mk5s-lval { font-weight: 700; }
 .mk5s-ev-title { font-weight: 600; }
 .mk5s-ev-ts { font-size: 10px; opacity: 0.92; }
@@ -2768,7 +2795,7 @@ body {
   background: #0ea5e9;
   box-shadow: 0 0 6px #38bdf8;
 }
-.mk5s-srv-clk-ic { font-size: 12px; color: #38bdf8; }
+.mk5s-srv-clk-ic { display: inline-flex; align-items: center; justify-content: center; color: #38bdf8; }
 .mk5s-srv-foot {
   position: absolute;
   right: 6px;
@@ -2781,13 +2808,15 @@ body {
 }
 .mk5s-srv-tabs button {
   flex: 1;
-  background: #7f8893;
-  border: 1px solid #aeb6c0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #778390;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   color: #ffffff;
-  font-size: 14px;
   cursor: pointer;
 }
-.mk5s-srv-tabs button.active { background: #09abc8; border-color: #ffffff; }
+.mk5s-srv-tabs button.active { background: #00a5c2; border-color: rgba(255, 255, 255, 0.65); }
 
 /* CLEAN SCREEN 15s BOX (Video 4 03:14) */
 .mk5s-content {
@@ -2812,7 +2841,7 @@ body {
 /* ALARM THRESHOLD DETAIL (Video 3 00:47–01:54) */
 .mk5s-alarm-det { padding: 12px 14px; gap: 10px; }
 .mk5s-adet-top { display: flex; flex-direction: column; gap: 6px; }
-.mk5s-adet-name { font-size: 12px; font-weight: 600; }
+.mk5s-adet-name { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; }
 .mk5s-adet-cur { font-size: 15px; font-weight: 700; padding-left: 16px; }
 .mk5s-adet-rule { height: 1.5px; background: rgba(255, 255, 255, 0.75); }
 .mk5s-adet-grid {
@@ -3006,8 +3035,8 @@ body {
 
 /* Page Indicator Dots */
 .mk5s-dots {
-  height: 16px;
-  background: #9ca5b0;
+  height: 15px;
+  background: #5b6571;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3019,7 +3048,7 @@ body {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  border: 1.5px solid #ffffff;
+  border: 1.4px solid rgba(255, 255, 255, 0.92);
   background: transparent;
   cursor: pointer;
   padding: 0;
@@ -6456,7 +6485,7 @@ body.force-landscape .toast {
                   <div id="mk5s-screen" class="mk5s-touch-viewport" aria-live="polite"></div>
                 </div>
 
-                <!-- Right 4 Glowing Glass Icon LEDs (Red Alarm, Blue Service, Green Auto, Orange Voltage — Exact Photos 1–7!) -->
+                <!-- Right 4 Glowing Glass Icon LEDs (Red Alarm, Blue Hand+Wrench Service, Green Swirl Auto, Orange Voltage — Exact Photos 1–7!) -->
                 <div class="mk5s-right-leds">
                   <div id="mk5s-led-alarm" class="mk5s-gicon red off" title="Cảnh báo / Trip (Đỏ sáng = Warning, Đỏ nháy = Shutdown)">
                     <svg viewBox="0 0 24 24" width="22" height="22">
@@ -6466,7 +6495,12 @@ body.force-landscape .toast {
                     </svg>
                   </div>
                   <div id="mk5s-led-service" class="mk5s-gicon blue off" title="Đến kỳ bảo trì bảo dưỡng (Xanh dương)">
-                    <svg viewBox="0 0 24 24" width="21" height="21"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path d="M12 2.2 C9.6 2.2 8 3.9 8 6.1 c0 1.4.7 2.6 1.8 3.3 v1.2 h4.4 V9.4 c1.1-.7 1.8-1.9 1.8-3.3 C16 3.9 14.4 2.2 12 2.2 Z M10.5 2.4 v3.2 h3 V2.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                      <path d="M7.8 11.2 h7.8 c1.3 0 2.2 1 2.2 2.3 v4.4 c0 2.1-1.5 3.6-3.8 3.6 H10 c-2.3 0-3.8-1.5-3.8-3.6 v-3.6 c0-1.2.8-2.1 1.6-2.1" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                      <line x1="9.5" y1="14.2" x2="14.5" y2="14.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                      <line x1="9.5" y1="17.2" x2="14.5" y2="17.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
                   </div>
                   <div id="mk5s-led-auto" class="mk5s-gicon green on" title="Máy đang chạy / Tự động (Xanh lá)">
                     <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 9 9m0 0a9 9 0 0 1-9 9m0 0a9 9 0 0 1-9-9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
@@ -6479,7 +6513,6 @@ body.force-landscape .toast {
             </div>
 
             <div class="mk5s-emboss-bot">
-              <span class="mk5s-swipe-hint">⇄ Vuốt ngang màn hình để mở Truy cập nhanh</span>
               <span class="mk5s-brand-emboss">ELEKTRONIKON<sup>®</sup></span>
             </div>
           </div>
@@ -10454,23 +10487,23 @@ class ElektronikonMk5sTouch {
     const s = this.sim.sensors;
     const dtLp = Math.max(0, Math.round(s.lpCoolingWaterOutTemp - s.coolingWaterInTemp));
     return [
-      { key: 'dt_lp', ic: '🌡', label: 'DT LP Cooling Water', val: `${dtLp} °C`, level: 'High', warn: '25', sd: null },
-      { key: 'dp_1', ic: '⇢⇠', label: 'Dp Air Filter (SD)', val: `${(-s.dpAirFilterBar).toFixed(3)} bar`, level: 'Low', warn: '-0.050', sd: '-0.070' },
-      { key: 'dp_2', ic: '⇢⇠', label: 'Dp Air Filter (Wrn)', val: `${(-s.dpAirFilterBar).toFixed(3)} bar`, level: 'Low', warn: '-0.044', sd: null },
-      { key: 'oil_p', ic: '⇢⇠', label: 'Oil Pressure', val: `${s.oilPressureBar.toFixed(1)} bar`, level: 'Low', warn: '1.3', sd: '1.2' },
-      { key: 'ic_p', ic: '⇢⇠', label: 'Intercooler', val: `${s.intercoolerBar.toFixed(2)} bar`, level: 'Low', warn: '-0.68', sd: '-0.70' },
-      { key: 'e1_out', ic: '🌡', label: 'Element 1 Outlet', val: this.fmtT(s.element1OutletTemp), level: 'High', warn: '225', sd: '235' },
-      { key: 'e2_in', ic: '🌡', label: 'Element 2 Inlet', val: this.fmtT(s.element2InletTemp), level: 'High', warn: '65', sd: '70' },
-      { key: 'e2_out', ic: '🌡', label: 'Element 2 Outlet', val: this.fmtT(s.element2OutletTemp), level: 'High', warn: '225', sd: '235' },
-      { key: 'cw_in', ic: '🌡', label: 'Cooling Water In', val: this.fmtT(s.coolingWaterInTemp), level: 'High', warn: '42', sd: null },
-      { key: 'cw_out', ic: '🌡', label: 'Cooling Water Out', val: this.fmtT(s.coolingWaterOutTemp), level: 'High', warn: null, sd: '95' },
-      { key: 'oil_t', ic: '🌡', label: 'Oil Temperature', val: this.fmtT(s.oilTemp), level: 'High', warn: '65', sd: '70' },
-      { key: 'wnd_u', ic: '🌡', label: 'Motor Winding 1U1', val: this.fmtT(s.motorTempU), level: 'High', warn: '170', sd: '180' },
-      { key: 'wnd_v', ic: '🌡', label: 'Motor Winding 1V1', val: this.fmtT(s.motorTempV), level: 'High', warn: '170', sd: '180' },
-      { key: 'wnd_w', ic: '🌡', label: 'Motor Winding 1W1', val: this.fmtT(s.motorTempW), level: 'High', warn: '170', sd: '180' },
-      { key: 'brg_d', ic: '🌡', label: 'Motor Bearing D-end', val: this.fmtT(s.motorBearingDEndTemp), level: 'High', warn: '120', sd: '125' },
-      { key: 'brg_nd', ic: '🌡', label: 'Motor Bearing ND-end', val: this.fmtT(s.motorBearingNDEndTemp), level: 'High', warn: '120', sd: '125' },
-      { key: 'estop', ic: '⊶', label: 'Emergency Stop', val: this.sim.eStopPressed ? 'Active' : 'OK', level: 'Digital', warn: null, sd: 'Open' },
+      { key: 'dt_lp', icType: 'temp', label: 'DT LP Cooling Water', val: `${dtLp} °C`, level: 'High', warn: '25', sd: null },
+      { key: 'dp_1', icType: 'pressure', label: 'Dp Air Filter (SD)', val: `${(-s.dpAirFilterBar).toFixed(3)} bar`, level: 'Low', warn: '-0.050', sd: '-0.070' },
+      { key: 'dp_2', icType: 'pressure', label: 'Dp Air Filter (Wrn)', val: `${(-s.dpAirFilterBar).toFixed(3)} bar`, level: 'Low', warn: '-0.044', sd: null },
+      { key: 'oil_p', icType: 'pressure', label: 'Oil Pressure', val: `${s.oilPressureBar.toFixed(1)} bar`, level: 'Low', warn: '1.3', sd: '1.2' },
+      { key: 'ic_p', icType: 'pressure', label: 'Intercooler', val: `${s.intercoolerBar.toFixed(2)} bar`, level: 'Low', warn: '-0.68', sd: '-0.70' },
+      { key: 'e1_out', icType: 'temp', label: 'Element 1 Outlet', val: this.fmtT(s.element1OutletTemp), level: 'High', warn: '225', sd: '235' },
+      { key: 'e2_in', icType: 'temp', label: 'Element 2 Inlet', val: this.fmtT(s.element2InletTemp), level: 'High', warn: '65', sd: '70' },
+      { key: 'e2_out', icType: 'temp', label: 'Element 2 Outlet', val: this.fmtT(s.element2OutletTemp), level: 'High', warn: '225', sd: '235' },
+      { key: 'cw_in', icType: 'temp', label: 'Cooling Water In', val: this.fmtT(s.coolingWaterInTemp), level: 'High', warn: '42', sd: null },
+      { key: 'cw_out', icType: 'temp', label: 'Cooling Water Out', val: this.fmtT(s.coolingWaterOutTemp), level: 'High', warn: null, sd: '95' },
+      { key: 'oil_t', icType: 'temp', label: 'Oil Temperature', val: this.fmtT(s.oilTemp), level: 'High', warn: '65', sd: '70' },
+      { key: 'wnd_u', icType: 'temp', label: 'Motor Winding 1U1', val: this.fmtT(s.motorTempU), level: 'High', warn: '170', sd: '180' },
+      { key: 'wnd_v', icType: 'temp', label: 'Motor Winding 1V1', val: this.fmtT(s.motorTempV), level: 'High', warn: '170', sd: '180' },
+      { key: 'wnd_w', icType: 'temp', label: 'Motor Winding 1W1', val: this.fmtT(s.motorTempW), level: 'High', warn: '170', sd: '180' },
+      { key: 'brg_d', icType: 'temp', label: 'Motor Bearing D-end', val: this.fmtT(s.motorBearingDEndTemp), level: 'High', warn: '120', sd: '125' },
+      { key: 'brg_nd', icType: 'temp', label: 'Motor Bearing ND-end', val: this.fmtT(s.motorBearingNDEndTemp), level: 'High', warn: '120', sd: '125' },
+      { key: 'estop', icType: 'contact', label: 'Emergency Stop', val: this.sim.eStopPressed ? 'Active' : 'OK', level: 'Digital', warn: null, sd: 'Open' },
     ];
   }
 
@@ -10695,13 +10728,81 @@ class ElektronikonMk5sTouch {
   }
 
   // --- Shared Layout Chrome (Exact WUX511751 Cyan Topbar + Left Grey Breadcrumb Rail) ---
+  // Pure Atlas Copco Elektronikon® Touch vector icon library (zero OS emojis anywhere!)
+  _ic(name, size = 18) {
+    const svg = (inner, vb = '0 0 24 24') =>
+      `<svg class="mk5s-svg-ic" viewBox="${vb}" width="${size}" height="${size}" aria-hidden="true">${inner}</svg>`;
+    switch (name) {
+      case 'home':
+        return svg(`<path d="M12 3.2 L2.8 11.4 H5.6 V20.4 H10.2 V15.2 H13.8 V20.4 H18.4 V11.4 H21.2 Z" fill="currentColor"/>`);
+      case 'user':
+        return svg(`<circle cx="12" cy="7.6" r="3.9" fill="currentColor"/><path d="M4.6 20.5 c0-4.2 3.3-6.6 7.4-6.6 s7.4 2.4 7.4 6.6 Z" fill="currentColor"/>`);
+      case 'menu':
+        return svg(`<rect x="3.5" y="5.2" width="17" height="2.4" rx="1" fill="currentColor"/><rect x="3.5" y="10.8" width="17" height="2.4" rx="1" fill="currentColor"/><rect x="3.5" y="16.4" width="17" height="2.4" rx="1" fill="currentColor"/>`);
+      case 'pressure':
+        // Official Atlas Copco 85296D opposing pressure arrows + center ring (Photo 4)
+        return svg(`<path d="M1.8 12 H8.2 M5.8 9.2 L8.6 12 L5.8 14.8 M22.2 12 H15.8 M18.2 9.2 L15.4 12 L18.2 14.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.1" fill="none" stroke="currentColor" stroke-width="1.9"/>`);
+      case 'temp':
+        // Official Atlas Copco 85297D minimalist thermometer (Photo 4)
+        return svg(`<path d="M10 4.5 a2 2 0 0 1 4 0 v8.2 a3.8 3.8 0 1 1-4 0 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="16.4" r="1.9" fill="currentColor"/><line x1="12" y1="10.2" x2="12" y2="15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`);
+      case 'timer':
+        // Official Atlas Copco stopwatch icon (Photo 4)
+        return svg(`<circle cx="12" cy="13.5" r="7.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 3.5 H14.4 M12 3.5 V6.3 M16.8 7.5 L18.3 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 9.6 V13.5 L15.2 15.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`);
+      case 'handWrench':
+        // Authentic Atlas Copco hand-holding-wrench icon (Photo 4 & Photo 5)
+        return svg(`<path d="M9.6 3.2 a3.5 3.5 0 0 0-1.2 6.5 v1.9 h5.2 V9.7 a3.5 3.5 0 0 0-1.2-6.5 v2.8 h-2.8 V3.2 Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><path d="M7.2 11.6 h7.6 c1.1 0 2 0.9 2 2 v1.8 c0 2.5-1.6 4.6-4.2 5.4 H9.4 c-2.2 0-3.8-1.5-3.8-3.8 v-3.4 c0-1.1 0.7-2 1.6-2 Z" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/><path d="M7.4 14.3 h7.2 M7.4 16.8 h6.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>`);
+      case 'data':
+        return svg(`<rect x="3" y="4" width="18" height="15" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><polyline points="6,14.2 9.6,10.6 12.6,12.8 17.6,7.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`);
+      case 'inputs':
+        return svg(`<path d="M11 4.5 H19.5 V19.5 H11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 12 H15.2 M11.6 8.5 L15.4 12 L11.6 15.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`);
+      case 'outputs':
+        return svg(`<path d="M13 4.5 H4.5 V19.5 H13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12 H20.5 M16.8 8.5 L20.6 12 L16.8 15.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`);
+      case 'aux':
+        return svg(`<rect x="3.5" y="4.5" width="11" height="11" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 19.5 H19.5 V9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="6.5" y1="8.5" x2="11.5" y2="8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="6.5" y1="11.8" x2="10" y2="11.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`);
+      case 'week':
+        return svg(`<rect x="3.5" y="5.5" width="17" height="15" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="3.5" y1="10" x2="20.5" y2="10" stroke="currentColor" stroke-width="1.6"/><line x1="8" y1="3.2" x2="8" y2="6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="16" y1="3.2" x2="16" y2="6.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="15.2" r="2.7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15 13.8 V15.3 L16.2 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>`);
+      case 'history':
+        return svg(`<rect x="4.5" y="3.5" width="13.5" height="17" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="7.5" y1="8" x2="15" y2="8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="7.5" y1="11.8" x2="13.5" y2="11.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="7.5" y1="15.6" x2="12" y2="15.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`);
+      case 'gear':
+        return svg(`<circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 3.2 v2.3 M12 18.5 v2.3 M3.2 12 h2.3 M18.5 12 h2.3 M5.8 5.8 l1.6 1.6 M16.6 16.6 l1.6 1.6 M18.2 5.8 l-1.6 1.6 M7.4 16.6 l-1.6 1.6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="12" r="6.7" fill="none" stroke="currentColor" stroke-width="1.6"/>`);
+      case 'gearPlus':
+        return svg(`<circle cx="10.2" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="10.2" cy="12" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10.2 4.6 v1.8 M10.2 17.6 v1.8 M2.8 12 h1.8 M15.8 12 h1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.5 15.2 v5.2 M15.9 17.8 h5.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>`);
+      case 'ctrl':
+        return svg(`<rect x="3" y="4.5" width="18" height="12.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="8" y1="20" x2="16" y2="20" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><line x1="12" y1="17" x2="12" y2="20" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10.7" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/>`);
+      case 'reg':
+        return svg(`<polyline points="3.5,17 9,11.5 13.5,14 20.5,6.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><line x1="3.5" y1="19.5" x2="20.5" y2="19.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>`);
+      case 'autoRestart':
+        return svg(`<path d="M19.5 12 A7.5 7.5 0 1 1 16.2 5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><polygon points="18.2,3.4 17.8,7.8 14,6.4" fill="currentColor"/><polygon points="12.8,7.5 9.2,12.6 12,12.6 10.8,17 15,11.4 12.2,11.4" fill="currentColor"/>`);
+      case 'network':
+        return svg(`<rect x="9.5" y="3.5" width="5" height="4.2" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="16.2" width="5" height="4.2" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="15.5" y="16.2" width="5" height="4.2" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.8 V12 H6 V16.2 M12 12 H18 V16.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`);
+      case 'map':
+        return svg(`<circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="3.8" ry="8.2" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="3.8" y1="12" x2="20.2" y2="12" stroke="currentColor" stroke-width="1.5"/>`);
+      case 'lock':
+        return svg(`<rect x="5" y="11" width="14" height="9.5" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 11 V7.8 a3.8 3.8 0 0 1 7.6 0 V11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15.6" r="1.4" fill="currentColor"/>`);
+      case 'globe':
+        return svg(`<circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.6 9.4 a2.5 2.5 0 0 1 4.9 0.7 c0 1.6-2.5 2-2.5 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.15" fill="currentColor"/>`);
+      case 'info':
+        return svg(`<circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="8.1" r="1.2" fill="currentColor"/><line x1="12" y1="11.2" x2="12" y2="16.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`);
+      case 'clean':
+        return svg(`<rect x="3.5" y="4.5" width="17" height="14" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.5 14.5 L15.5 7.5 M10.5 15.5 L16.8 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`);
+      case 'contact':
+        // Official Atlas Copco 85299D digital input/output switch contact
+        return svg(`<line x1="2.5" y1="14.5" x2="8.5" y2="14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9.8" cy="14.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><line x1="11.2" y1="13.5" x2="17" y2="8.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="16.2" y1="14.5" x2="21.5" y2="14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`);
+      case 'signal':
+        return svg(`<rect x="3.5" y="15.5" width="3" height="5" rx="0.6" fill="currentColor"/><rect x="8.2" y="12.2" width="3" height="8.3" rx="0.6" fill="currentColor"/><rect x="12.9" y="8.6" width="3" height="11.9" rx="0.6" fill="currentColor"/><rect x="17.6" y="4.8" width="3" height="15.7" rx="0.6" fill="currentColor"/>`);
+      case 'star':
+        return svg(`<polygon points="12,3.5 14.6,9.2 20.8,9.9 16.1,14.1 17.4,20.2 12,17.1 6.6,20.2 7.9,14.1 3.2,9.9 9.4,9.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>`);
+      default:
+        return svg(`<circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/>`);
+    }
+  }
 
   _topBar(title) {
     return `
       <div class="mk5s-topbar">
-        <button class="mk5s-home-btn" data-mk5s-act="home" title="Trang chủ (Home)">⌂</button>
+        <button class="mk5s-home-btn" data-mk5s-act="home" title="Trang chủ (Home)">${this._ic('home', 16)}</button>
         <div class="mk5s-top-title">${title}</div>
-        <button class="mk5s-user-btn" data-mk5s-act="cycle-user" title="Cấp truy cập: ${this.userLevel.label}">👤</button>
+        <button class="mk5s-user-btn" data-mk5s-act="cycle-user" title="Cấp truy cập: ${this.userLevel.label}">${this._ic('user', 16)}</button>
       </div>
     `;
   }
@@ -10709,7 +10810,7 @@ class ElektronikonMk5sTouch {
   _leftRail(crumbs = []) {
     return `
       <div class="mk5s-rail-left">
-        <button class="mk5s-rail-btn" data-mk5s-act="goto" data-mk5s-val="MENU" title="Menu">≡</button>
+        <button class="mk5s-rail-btn" data-mk5s-act="goto" data-mk5s-val="MENU" title="Menu">${this._ic('menu', 16)}</button>
         ${crumbs.map((c) => `
           <button class="mk5s-rail-btn ${c.active ? 'active' : ''}" data-mk5s-act="crumb" data-mk5s-val="${c.target}" title="${c.title}">${c.ic}</button>
         `).join('')}
@@ -10845,10 +10946,8 @@ class ElektronikonMk5sTouch {
     </svg>`;
   }
 
-  _serviceHandSvg(size = 20) {
-    return `<svg class="mk5s-svg-ic" viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true">
-      <path d="M14.8 4.4 a3.8 3.8 0 0 0-4.9 4.9 l-5.2 5.2 a1.8 1.8 0 0 0 2.5 2.5 l5.2-5.2 a3.8 3.8 0 0 0 4.9-4.9 l-2.1 2.1 -2.5-2.5 2.1-2.1 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-    </svg>`;
+  _serviceHandSvg(size = 24) {
+    return this._ic('handWrench', size);
   }
 
   _shieldStarSvg(size = 16) {
@@ -11066,7 +11165,7 @@ class ElektronikonMk5sTouch {
       return `
         ${this._topBar('Clean Screen')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '🔧', target: 'SERVICE', title: 'Service' }])}
+          ${this._leftRail([{ ic: this._ic('handWrench', 15), target: 'SERVICE', title: 'Service' }])}
           <div class="mk5s-content">
             <div class="mk5s-clean-box">
               <div class="mk5s-clean-num mono">${this.cleanRemaining}</div>
@@ -11076,15 +11175,18 @@ class ElektronikonMk5sTouch {
       `;
     }
 
-    // 1. MAIN SCREEN (Exact WUX511751 Video 5 00:01–01:30!)
+    // 1. MAIN SCREEN (Exact WUX511751 Photo 4 & Video 5 00:01–01:30!)
     if (this.screen === 'MAIN') {
       const pVal = (st.pressureUnit === 'psi' ? s.compressorOutletBar * 14.5038 : s.compressorOutletBar).toFixed(1);
       const hasWarn = c.hasShutdown || c.hasWarning;
       const hasSrv = c.hasServiceWarning;
-      const vb = c.vsdBands || { b20_40: 15, b40_60: 70, b60_80: 45, b80_100: 25 };
-      const pBarPct = Math.max(8, Math.min(100, (s.compressorOutletBar / 10.4) * 100));
-      const tBarPct = Math.max(10, Math.min(100, (s.compressorOutletTemp / 70) * 100));
+      const vb = c.vsdBands || { b20_40: 0, b40_60: 48, b60_80: 36, b80_100: 26 };
+      const tBarPct = Math.max(12, Math.min(100, (s.compressorOutletTemp / 70) * 100));
       const spdPct = Math.max(0, Math.min(100, c.vsdSpeedPct));
+      const h20 = Math.max(0, Math.min(92, Math.round(vb.b20_40 || 0)));
+      const h40 = Math.max(36, Math.min(92, Math.round((vb.b40_60 || 45) + 32)));
+      const h60 = Math.max(28, Math.min(82, Math.round((vb.b60_80 || 35) + 22)));
+      const h80 = Math.max(22, Math.min(72, Math.round((vb.b80_100 || 24) + 14)));
 
       return `
         ${this._topBar(c.serialNumber)}
@@ -11092,33 +11194,32 @@ class ElektronikonMk5sTouch {
           ${this._leftRail()}
           <div class="mk5s-main-wrap">
             <div class="mk5s-main-leftcol">
-              <!-- Top Wide Regulation Pressure Card -->
+              <!-- Top Wide Regulation Pressure Card (Exact Photo 4: 85296D icon + clean value) -->
               <button class="mk5s-card mk5s-press-card" data-mk5s-act="page" data-mk5s-val="QUICK" title="Chạm hoặc vuốt ngang để truy cập nhanh">
-                <div class="mk5s-press-lbl">⇢⇠ Regulation Pressure</div>
+                <div class="mk5s-press-lbl">${this._ic('pressure', 16)} <span>Regulation Pressure</span></div>
                 <div class="mk5s-press-right">
                   <strong class="mk5s-press-val mono">${pVal} <span>${st.pressureUnit}</span></strong>
-                  <div class="mk5s-vbar"><div class="mk5s-vbar-fill" style="height:${pBarPct}%"></div></div>
                 </div>
               </button>
 
               <!-- Bottom 3 Cards: Outlet Temp, Running Hours, VSD 20 40 60 80 Chart -->
               <div class="mk5s-bottom-row">
                 <button class="mk5s-card mk5s-stat-card" data-mk5s-act="goto" data-mk5s-val="DATA_INPUTS">
-                  <span class="mk5s-mini-ic">🌡</span>
+                  <span class="mk5s-mini-ic">${this._ic('temp', 15)}</span>
                   <strong class="mono">${this.fmtT(s.compressorOutletTemp)}</strong>
                   <div class="mk5s-hbar"><div class="mk5s-hbar-fill green" style="width:${tBarPct}%"></div></div>
                 </button>
                 <button class="mk5s-card mk5s-stat-card" data-mk5s-act="goto" data-mk5s-val="DATA_COUNTERS">
-                  <span class="mk5s-mini-ic">⏱</span>
+                  <span class="mk5s-mini-ic">${this._ic('timer', 15)}</span>
                   <strong class="mono">${c.counters.runningHours.toLocaleString('en-US')} <span>hours</span></strong>
                   <div class="mk5s-hbar"><div class="mk5s-hbar-fill" style="width:0%"></div></div>
                 </button>
                 <button class="mk5s-card mk5s-chart-card" data-mk5s-act="goto" data-mk5s-val="DATA_CONVERTER" title="Biểu đồ tải biến tần VSD">
                   <div class="mk5s-hist-bars">
-                    <span style="height:22%"></span>
-                    <span class="hi" style="height:${Math.max(25, Math.min(95, vb.b40_60 + 25))}%"></span>
-                    <span style="height:${Math.max(20, Math.min(85, vb.b60_80 + 15))}%"></span>
-                    <span style="height:${Math.max(20, Math.min(80, vb.b80_100 + 10))}%"></span>
+                    <span class="${h20 > 6 ? 'hi' : ''}" style="height:${h20}%"></span>
+                    <span class="hi" style="height:${h40}%"></span>
+                    <span class="hi" style="height:${h60}%"></span>
+                    <span class="hi" style="height:${h80}%"></span>
                   </div>
                   <div class="mk5s-hist-lbls mono"><span>20</span><span>40</span><span>60</span><span>80</span></div>
                   <div class="mk5s-hbar"><div class="mk5s-hbar-fill cyan" style="width:${spdPct}%"></div></div>
@@ -11129,11 +11230,11 @@ class ElektronikonMk5sTouch {
             <!-- Right Vertical 3 Status Tiles (Exact Atlas Copco Positions 4, 5, 6: Alarm / Service / Operating Status) -->
             <div class="mk5s-main-rightcol">
               <button class="mk5s-card mk5s-rtile mk5s-rtile-alarm ${c.hasShutdown ? 'sd' : hasWarn ? 'wrn' : 'dim'}" data-mk5s-act="goto" data-mk5s-val="DATA_STATUS" title="Trạng thái báo động (Status)">
-                ${this._warnTriSvg(18, c.hasShutdown || hasWarn ? '#ffffff' : 'currentColor')}
+                ${this._warnTriSvg(22, c.hasShutdown ? '#ff3030' : hasWarn ? '#fbbf24' : 'currentColor')}
                 ${c.activeShutdowns.length + c.activeWarnings.length > 0 ? `<span class="mk5s-rtile-cnt">${c.activeShutdowns.length + c.activeWarnings.length}</span>` : ''}
               </button>
               <button class="mk5s-card mk5s-rtile mk5s-rtile-srv ${hasSrv ? 'srv' : 'dim'}" data-mk5s-act="goto" data-mk5s-val="SERVICE_VIEW" title="Bảo dưỡng định kỳ (Service)">
-                ${this._serviceHandSvg(18)}
+                ${this._serviceHandSvg(24)}
               </button>
               ${(() => {
                 const op = this._getOpStatusMeta();
@@ -11164,7 +11265,7 @@ class ElektronikonMk5sTouch {
             <div class="mk5s-q-left">
               <!-- Setpoint 1 / 2 Direct Selector Box -->
               <div class="mk5s-card mk5s-qsp-box">
-                <button class="mk5s-qsp-gear" data-mk5s-act="goto" data-mk5s-val="MS_REGULATION" title="Mở cài đặt Regulation">📈</button>
+                <button class="mk5s-qsp-gear" data-mk5s-act="goto" data-mk5s-val="MS_REGULATION" title="Mở cài đặt Regulation">${this._ic('reg', 16)}</button>
                 <div class="mk5s-qsp-rows">
                   <button class="mk5s-qsp-row ${st.pressureBandIndex === 0 ? 'active' : ''}" data-mk5s-act="select-sp" data-mk5s-val="0">
                     <span class="mk5s-chk">${st.pressureBandIndex === 0 ? '■' : '□'}</span>
@@ -11178,7 +11279,7 @@ class ElektronikonMk5sTouch {
               </div>
               <!-- Bottom SmartLink Signal Bar -->
               <button class="mk5s-card mk5s-qsig-box" data-mk5s-act="goto" data-mk5s-val="MS_SMARTBOX" title="Internal SmartBox Signal">
-                <span class="mk5s-sig-bars">▁▃▅▇</span>
+                <span class="mk5s-sig-bars">${this._ic('signal', 16)}</span>
                 <span class="mk5s-sig-txt">${c.ccm}</span>
               </button>
             </div>
@@ -11187,11 +11288,11 @@ class ElektronikonMk5sTouch {
             <div class="mk5s-q-right">
               <button class="mk5s-card mk5s-qbtn" data-mk5s-act="open-modal-ccm" title="Đổi chế độ LAN Control / Local Control">
                 <i class="mk5s-qcorner">${ccmBadge}</i>
-                <span class="mk5s-qbig">🖧</span>
+                <span class="mk5s-qbig">${this._ic('network', 20)}</span>
                 <small>${st.ccmIndex === 2 ? 'LAN' : st.ccmIndex === 1 ? 'Remote' : 'Local'}</small>
               </button>
               <button class="mk5s-card mk5s-qbtn" data-mk5s-act="goto" data-mk5s-val="WEEK_TIMER" title="Week Timer">
-                <span class="mk5s-qbig">📅</span>
+                <span class="mk5s-qbig">${this._ic('week', 20)}</span>
                 <small>Week</small>
               </button>
               <button class="mk5s-card mk5s-qbtn" data-mk5s-act="open-modal-lang" title="Ngôn ngữ hiển thị">
@@ -11199,7 +11300,7 @@ class ElektronikonMk5sTouch {
                 <small>${st.language.slice(0, 7)}</small>
               </button>
               <button class="mk5s-card mk5s-qbtn" data-mk5s-act="goto" data-mk5s-val="MS_AUTORESTART" title="Auto Restart / Timer">
-                <span class="mk5s-qbig">⏱</span>
+                <span class="mk5s-qbig">${this._ic('timer', 20)}</span>
                 <small class="mono">8 min</small>
               </button>
             </div>
@@ -11210,15 +11311,15 @@ class ElektronikonMk5sTouch {
       `;
     }
 
-    // 3. MENU (Exact 6 white tiles on grey canvas — Video 3 00:00, Video 5 01:35!)
+    // 3. MENU (Exact 6 pure-white Atlas Copco vector tiles — Video 3 00:00, Video 5 01:35!)
     if (this.screen === 'MENU') {
       const tiles = [
-        { id: 'DATA', ic: '📉', label: 'Data' },
-        { id: 'SERVICE', ic: '🔧', label: 'Service' },
-        { id: 'WEEK_TIMER', ic: '📅', label: 'Week Timer' },
-        { id: 'EVENT_HISTORY', ic: '📋', label: 'Event History' },
-        { id: 'MACHINE_SETTINGS', ic: '⚙', label: 'Machine Settings' },
-        { id: 'CONTROLLER_SETTINGS', ic: '🖥', label: 'Controller Settings' },
+        { id: 'DATA', ic: this._ic('data', 24), label: 'Data' },
+        { id: 'SERVICE', ic: this._ic('handWrench', 24), label: 'Service' },
+        { id: 'WEEK_TIMER', ic: this._ic('week', 24), label: 'Week Timer' },
+        { id: 'EVENT_HISTORY', ic: this._ic('history', 24), label: 'Event History' },
+        { id: 'MACHINE_SETTINGS', ic: this._ic('gear', 24), label: 'Machine Settings' },
+        { id: 'CONTROLLER_SETTINGS', ic: this._ic('ctrl', 24), label: 'Controller Settings' },
       ];
       return `
         ${this._topBar('Menu')}
@@ -11239,20 +11340,20 @@ class ElektronikonMk5sTouch {
       `;
     }
 
-    // 4. DATA (5 tiles — Video 4 00:00 & Video 5 02:01)
+    // 4. DATA (5 pure-white vector tiles — Video 4 00:00 & Video 5 02:01)
     if (this.screen === 'DATA') {
       const issueCnt = this._getStatusIssues().length;
       const tiles = [
-        { id: 'DATA_STATUS', ic: this._warnTriSvg(22, c.hasShutdown ? '#ff6b6b' : c.hasWarning ? '#fbbf24' : '#ffffff'), label: issueCnt > 0 ? `Status (${issueCnt})` : 'Status', cls: c.hasShutdown ? 'tile-sd' : c.hasWarning ? 'tile-wrn' : '' },
-        { id: 'DATA_INPUTS', ic: '⇥', label: 'Inputs', cls: '' },
-        { id: 'DATA_OUTPUTS', ic: '⇤', label: 'Outputs', cls: '' },
-        { id: 'DATA_COUNTERS', ic: '⏱', label: 'Counters', cls: '' },
-        { id: 'DATA_AUX', ic: '⧉', label: 'Aux. Equipment', cls: '' },
+        { id: 'DATA_STATUS', ic: this._warnTriSvg(24, c.hasShutdown ? '#ff4d4f' : c.hasWarning ? '#fbbf24' : '#ffffff'), label: issueCnt > 0 ? `Status (${issueCnt})` : 'Status', cls: c.hasShutdown ? 'tile-sd' : c.hasWarning ? 'tile-wrn' : '' },
+        { id: 'DATA_INPUTS', ic: this._ic('inputs', 24), label: 'Inputs', cls: '' },
+        { id: 'DATA_OUTPUTS', ic: this._ic('outputs', 24), label: 'Outputs', cls: '' },
+        { id: 'DATA_COUNTERS', ic: this._ic('timer', 24), label: 'Counters', cls: '' },
+        { id: 'DATA_AUX', ic: this._ic('aux', 24), label: 'Aux. Equipment', cls: '' },
       ];
       return `
         ${this._topBar('Data')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '📉', target: 'DATA', title: 'Data', active: true }])}
+          ${this._leftRail([{ ic: this._ic('data', 15), target: 'DATA', title: 'Data', active: true }])}
           <div class="mk5s-canvas">
             <div class="mk5s-tile-grid g5">
               ${tiles.map((t) => `
@@ -11288,7 +11389,7 @@ class ElektronikonMk5sTouch {
         bodyHtml = `
           <div class="mk5s-list mk5s-status-list">
             ${issues.map((i, idx) => {
-              const leftIc = i.iconType === 'temp' ? '🌡' : i.iconType === 'press' ? '⇢⇠' : this._shieldStarSvg(16);
+              const leftIc = i.iconType === 'temp' ? this._ic('temp', 15) : i.iconType === 'press' ? this._ic('pressure', 15) : this._shieldStarSvg(16);
               const triStroke = i.kind === 'sd' ? '#ff3b3b' : '#fbbf24';
               return `
                 <button class="mk5s-lrow clickable mk5s-status-row" data-mk5s-act="open-status-detail" data-mk5s-val="${idx}">
@@ -11361,40 +11462,40 @@ class ElektronikonMk5sTouch {
     if (this.screen === 'DATA_INPUTS') {
       const dtLp = Math.max(0, Math.round(s.lpCoolingWaterOutTemp - s.coolingWaterInTemp));
       const rows = [
-        ['⇢⇠', 'Compressor Outlet', this.fmtP(s.compressorOutletBar, 1)],
-        ['⇢⇠', 'Dp Air Filter', `${(-s.dpAirFilterBar).toFixed(3)} bar`],
-        ['⇢⇠', 'Oil Pressure', this.fmtP(s.oilPressureBar, 1)],
-        ['⇢⇠', 'Intercooler', this.fmtP(s.intercoolerBar, 2)],
-        ['🌡', 'Controller Temperature', this.fmtT(this.controllerTempC)],
-        ['🌡', 'Compressor Outlet', this.fmtT(s.compressorOutletTemp)],
-        ['🌡', 'Element 1 Outlet', this.fmtT(s.element1OutletTemp)],
-        ['🌡', 'Element 2 Inlet', this.fmtT(s.element2InletTemp)],
-        ['🌡', 'Element 2 Outlet', this.fmtT(s.element2OutletTemp)],
-        ['🌡', 'Cooling Water In', this.fmtT(s.coolingWaterInTemp)],
-        ['🌡', 'LP Cooling Water Out', this.fmtT(s.lpCoolingWaterOutTemp)],
-        ['🌡', 'Cooling Water Out', this.fmtT(s.coolingWaterOutTemp)],
-        ['🌡', 'Oil Temperature', this.fmtT(s.oilTemp)],
-        ['🌡', 'Motor Winding 1U1', this.fmtT(s.motorTempU)],
-        ['🌡', 'Motor Winding 1V1', this.fmtT(s.motorTempV)],
-        ['🌡', 'Motor Winding 1W1', this.fmtT(s.motorTempW)],
-        ['🌡', 'Motor Bearing D-end', this.fmtT(s.motorBearingDEndTemp)],
-        ['🌡', 'Motor Bearing ND-end', this.fmtT(s.motorBearingNDEndTemp)],
-        ['⊶', 'Emergency Stop', c.eStopPressed ? 'Active' : 'OK'],
-        ['⊶', 'Remote Start/Stop', 'Stopped'],
-        ['⊶', 'Pressure Setting Selection', `Setpoint ${st.pressureBandIndex + 1}`],
-        ['⊶', 'Condensate Drain IC', c.faults.autoDrainFault ? 'Water / Fault' : 'No Water'],
-        ['⊶', 'Condensate Drain AC', 'No Water'],
-        ['🌡', 'DT LP Cooling Water', `${dtLp} °C`],
+        ['pressure', 'Compressor Outlet', this.fmtP(s.compressorOutletBar, 1)],
+        ['pressure', 'Dp Air Filter', `${(-s.dpAirFilterBar).toFixed(3)} bar`],
+        ['pressure', 'Oil Pressure', this.fmtP(s.oilPressureBar, 1)],
+        ['pressure', 'Intercooler', this.fmtP(s.intercoolerBar, 2)],
+        ['temp', 'Controller Temperature', this.fmtT(this.controllerTempC)],
+        ['temp', 'Compressor Outlet', this.fmtT(s.compressorOutletTemp)],
+        ['temp', 'Element 1 Outlet', this.fmtT(s.element1OutletTemp)],
+        ['temp', 'Element 2 Inlet', this.fmtT(s.element2InletTemp)],
+        ['temp', 'Element 2 Outlet', this.fmtT(s.element2OutletTemp)],
+        ['temp', 'Cooling Water In', this.fmtT(s.coolingWaterInTemp)],
+        ['temp', 'LP Cooling Water Out', this.fmtT(s.lpCoolingWaterOutTemp)],
+        ['temp', 'Cooling Water Out', this.fmtT(s.coolingWaterOutTemp)],
+        ['temp', 'Oil Temperature', this.fmtT(s.oilTemp)],
+        ['temp', 'Motor Winding 1U1', this.fmtT(s.motorTempU)],
+        ['temp', 'Motor Winding 1V1', this.fmtT(s.motorTempV)],
+        ['temp', 'Motor Winding 1W1', this.fmtT(s.motorTempW)],
+        ['temp', 'Motor Bearing D-end', this.fmtT(s.motorBearingDEndTemp)],
+        ['temp', 'Motor Bearing ND-end', this.fmtT(s.motorBearingNDEndTemp)],
+        ['contact', 'Emergency Stop', c.eStopPressed ? 'Active' : 'OK'],
+        ['contact', 'Remote Start/Stop', 'Stopped'],
+        ['contact', 'Pressure Setting Selection', `Setpoint ${st.pressureBandIndex + 1}`],
+        ['contact', 'Condensate Drain IC', c.faults.autoDrainFault ? 'Water / Fault' : 'No Water'],
+        ['contact', 'Condensate Drain AC', 'No Water'],
+        ['temp', 'DT LP Cooling Water', `${dtLp} °C`],
       ];
       return `
         ${this._topBar('Inputs')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '📉', target: 'DATA', title: 'Data' },
-            { ic: '⇥', target: 'DATA_INPUTS', title: 'Inputs', active: true },
+            { ic: this._ic('data', 15), target: 'DATA', title: 'Data' },
+            { ic: this._ic('inputs', 15), target: 'DATA_INPUTS', title: 'Inputs', active: true },
           ])}
           <div class="mk5s-list">
-            ${rows.map(([ic, k, v]) => `<div class="mk5s-lrow"><span><i class="mk5s-ric">${ic}</i> ${k}</span><strong class="mono">${v}</strong></div>`).join('')}
+            ${rows.map(([ic, k, v]) => `<div class="mk5s-lrow"><span><i class="mk5s-ric">${this._ic(ic, 14)}</i> ${k}</span><strong class="mono">${v}</strong></div>`).join('')}
           </div>
         </div>
       `;
@@ -11419,11 +11520,11 @@ class ElektronikonMk5sTouch {
         ${this._topBar('Outputs')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '📉', target: 'DATA', title: 'Data' },
-            { ic: '⇤', target: 'DATA_OUTPUTS', title: 'Outputs', active: true },
+            { ic: this._ic('data', 15), target: 'DATA', title: 'Data' },
+            { ic: this._ic('outputs', 15), target: 'DATA_OUTPUTS', title: 'Outputs', active: true },
           ])}
           <div class="mk5s-list">
-            ${rows.map(([k, v]) => `<div class="mk5s-lrow"><span><i class="mk5s-ric">⊶</i> ${k}</span><strong>${v}</strong></div>`).join('')}
+            ${rows.map(([k, v]) => `<div class="mk5s-lrow"><span><i class="mk5s-ric">${this._ic('contact', 14)}</i> ${k}</span><strong>${v}</strong></div>`).join('')}
           </div>
         </div>
       `;
@@ -11457,8 +11558,8 @@ class ElektronikonMk5sTouch {
         ${this._topBar('Counters')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '📉', target: 'DATA', title: 'Data' },
-            { ic: '⏱', target: 'DATA_COUNTERS', title: 'Counters', active: true },
+            { ic: this._ic('data', 15), target: 'DATA', title: 'Data' },
+            { ic: this._ic('timer', 15), target: 'DATA_COUNTERS', title: 'Counters', active: true },
           ])}
           <div class="mk5s-list">
             ${rows.map(([k, v]) => `<div class="mk5s-lrow"><span>${k}</span><strong class="mono">${v}</strong></div>`).join('')}
@@ -11473,8 +11574,8 @@ class ElektronikonMk5sTouch {
         ${this._topBar('Aux. Equipment')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '📉', target: 'DATA', title: 'Data' },
-            { ic: '⧉', target: 'DATA_AUX', title: 'Aux. Equipment', active: true },
+            { ic: this._ic('data', 15), target: 'DATA', title: 'Data' },
+            { ic: this._ic('aux', 15), target: 'DATA_AUX', title: 'Aux. Equipment', active: true },
           ])}
           <div class="mk5s-canvas">
             <div class="mk5s-tile-grid g2">
@@ -11498,8 +11599,8 @@ class ElektronikonMk5sTouch {
         ${this._topBar('Main Motor')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '📉', target: 'DATA', title: 'Data' },
-            { ic: '⧉', target: 'DATA_AUX', title: 'Aux. Equipment' },
+            { ic: this._ic('data', 15), target: 'DATA', title: 'Data' },
+            { ic: this._ic('aux', 15), target: 'DATA_AUX', title: 'Aux. Equipment' },
             { ic: 'f₁', target: 'DATA_CONVERTER', title: 'Converter', active: true },
           ])}
           <div class="mk5s-list">
@@ -11529,8 +11630,8 @@ class ElektronikonMk5sTouch {
         ${this._topBar('SPM')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '📉', target: 'DATA', title: 'Data' },
-            { ic: '⧉', target: 'DATA_AUX', title: 'Aux. Equipment' },
+            { ic: this._ic('data', 15), target: 'DATA', title: 'Data' },
+            { ic: this._ic('aux', 15), target: 'DATA_AUX', title: 'Aux. Equipment' },
             { ic: 'SPM', target: 'DATA_SPM', title: 'SPM', active: true },
           ])}
           <div class="mk5s-list">
@@ -11550,15 +11651,15 @@ class ElektronikonMk5sTouch {
       return `
         ${this._topBar('Service')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '🔧', target: 'SERVICE', title: 'Service', active: true }])}
+          ${this._leftRail([{ ic: this._ic('handWrench', 15), target: 'SERVICE', title: 'Service', active: true }])}
           <div class="mk5s-canvas">
             <div class="mk5s-tile-grid g2">
               <button class="mk5s-tile" data-mk5s-act="goto" data-mk5s-val="SERVICE_VIEW">
-                <span class="mk5s-tile-ic">🔧</span>
+                <span class="mk5s-tile-ic">${this._ic('handWrench', 26)}</span>
                 <span class="mk5s-tile-lbl">Service</span>
               </button>
               <button class="mk5s-tile" data-mk5s-act="clean-screen">
-                <span class="mk5s-tile-ic">✨</span>
+                <span class="mk5s-tile-ic">${this._ic('clean', 26)}</span>
                 <span class="mk5s-tile-lbl">Clean Screen</span>
               </button>
             </div>
@@ -11609,7 +11710,7 @@ class ElektronikonMk5sTouch {
             </div>
             <div class="mk5s-srv-side-ind">
               <span class="mk5s-srv-op-ic ${isDue ? 'due' : 'ok'}">${this._opStatusIconSvg(18)}</span>
-              ${isDue ? `<span class="mk5s-srv-blue-dot" title="Service Due"></span>` : `<span class="mk5s-srv-clk-ic" title="Service OK">⏱</span>`}
+              ${isDue ? `<span class="mk5s-srv-blue-dot" title="Service Due"></span>` : `<span class="mk5s-srv-clk-ic" title="Service OK">${this._ic('timer', 15)}</span>`}
             </div>
             <div class="mk5s-srv-foot">
               <button class="mk5s-reset-btn" data-mk5s-act="reset-service" title="Reset Service Timer (2000/2000 hrs & 2000/4000 hrs)">
@@ -11640,7 +11741,10 @@ class ElektronikonMk5sTouch {
       return `
         ${this._topBar('Service')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '🔧', target: 'SERVICE', title: 'Service' }])}
+          ${this._leftRail([
+            { ic: this._ic('handWrench', 15), target: 'SERVICE', title: 'Service' },
+            { ic: this._ic('handWrench', 15), target: 'SERVICE_VIEW', title: 'Service Overview', active: true },
+          ])}
           <div class="mk5s-srv-split">
             <div class="mk5s-canvas col">${inner}</div>
             <div class="mk5s-srv-tabs">
@@ -11658,7 +11762,7 @@ class ElektronikonMk5sTouch {
       return `
         ${this._topBar('Week Timer')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '📅', target: 'WEEK_TIMER', title: 'Week Timer', active: true }])}
+          ${this._leftRail([{ ic: this._ic('week', 15), target: 'WEEK_TIMER', title: 'Week Timer', active: true }])}
           <div class="mk5s-wt-wrap">
             <div class="mk5s-wt-main">
               <div class="mk5s-wt-tabs">
@@ -11688,7 +11792,7 @@ class ElektronikonMk5sTouch {
               </div>
             </div>
             <div class="mk5s-wt-side">
-              <div class="mk5s-card mk5s-qbtn"><span>📅</span></div>
+              <div class="mk5s-card mk5s-qbtn"><span>${this._ic('week', 20)}</span></div>
               <div class="mk5s-card mk5s-qbtn"><span class="mono">15<br/>min</span></div>
             </div>
           </div>
@@ -11702,11 +11806,11 @@ class ElektronikonMk5sTouch {
       return `
         ${this._topBar('Event History')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '📋', target: 'EVENT_HISTORY', title: 'Event History', active: true }])}
+          ${this._leftRail([{ ic: this._ic('history', 15), target: 'EVENT_HISTORY', title: 'Event History', active: true }])}
           <div class="mk5s-canvas">
             <div class="mk5s-tile-grid g2">
               <button class="mk5s-tile" data-mk5s-act="goto" data-mk5s-val="EVENT_SAVED_LIST">
-                <span class="mk5s-tile-ic">⚠</span>
+                <span class="mk5s-tile-ic">${this._warnTriSvg(24, '#ffffff')}</span>
                 <span class="mk5s-tile-lbl">Saved Data</span>
               </button>
             </div>
@@ -11720,8 +11824,8 @@ class ElektronikonMk5sTouch {
         ${this._topBar('Saved Data')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '📋', target: 'EVENT_HISTORY', title: 'Event History' },
-            { ic: '⚠', target: 'EVENT_SAVED_LIST', title: 'Saved Data', active: true },
+            { ic: this._ic('history', 15), target: 'EVENT_HISTORY', title: 'Event History' },
+            { ic: this._warnTriSvg(15, 'currentColor'), target: 'EVENT_SAVED_LIST', title: 'Saved Data', active: true },
           ])}
           <div class="mk5s-list">
             ${this.savedEvents.map((ev, i) => `
@@ -11738,17 +11842,17 @@ class ElektronikonMk5sTouch {
     if (this.screen === 'EVENT_SNAP_MENU') {
       const ev = this.savedEvents[this.selectedSnapshotIdx] || this.savedEvents[0];
       const tiles = [
-        { id: 'EVENT_SNAP_STATUS', ic: '⚠', label: ev.label.length > 16 ? 'Status' : ev.label },
-        { id: 'EVENT_SNAP_INPUTS', ic: '⇥', label: 'Inputs' },
-        { id: 'EVENT_SNAP_OUTPUTS', ic: '⇤', label: 'Outputs' },
+        { id: 'EVENT_SNAP_STATUS', ic: this._warnTriSvg(24, '#ffffff'), label: ev.label.length > 16 ? 'Status' : ev.label },
+        { id: 'EVENT_SNAP_INPUTS', ic: this._ic('inputs', 24), label: 'Inputs' },
+        { id: 'EVENT_SNAP_OUTPUTS', ic: this._ic('outputs', 24), label: 'Outputs' },
         { id: 'EVENT_SNAP_CONVERTER', ic: 'f₁/f₂', label: 'Converter(s)' },
       ];
       return `
         ${this._topBar('Saved Data')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '📋', target: 'EVENT_HISTORY', title: 'Event History' },
-            { ic: '⚠', target: 'EVENT_SAVED_LIST', title: 'Saved Data' },
+            { ic: this._ic('history', 15), target: 'EVENT_HISTORY', title: 'Event History' },
+            { ic: this._warnTriSvg(15, 'currentColor'), target: 'EVENT_SAVED_LIST', title: 'Saved Data' },
           ])}
           <div class="mk5s-canvas">
             <div class="mk5s-tile-grid g5">
@@ -11803,8 +11907,8 @@ class ElektronikonMk5sTouch {
         ${this._topBar(title)}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '⚠', target: 'EVENT_SAVED_LIST', title: 'Saved Data' },
-            { ic: '★', target: 'EVENT_SNAP_MENU', title: 'Snapshot' },
+            { ic: this._warnTriSvg(15, 'currentColor'), target: 'EVENT_SAVED_LIST', title: 'Saved Data' },
+            { ic: this._ic('star', 15), target: 'EVENT_SNAP_MENU', title: 'Snapshot' },
           ])}
           <div class="mk5s-list">
             ${rows.map(([k, v]) => `<div class="mk5s-lrow"><span>${k}</span><strong class="mono">${v}</strong></div>`).join('')}
@@ -11813,19 +11917,19 @@ class ElektronikonMk5sTouch {
       `;
     }
 
-    // 8. MACHINE SETTINGS (Exact 5 tiles — Video 2 01:09 & Video 3 00:11!)
+    // 8. MACHINE SETTINGS (Exact 5 pure-white vector tiles — Video 2 01:09 & Video 3 00:11!)
     if (this.screen === 'MACHINE_SETTINGS') {
       const tiles = [
-        { id: 'MS_ALARMS', ic: '⚠', label: 'Alarms' },
-        { id: 'MS_REGULATION', ic: '📈', label: 'Regulation' },
-        { id: 'MS_CONTROL', ic: '⚙+', label: 'Control Parameters' },
-        { id: 'MS_AUX', ic: '⧉', label: 'Aux. Equipment Parameters' },
-        { id: 'MS_AUTORESTART', ic: '⚡↻', label: 'Auto Restart' },
+        { id: 'MS_ALARMS', ic: this._warnTriSvg(24, '#ffffff'), label: 'Alarms' },
+        { id: 'MS_REGULATION', ic: this._ic('reg', 24), label: 'Regulation' },
+        { id: 'MS_CONTROL', ic: this._ic('gearPlus', 24), label: 'Control Parameters' },
+        { id: 'MS_AUX', ic: this._ic('aux', 24), label: 'Aux. Equipment Parameters' },
+        { id: 'MS_AUTORESTART', ic: this._ic('autoRestart', 24), label: 'Auto Restart' },
       ];
       return `
         ${this._topBar('Machine Settings')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '⚙', target: 'MACHINE_SETTINGS', title: 'Machine Settings', active: true }])}
+          ${this._leftRail([{ ic: this._ic('gear', 15), target: 'MACHINE_SETTINGS', title: 'Machine Settings', active: true }])}
           <div class="mk5s-canvas">
             <div class="mk5s-tile-grid g5">
               ${tiles.map((t) => `
@@ -11847,13 +11951,13 @@ class ElektronikonMk5sTouch {
         ${this._topBar('Alarms')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '⚙', target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
-            { ic: '⚠', target: 'MS_ALARMS', title: 'Alarms', active: true },
+            { ic: this._ic('gear', 15), target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
+            { ic: this._warnTriSvg(15, 'currentColor'), target: 'MS_ALARMS', title: 'Alarms', active: true },
           ])}
           <div class="mk5s-list">
             ${defs.map((d) => `
               <button class="mk5s-lrow clickable" data-mk5s-act="open-alarm-detail" data-mk5s-val="${d.key}">
-                <span><i class="mk5s-ric">${d.ic}</i> ${d.label}</span>
+                <span><i class="mk5s-ric">${this._ic(d.icType, 14)}</i> ${d.label}</span>
                 <strong class="mono">${d.val} ›</strong>
               </button>
             `).join('')}
@@ -11868,12 +11972,12 @@ class ElektronikonMk5sTouch {
         ${this._topBar('Alarms')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '⚙', target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
-            { ic: '⚠', target: 'MS_ALARMS', title: 'Alarms' },
+            { ic: this._ic('gear', 15), target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
+            { ic: this._warnTriSvg(15, 'currentColor'), target: 'MS_ALARMS', title: 'Alarms' },
           ])}
           <div class="mk5s-canvas col mk5s-alarm-det">
             <div class="mk5s-adet-top">
-              <div class="mk5s-adet-name">${d.ic} ${d.label}</div>
+              <div class="mk5s-adet-name">${this._ic(d.icType, 16)} <span>${d.label}</span></div>
               <div class="mk5s-adet-cur mono">${d.val}</div>
             </div>
             <div class="mk5s-adet-rule"></div>
@@ -11898,8 +12002,8 @@ class ElektronikonMk5sTouch {
         ${this._topBar('Regulation')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '⚙', target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
-            { ic: '📈', target: 'MS_REGULATION', title: 'Regulation', active: true },
+            { ic: this._ic('gear', 15), target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
+            { ic: this._ic('reg', 15), target: 'MS_REGULATION', title: 'Regulation', active: true },
           ])}
           <div class="mk5s-list">
             <button class="mk5s-lrow clickable" data-mk5s-act="open-modal-sp-used"><span>Setpoint Used</span><strong>Setpoint ${st.pressureBandIndex + 1} ›</strong></button>
@@ -11924,8 +12028,8 @@ class ElektronikonMk5sTouch {
         ${this._topBar('Control Parameters')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '⚙', target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
-            { ic: '⚙+', target: 'MS_CONTROL', title: 'Control Params', active: true },
+            { ic: this._ic('gear', 15), target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
+            { ic: this._ic('gearPlus', 15), target: 'MS_CONTROL', title: 'Control Params', active: true },
           ])}
           <div class="mk5s-list">
             <button class="mk5s-lrow clickable" data-mk5s-act="open-modal-maxspeed"><span>Maximum Speed Factor</span><strong class="mono">${this.maxSpeedFactor} % ›</strong></button>
@@ -11941,13 +12045,13 @@ class ElektronikonMk5sTouch {
         ${this._topBar('Aux.Equipment Parameters')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '⚙', target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
-            { ic: '⧉', target: 'MS_AUX', title: 'Aux. Equip', active: true },
+            { ic: this._ic('gear', 15), target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
+            { ic: this._ic('aux', 15), target: 'MS_AUX', title: 'Aux. Equip', active: true },
           ])}
           <div class="mk5s-canvas">
             <div class="mk5s-tile-grid g2">
               <button class="mk5s-tile" data-mk5s-act="goto" data-mk5s-val="MS_SMARTBOX">
-                <span class="mk5s-tile-ic">▁▃▅▇</span>
+                <span class="mk5s-tile-ic">${this._ic('signal', 24)}</span>
                 <span class="mk5s-tile-lbl">Internal SmartBox</span>
               </button>
             </div>
@@ -11961,9 +12065,9 @@ class ElektronikonMk5sTouch {
         ${this._topBar('Internal SmartBox')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '⚙', target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
-            { ic: '⧉', target: 'MS_AUX', title: 'Aux. Equip' },
-            { ic: '📶', target: 'MS_SMARTBOX', title: 'SmartBox', active: true },
+            { ic: this._ic('gear', 15), target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
+            { ic: this._ic('aux', 15), target: 'MS_AUX', title: 'Aux. Equip' },
+            { ic: this._ic('signal', 15), target: 'MS_SMARTBOX', title: 'SmartBox', active: true },
           ])}
           <div class="mk5s-list">
             <div class="mk5s-lrow"><span>Active Antenna</span><strong>External Antenna</strong></div>
@@ -11981,8 +12085,8 @@ class ElektronikonMk5sTouch {
         ${this._topBar('Auto Restart')}
         <div class="mk5s-shell">
           ${this._leftRail([
-            { ic: '⚙', target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
-            { ic: '⚡', target: 'MS_AUTORESTART', title: 'Auto Restart', active: true },
+            { ic: this._ic('gear', 15), target: 'MACHINE_SETTINGS', title: 'Machine Settings' },
+            { ic: this._ic('autoRestart', 15), target: 'MS_AUTORESTART', title: 'Auto Restart', active: true },
           ])}
           <div class="mk5s-list">
             <button class="mk5s-lrow clickable" data-mk5s-act="open-modal-aravf"><span>Automatic Restart</span><strong>${st.aravf.enabled ? 'Activated' : 'Not Activated'} ›</strong></button>
@@ -11997,16 +12101,16 @@ class ElektronikonMk5sTouch {
     // 9. CONTROLLER SETTINGS (Exact Video 2 03:42–04:12!)
     if (this.screen === 'CONTROLLER_SETTINGS') {
       const tiles = [
-        { id: 'CS_NETWORK', ic: '🖧', label: 'Network Settings' },
-        { id: 'CS_LOCALISATION', ic: '🗺', label: 'Localisation' },
-        { id: 'CS_PASSWORD', ic: '🔒', label: 'User Password' },
-        { id: 'CS_HELP', ic: '🌐', label: 'Help' },
-        { id: 'CS_INFO', ic: 'ℹ', label: 'Information' },
+        { id: 'CS_NETWORK', ic: this._ic('network', 24), label: 'Network Settings' },
+        { id: 'CS_LOCALISATION', ic: this._ic('map', 24), label: 'Localisation' },
+        { id: 'CS_PASSWORD', ic: this._ic('lock', 24), label: 'User Password' },
+        { id: 'CS_HELP', ic: this._ic('globe', 24), label: 'Help' },
+        { id: 'CS_INFO', ic: this._ic('info', 24), label: 'Information' },
       ];
       return `
         ${this._topBar('Controller Settings')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '🖥', target: 'CONTROLLER_SETTINGS', title: 'Controller Settings', active: true }])}
+          ${this._leftRail([{ ic: this._ic('ctrl', 15), target: 'CONTROLLER_SETTINGS', title: 'Controller Settings', active: true }])}
           <div class="mk5s-canvas">
             <div class="mk5s-tile-grid g5">
               ${tiles.map((t) => `
@@ -12025,7 +12129,7 @@ class ElektronikonMk5sTouch {
       return `
         ${this._topBar('Network Settings')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '🖥', target: 'CONTROLLER_SETTINGS', title: 'Controller Settings' }])}
+          ${this._leftRail([{ ic: this._ic('ctrl', 15), target: 'CONTROLLER_SETTINGS', title: 'Controller Settings' }])}
           <div class="mk5s-list">
             <button class="mk5s-lrow clickable" data-mk5s-act="open-modal-ccm"><span>Control Mode</span><strong>${c.ccm} ›</strong></button>
             <div class="mk5s-lrow"><span>CAN Node ID</span><strong class="mono">${st.nodeId}</strong></div>
@@ -12041,11 +12145,11 @@ class ElektronikonMk5sTouch {
       return `
         ${this._topBar('Localisation')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '🖥', target: 'CONTROLLER_SETTINGS', title: 'Controller Settings' }])}
+          ${this._leftRail([{ ic: this._ic('ctrl', 15), target: 'CONTROLLER_SETTINGS', title: 'Controller Settings' }])}
           <div class="mk5s-canvas">
             <div class="mk5s-tile-grid g3">
               <button class="mk5s-tile" data-mk5s-act="open-modal-lang"><span class="mk5s-tile-ic">A/文</span><span class="mk5s-tile-lbl">Language</span></button>
-              <button class="mk5s-tile" data-mk5s-act="goto" data-mk5s-val="CS_DATETIME"><span class="mk5s-tile-ic">📅</span><span class="mk5s-tile-lbl">Date/Time</span></button>
+              <button class="mk5s-tile" data-mk5s-act="goto" data-mk5s-val="CS_DATETIME"><span class="mk5s-tile-ic">${this._ic('week', 24)}</span><span class="mk5s-tile-lbl">Date/Time</span></button>
               <button class="mk5s-tile" data-mk5s-act="goto" data-mk5s-val="CS_UNITS"><span class="mk5s-tile-ic">bar|psi</span><span class="mk5s-tile-lbl">Units</span></button>
             </div>
           </div>
@@ -12059,7 +12163,7 @@ class ElektronikonMk5sTouch {
       return `
         ${this._topBar('Date/Time')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '🗺', target: 'CS_LOCALISATION', title: 'Localisation' }])}
+          ${this._leftRail([{ ic: this._ic('map', 15), target: 'CS_LOCALISATION', title: 'Localisation' }])}
           <div class="mk5s-list">
             <div class="mk5s-lrow"><span>Time</span><strong class="mono">${now.toTimeString().slice(0, 8)} ›</strong></div>
             <div class="mk5s-lrow"><span>Date</span><strong class="mono">${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ›</strong></div>
@@ -12073,7 +12177,7 @@ class ElektronikonMk5sTouch {
       return `
         ${this._topBar('Units')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '🗺', target: 'CS_LOCALISATION', title: 'Localisation' }])}
+          ${this._leftRail([{ ic: this._ic('map', 15), target: 'CS_LOCALISATION', title: 'Localisation' }])}
           <div class="mk5s-list">
             <button class="mk5s-lrow clickable" data-mk5s-act="open-modal-punit"><span>Pressure Unit</span><strong>${st.pressureUnit} ›</strong></button>
             <button class="mk5s-lrow clickable" data-mk5s-act="open-modal-tunit"><span>Temperature Unit</span><strong>${st.tempUnit} ›</strong></button>
@@ -12091,7 +12195,7 @@ class ElektronikonMk5sTouch {
       return `
         ${this._topBar('User Password')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '🖥', target: 'CONTROLLER_SETTINGS', title: 'Controller Settings' }])}
+          ${this._leftRail([{ ic: this._ic('ctrl', 15), target: 'CONTROLLER_SETTINGS', title: 'Controller Settings' }])}
           <div class="mk5s-list">
             <button class="mk5s-lrow clickable" data-mk5s-act="cycle-user"><span>Access Level</span><strong>${this.userLevel.label} ›</strong></button>
             <div class="mk5s-lrow"><span>User Password</span><strong>Not Active</strong></div>
@@ -12104,7 +12208,7 @@ class ElektronikonMk5sTouch {
       return `
         ${this._topBar('Help')}
         <div class="mk5s-shell">
-          ${this._leftRail([{ ic: '🖥', target: 'CONTROLLER_SETTINGS', title: 'Controller Settings' }])}
+          ${this._leftRail([{ ic: this._ic('ctrl', 15), target: 'CONTROLLER_SETTINGS', title: 'Controller Settings' }])}
           <div class="mk5s-canvas mk5s-help-center">www.atlascopco.com</div>
         </div>
       `;
@@ -12114,7 +12218,7 @@ class ElektronikonMk5sTouch {
     return `
       ${this._topBar('Information')}
       <div class="mk5s-shell">
-        ${this._leftRail([{ ic: '🖥', target: 'CONTROLLER_SETTINGS', title: 'Controller Settings' }])}
+        ${this._leftRail([{ ic: this._ic('ctrl', 15), target: 'CONTROLLER_SETTINGS', title: 'Controller Settings' }])}
         <div class="mk5s-list">
           <div class="mk5s-lrow"><span>MAC Address</span><strong class="mono">00085F27675F</strong></div>
           <div class="mk5s-lrow"><span>Application Description</span><strong class="mono">VSD-TOUCH_NOIO</strong></div>
