@@ -37,6 +37,36 @@ body {
   display: flex;
   flex-direction: column;
   overflow-x: hidden;
+  cursor: pointer;
+}
+
+button,
+a,
+label,
+select,
+input[type='checkbox'],
+input[type='radio'],
+input[type='range'],
+.workspace,
+.opt-screen,
+.mk5s-touch-viewport,
+.mk5g-screen,
+.keypad-face,
+.svg-equip {
+  cursor: pointer;
+}
+
+input[type='text'],
+input[type='password'],
+input[type='number'],
+textarea {
+  cursor: text;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
 }
 
 .mono {
@@ -462,8 +492,20 @@ body {
   color: #d8e9ff;
   display: inline-flex;
   align-items: center;
-  gap: 1px;
+  gap: 2px;
+  padding: 1px 4px;
+  border-radius: 3px;
 }
+.opt-smart.st-warn {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.22);
+}
+.opt-smart.st-warn .s-dot { background: #d97706; }
+.opt-smart.st-fault {
+  color: #fecaca;
+  background: rgba(239, 68, 68, 0.28);
+}
+.opt-smart.st-fault .s-dot { background: #dc2626; }
 
 .s-dot {
   font-style: normal;
@@ -1544,12 +1586,16 @@ body {
 .rm-item-top { display: flex; align-items: center; gap: 7px; }
 .rm-icon { width: 20px; height: 20px; border-radius: 3px; flex-shrink: 0; }
 .rm-icon.sq-green { background: #52e33b; }
+.rm-icon.sq-cyan { background: #22c6ff; }
 .rm-icon.sq-blue { background: #0077ff; }
 .rm-icon.sq-amber { background: #f59e0b; }
 .rm-icon.sq-red { background: #ef4444; }
+.rm-icon.sq-grey { background: #64748b; }
 .rm-icon.vsd-shape { clip-path: polygon(0 65%, 100% 10%, 100% 100%, 0 100%); }
-.rm-drop-icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 13px; filter: hue-rotate(250deg) saturate(1.4); }
+.rm-drop-icon { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 13px; filter: hue-rotate(250deg) saturate(1.4); border-radius: 4px; }
 .rm-drop-icon.off { opacity: 0.45; }
+.rm-drop-icon.st-shutdown { background: rgba(239, 68, 68, 0.35); border: 1px solid #ef4444; filter: none; }
+.rm-drop-icon.st-starting { background: rgba(245, 158, 11, 0.32); border: 1px solid #f59e0b; filter: none; }
 .rm-item-main { flex: 1; min-width: 0; }
 .rm-name { font-size: 10.5px; font-weight: 700; color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 .rm-sync-tag { font-size: 7.5px; font-weight: 700; padding: 1px 4px; border-radius: 3px; white-space: nowrap; flex-shrink: 0; }
@@ -2443,7 +2489,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 6px;
-  cursor: default;
+  cursor: pointer;
 }
 
 .mk5s-qsp-gear {
@@ -6171,7 +6217,7 @@ body.force-landscape .toast {
             <button class="opt-tab" data-opt-tab="maintenance">MAINT.</button>
 
             <div class="opt-nav-right">
-              <span class="opt-smart"><i class="s-dot">S</i>MART</span>
+              <span id="opt-smart-badge" class="opt-smart st-smart"><i class="s-dot">S</i>MART</span>
               <button id="btn-opt-settings" class="opt-ic-btn" data-opt-tab="settings" title="Settings: Pressure Bands / Profiles / Rules">⚙</button>
               <span id="opt-clock" class="opt-clock mono">12/12/2026<br/>15:02:38</span>
               <button id="btn-opt-login" class="opt-ic-btn" title="Đăng nhập / Khóa quản trị Optimizer 4.0">🔑</button>
@@ -7255,6 +7301,7 @@ class ZR630Simulator {
 
     this.logs = [];
     this.onGlobalLog = config.onGlobalLog || null;
+    this.onModeChange = config.onModeChange || null;
     this.listeners = new Set();
   }
 
@@ -7359,9 +7406,12 @@ class ZR630Simulator {
   }
 
   // Single source of truth: INTEGRATED === LAN Control (ccmIndex = 2), ISOLATED === Local Control (ccmIndex = 0)
+  // Note: source === 'airnet_fallback' preserves autoOperation = true on healthy units so standby machines
+  // automatically start on their individual Local Bands to protect plant pressure during Low Shutdown / OP4.0 fault!
   setControlMode(ccmIndex, source = 'machine') {
     const idx = Math.max(0, Math.min(2, Number(ccmIndex) || 0));
     const isLan = idx === 2;
+    const wasAuto = this.autoOperation;
     this.settings.ccmIndex = idx;
     this.integrated = isLan;
 
@@ -7369,10 +7419,27 @@ class ZR630Simulator {
       if (!this.hasShutdown && !this.eStopPressed && this.voltageOn) {
         this.autoOperation = true;
       }
+      // Returning to LAN Control MUST exit Manual Unload so Optimizer 4.0 can immediately regulate Load/Unload!
+      if (this.state === COMPRESSOR_STATES.MANUAL_UNLOAD) {
+        this.state = COMPRESSOR_STATES.UNLOADED;
+        this.unloadTimer = 0;
+      }
+      // Keep running/loaded LAN command flags synced with actual machine state so
+      // a machine returning from Local → LAN does not unexpectedly execute Indirect Stop
+      this.lanCommandRun = this.isRunning;
+      this.lanCommandLoad = this.state === COMPRESSOR_STATES.LOADED;
     } else {
       this.lanCommandRun = false;
       this.lanCommandLoad = false;
-      this.autoOperation = this.isRunning;
+      if (source === 'airnet_fallback') {
+        this.autoOperation = !this.hasShutdown && !this.eStopPressed && this.voltageOn && (wasAuto || this.isRunning);
+        if (this.state === COMPRESSOR_STATES.MANUAL_UNLOAD && this.autoOperation) {
+          this.state = COMPRESSOR_STATES.UNLOADED;
+          this.unloadTimer = 0;
+        }
+      } else {
+        this.autoOperation = this.isRunning && this.state !== COMPRESSOR_STATES.MANUAL_UNLOAD;
+      }
     }
 
     const band = this.activeBand;
@@ -7381,7 +7448,7 @@ class ZR630Simulator {
       : `Band ${this.settings.pressureBandIndex + 1}: ${band.load.toFixed(2)}–${band.unload.toFixed(2)} bar(g)`;
     const modeLabel = CCM_MODES[idx];
     const airnetLabel = isLan ? 'INTEGRATED' : 'ISOLATED';
-    const originTxt = source === 'airnet' ? 'AIRNET 1' : 'Tại máy';
+    const originTxt = source === 'airnet_fallback' ? 'AIRNET 1 Fallback' : source === 'airnet' ? 'AIRNET 1' : 'Tại máy';
 
     this.logEvent(
       'CONFIG',
@@ -7390,6 +7457,7 @@ class ZR630Simulator {
         : `[${originTxt}] Chuyển sang ${airnetLabel} = ${modeLabel} (Tự vận hành theo dải riêng ${bandTxt})`,
       'Control mode sync'
     );
+    if (this.onModeChange) this.onModeChange(this, source);
     this.emit();
   }
 
@@ -7404,8 +7472,9 @@ class ZR630Simulator {
       case COMPRESSOR_STATES.LOADED:
         return { key: 'loaded', label: this.isVsd ? `LOADED (${this.vsdSpeedPct.toFixed(1)}%)` : 'LOADED', short: 'LOAD' };
       case COMPRESSOR_STATES.UNLOADED:
+        return { key: 'running', label: 'RUNNING (UNLOAD)', short: 'UNL' };
       case COMPRESSOR_STATES.MANUAL_UNLOAD:
-        return { key: 'running', label: 'RUNNING (UNLOAD)', short: 'RUN' };
+        return { key: 'running', label: 'MANUAL UNLOAD', short: 'MAN.U' };
       case COMPRESSOR_STATES.STARTING:
         return { key: 'starting', label: this.isVsd ? 'STARTING VSD' : 'STARTING DOL', short: 'START' };
       case COMPRESSOR_STATES.STOPPING:
@@ -7416,6 +7485,9 @@ class ZR630Simulator {
         }
         if (this.autoOperation && this.ccm === 'LAN Control' && this.integrated) {
           return { key: 'standby', label: 'STOPPED (STBY)', short: 'STBY' };
+        }
+        if (this.autoOperation) {
+          return { key: 'standby', label: 'AUTO STBY (LOCAL)', short: 'STBY' };
         }
         return { key: 'stopped', label: 'STOPPED', short: 'STOP' };
       default:
@@ -7517,11 +7589,11 @@ class ZR630Simulator {
   }
 
   pressStop(source = 'local') {
-    // Per Mông Dương 1 Plant SOP & Atlas Copco Manual: in LAN Control, local Stop (O) is blocked; switch to Local Control first (E-Stop always works)
-    if (source === 'local' && this.ccm === 'LAN Control' && this.integrated) {
+    // Per Mông Dương 1 Plant SOP & Atlas Copco Manual: in LAN or Remote Control, local Stop (O) is blocked; switch to Local Control first (E-Stop always works)
+    if (source === 'local' && this.ccm !== 'Local Control') {
       return {
         ok: false,
-        reason: `${this.name} đang ở LAN Control — không thể tắt tại chỗ! Hãy chuyển sang Local Control (${this.isVsd ? 'vuốt ngang chọn Local' : 'giữ ↑ 3s → C.C.M. → Local'}) rồi nhấn O.`,
+        reason: `${this.name} đang ở ${this.ccm} — không thể tắt tại chỗ! Hãy chuyển sang Local Control (${this.isVsd ? 'vuốt ngang chọn Local' : 'giữ ↑ 3s → C.C.M. → Local'}) rồi nhấn O.`,
       };
     }
 
@@ -7567,9 +7639,15 @@ class ZR630Simulator {
     }
   }
 
-  // Authentic Elektronikon Mk IV Mainscreen F3=Unload / F3=Load (§5.7 & Plant SOP — NOT available on VSD)
+  // Authentic Elektronikon Mk IV Mainscreen F3=Unload / F3=Load (§5.7 & Plant SOP — Local Control & Fixed Speed only!)
   manualUnload() {
     if (this.isVsd) return { ok: false, reason: 'Chức năng Unload/Load thủ công không áp dụng trên máy VSD (ZR 700 VSD).' };
+    if (this.ccm === 'LAN Control' && this.integrated) {
+      return {
+        ok: false,
+        reason: `${this.name} đang ở LAN Control (INTEGRATED) do AIRNET 1 điều phối! Hãy chuyển sang Local Control (ISOLATED) trước khi bấm Unload thủ công.`,
+      };
+    }
     if (
       this.state === COMPRESSOR_STATES.STARTING ||
       this.state === COMPRESSOR_STATES.LOADED ||
@@ -7587,6 +7665,12 @@ class ZR630Simulator {
 
   manualReturnAutoLoad() {
     if (this.isVsd) return { ok: false, reason: 'Chức năng Unload/Load thủ công không áp dụng trên máy VSD.' };
+    if (this.ccm === 'LAN Control' && this.integrated && this.state !== COMPRESSOR_STATES.MANUAL_UNLOAD) {
+      return {
+        ok: false,
+        reason: `${this.name} đang ở LAN Control (INTEGRATED) — AIRNET 1 tự động điều phối Load/Unload.`,
+      };
+    }
     if (this.state === COMPRESSOR_STATES.MANUAL_UNLOAD || this.state === COMPRESSOR_STATES.UNLOADED) {
       this.autoOperation = true; // Manual §5.7: Auto Operation LED lights up!
       // Per manual §5.7: returns to automatic mode (loads if outlet pressure < unload or LAN requests load)
@@ -7902,7 +7986,7 @@ class ZR630Simulator {
       this.vsdSpeedPct = lerp(this.vsdSpeedPct, 0, 0.9);
       if (this.vsdSpeedPct < 0.5) this.vsdSpeedPct = 0;
       this.vsdRpm = Math.round((this.vsdSpeedPct / 100) * this.vsdMaxRpm);
-      this.sensors.flowLs = lerp(this.sensors.flowLs, 0, 1.2);
+      this.sensors.flowLs = lerp(this.sensors.flowLs, 0, 3.2);
       if (this.sensors.flowLs < 5) this.sensors.flowLs = 0;
     }
 
@@ -9591,14 +9675,16 @@ class ElektronikonFirmware {
       }
       if (!this.sim.isVsd) {
         if (this.sim.state === COMPRESSOR_STATES.LOADED || this.sim.state === COMPRESSOR_STATES.STARTING) {
-          this.sim.manualUnload();
+          const res = this.sim.manualUnload();
+          if (res && !res.ok && res.reason) this.onFeedback(res.reason, 'warn');
           return;
         }
         if (
           this.sim.state === COMPRESSOR_STATES.UNLOADED ||
           this.sim.state === COMPRESSOR_STATES.MANUAL_UNLOAD
         ) {
-          this.sim.manualReturnAutoLoad();
+          const res = this.sim.manualReturnAutoLoad();
+          if (res && !res.ok && res.reason) this.onFeedback(res.reason, 'warn');
           return;
         }
       }
@@ -9808,16 +9894,17 @@ class ElektronikonFirmware {
 
         const line3 = makeRow(this.sim.getStatusText(), '', '↓', false);
 
-        // Exact Mk IV §3.7/§5.7 & Plant SOP soft keys: F1=Menu, F2=blank, F3=Unload/Load (Fixed Speed only!) or Reset
+        // Exact Mk IV §3.7/§5.7 & Plant SOP soft keys: F1=Menu, F2=blank, F3=Unload/Load (Local Control & Fixed Speed only) or Reset
+        const isLocalManualAllowed = !this.sim.isVsd && !(this.sim.ccm === 'LAN Control' && this.sim.integrated);
         let f3 = '';
         if (
-          !this.sim.isVsd &&
+          isLocalManualAllowed &&
           (this.sim.state === COMPRESSOR_STATES.LOADED || this.sim.state === COMPRESSOR_STATES.STARTING)
         ) {
           f3 = 'Unload';
         } else if (
-          !this.sim.isVsd &&
-          (this.sim.state === COMPRESSOR_STATES.UNLOADED || this.sim.state === COMPRESSOR_STATES.MANUAL_UNLOAD)
+          (isLocalManualAllowed && this.sim.state === COMPRESSOR_STATES.UNLOADED) ||
+          (!this.sim.isVsd && this.sim.state === COMPRESSOR_STATES.MANUAL_UNLOAD)
         ) {
           f3 = 'Load';
         } else if (this.sim.hasWarning || this.sim.hasServiceWarning) {
@@ -12552,6 +12639,9 @@ class AdsorptionDryerSimulator {
     if (source === 'local' && this.controlMode !== 'Local Control') {
       return { ok: false, msg: `${this.name}: Đang ở chế độ ${this.controlMode} — chuyển về Local Control hoặc chạy từ trạm!` };
     }
+    if (source === 'airnet' && this.controlMode === 'Local Control') {
+      return { ok: false, msg: `${this.name}: Đang ở Local Control — hãy chuyển sang LAN Control trên mặt máy sấy để điều khiển từ AIRNET 1!` };
+    }
     if (this.running) return { ok: true, msg: `${this.name} đang vận hành (${this.towerState}).` };
 
     this.running = true;
@@ -12567,6 +12657,9 @@ class AdsorptionDryerSimulator {
     if (!this.voltageOn) return { ok: false, msg: `${this.name}: Đang mất nguồn điều khiển.` };
     if (source === 'local' && this.controlMode !== 'Local Control') {
       return { ok: false, msg: `${this.name}: Đang ở ${this.controlMode} — chuyển về Local Control trước khi dừng tại chỗ!` };
+    }
+    if (source === 'airnet' && this.controlMode === 'Local Control') {
+      return { ok: false, msg: `${this.name}: Đang ở Local Control — hãy chuyển sang LAN Control trên mặt máy sấy để dừng từ AIRNET 1!` };
     }
     if (!this.running && this.phase !== DRYER_PHASES.DEPRESSURIZING) {
       return { ok: true, msg: `${this.name} đã dừng.` };
@@ -14732,6 +14825,7 @@ class AirnetSystem {
     this.firmwares = {};
     this.touchFirmwares = {};
     this.compressors.forEach((comp) => {
+      comp.onModeChange = (unit, src) => this.onCompressorModeChanged(unit, src);
       this.firmwares[comp.id] = new ElektronikonFirmware(comp, onFeedback);
       if (comp.isVsd) {
         this.touchFirmwares[comp.id] = new ElektronikonMk5sTouch(comp, onFeedback);
@@ -14752,6 +14846,7 @@ class AirnetSystem {
         serialNumber: 'CNO700033',
         model: 'BD/CD Heated Adsorption',
         macAddress: '00085F16F6B2',
+        controlMode: 'LAN Control',
         running: true,
         activeDryingTower: 'A',
         initialPhase: DRYER_PHASES.REGENERATION,
@@ -14795,6 +14890,7 @@ class AirnetSystem {
         serialNumber: 'CNO700032',
         model: 'BD/CD Heated Adsorption',
         macAddress: '00085F16F6B3',
+        controlMode: 'LAN Control',
         running: true,
         activeDryingTower: 'B', // Exact match to real photos: Tower B drying (7.8 bar), Tower A regenerating (0.1 bar)
         initialPhase: DRYER_PHASES.REGENERATION,
@@ -14960,6 +15056,7 @@ class AirnetSystem {
     };
 
     this.dispatchCooldown = 0;
+    this.fallbackGraceTimer = 0;
     this.tickAccum = 0;
     this.listeners = new Set();
 
@@ -15209,6 +15306,8 @@ class AirnetSystem {
     this.airnet.op4Fault = false;
     this.airnet.fallbackActive = false;
     this.airnet.autoDispatch = true;
+    this.fallbackGraceTimer = 0;
+    this.dispatchCooldown = 0;
     this.airnet.pressureBar = 8.40;
     this.airnet.plantDemandLs = 3801;
     this.airnet.iaTierCode = 'NORMAL';
@@ -15429,9 +15528,20 @@ class AirnetSystem {
       this.groupSeq.mode = 'idle';
       this.groupSeq.currentId = null;
       this.groupSeq.countdown = 0;
+      if (doneMode === 'starting' && !this.airnet.op4Fault) {
+        this.airnet.fallbackActive = false;
+        this.airnet.autoDispatch = true;
+        this.dispatchCooldown = 2.0;
+        if (this.airnet.dispatchPolicy === 'local' || this.airnet.dispatchPolicy === 'central_stop') {
+          this.profiles.forEach((p) => (p.active = p.id === 'np3'));
+          this.airnet.activeProfileId = 'np3';
+          this.airnet.profile = 'New Profile 3';
+          this.airnet.dispatchPolicy = 'equal_wear';
+        }
+      }
       this.onFeedback(
         doneMode === 'starting'
-          ? `Hoàn tất Khởi động gộp (${this.groupSeq.completedIds.length} máy)!`
+          ? `Hoàn tất Khởi động gộp (${this.groupSeq.completedIds.length} máy) → Đã bàn giao điều phối theo Band (Auto ES) cho AIRNET 1!`
           : `Hoàn tất Dừng gộp (${this.groupSeq.completedIds.length} máy)!`
       );
       return;
@@ -15468,6 +15578,85 @@ class AirnetSystem {
     return this.pressureBands.find((b) => b.active) || this.pressureBands[0];
   }
 
+  // Automatically ensure AIRNET 1 central Band control activates whenever a compressor is put into LAN Control (INTEGRATED)
+  onCompressorModeChanged(comp, source = 'machine') {
+    if (!comp) return;
+    if (comp.integrated && comp.ccm === 'LAN Control') {
+      if (this.airnet.op4Fault || this.groupSeq.active) return;
+      const band = this.activeBand;
+      const wasInactive =
+        !this.airnet.autoDispatch ||
+        this.airnet.fallbackActive ||
+        this.airnet.dispatchPolicy === 'local' ||
+        this.airnet.dispatchPolicy === 'central_stop';
+      if (wasInactive) {
+        this.airnet.fallbackActive = false;
+        this.airnet.autoDispatch = true;
+        if (this.airnet.dispatchPolicy === 'local' || this.airnet.dispatchPolicy === 'central_stop') {
+          this.profiles.forEach((p) => (p.active = p.id === 'np3'));
+          this.airnet.activeProfileId = 'np3';
+          this.airnet.profile = 'New Profile 3';
+          this.airnet.dispatchPolicy = 'equal_wear';
+        }
+        if (this.airnet.pressureBar <= band.lowShutdown || this.airnet.pressureBar >= band.highShutdown) {
+          this.fallbackGraceTimer = 25.0;
+        }
+        this.logSystem(
+          'INFO',
+          'Optimizer 4.0',
+          `${comp.name} đã vào LAN Control (INTEGRATED) → Kích hoạt tự động điều phối theo ${band.name} (${band.load.toFixed(2)}–${band.unload.toFixed(2)} bar, SP ${band.setpoint.toFixed(2)}).`,
+          'Band control active'
+        );
+      }
+      this.dispatchCooldown = 0;
+    }
+  }
+
+  getSmartModeBadge() {
+    if (this.airnet.op4Fault) return { code: 'FAULT', cls: 'st-fault', title: 'Sự cố Optimizer 4.0 — 4 máy đang chạy Local Fallback' };
+    if (this.airnet.fallbackActive) return { code: 'FALLBK', cls: 'st-fault', title: 'Local Fallback do vượt ngưỡng High/Low Shutdown' };
+    if (this.airnet.dispatchPolicy === 'central_stop') return { code: 'C-STOP', cls: 'st-warn', title: 'Profile Central Stop đang kích hoạt' };
+    if (this.airnet.dispatchPolicy === 'local' || !this.compressors.some((c) => c.integrated)) {
+      return { code: 'LOCAL', cls: 'st-warn', title: 'Tất cả máy đang ở Local Control (ISOLATED) — chạy theo dải riêng' };
+    }
+    if (this.groupSeq.active) return { code: 'GROUP', cls: 'st-warn', title: 'Đang chạy chu trình Khởi động / Dừng gộp tuần tự' };
+    if (!this.airnet.autoDispatch) return { code: 'MANUAL', cls: 'st-warn', title: 'Auto ES đang TẮT — Điều khiển thủ công' };
+    return { code: 'SMART', cls: 'st-smart', title: `Optimizer 4.0 Auto ES đang hoạt động (${this.airnet.profile})` };
+  }
+
+  setAutoDispatch(enabled) {
+    const next = Boolean(enabled);
+    if (next && this.airnet.op4Fault) {
+      this.onFeedback('Không thể bật Auto ES khi Optimizer 4.0 đang lỗi! Hãy khôi phục OP4.0 trước.', 'warn');
+      this.emit();
+      return false;
+    }
+
+    this.airnet.autoDispatch = next;
+    if (next) {
+      const band = this.activeBand;
+      if (this.airnet.fallbackActive) {
+        this.airnet.fallbackActive = false;
+        this.logSystem('INFO', 'Optimizer 4.0', 'Đã xóa trạng thái Local Fallback khi bật lại Auto ES.', 'Fallback cleared');
+      }
+      if (this.airnet.pressureBar <= band.lowShutdown || this.airnet.pressureBar >= band.highShutdown) {
+        this.fallbackGraceTimer = 25.0; // Allow Optimizer 4.0 to bring standby units online & recover pressure!
+      }
+      if (this.airnet.dispatchPolicy === 'local' || this.airnet.dispatchPolicy === 'central_stop') {
+        this.profiles.forEach((p) => (p.active = p.id === 'np3'));
+        this.airnet.activeProfileId = 'np3';
+        this.airnet.profile = 'New Profile 3';
+        this.airnet.dispatchPolicy = 'equal_wear';
+      }
+      this.dispatchCooldown = 0;
+      this.onFeedback('Đã BẬT tự động điều phối Optimizer 4.0 (Auto ES) — đang đồng bộ tải theo Band & Rules.');
+    } else {
+      this.onFeedback('Đã TẮT Auto ES — Trạm chuyển sang chế độ điều khiển thủ công (MANUAL).', 'warn');
+    }
+    this.emit();
+    return true;
+  }
+
   // --- Optimizer 4.0 Settings Controls (Rules / Profiles / Pressure Bands) ---
 
   setCompressorRule(compId, rule) {
@@ -15479,10 +15668,26 @@ class AirnetSystem {
     const band = this.activeBand;
     // Immediately enforce rule per Optimizer 4.0 Manual when Auto ES is active
     if (this.airnet.autoDispatch && !this.airnet.fallbackActive && comp.isAvailableForLan) {
-      if (rule === 'Standby' && comp.isRunning && this.airnet.pressureBar > band.load) {
-        comp.pressStop('lan');
+      this.dispatchCooldown = 0;
+      if (rule === 'Standby' && comp.isRunning) {
+        // Bumpless handover: if an Optimized/Baseload LAN unit is idle, start it first before stopping this Standby unit
+        const idleReplacement = this.compressors.find(
+          (c) =>
+            c.id !== comp.id &&
+            c.isAvailableForLan &&
+            (this.compressorRules[c.id] || 'Optimized') !== 'Standby' &&
+            (c.state === COMPRESSOR_STATES.STOPPED || c.state === COMPRESSOR_STATES.UNLOADED)
+        );
+        if (idleReplacement) {
+          if (idleReplacement.state === COMPRESSOR_STATES.UNLOADED) idleReplacement.setLanLoad(true);
+          else idleReplacement.pressStart('lan', true);
+          this.logSystem('START', 'AIRNET Rules', `Chuyển tải từ ${comp.name} (Standby) sang ${idleReplacement.name} (${this.compressorRules[idleReplacement.id]}).`, 'Rule handover');
+        } else if (this.airnet.pressureBar > band.load) {
+          comp.setLanLoad(false);
+        }
       } else if (rule === 'Baseload' && comp.state !== COMPRESSOR_STATES.LOADED && this.airnet.pressureBar < band.unload) {
-        comp.pressStart('lan', true);
+        if (comp.state === COMPRESSOR_STATES.UNLOADED) comp.setLanLoad(true);
+        else comp.pressStart('lan', true);
       } else if (rule === 'Optimized' && comp.state === COMPRESSOR_STATES.STOPPED && this.airnet.pressureBar <= band.load) {
         comp.pressStart('lan', true);
       }
@@ -15510,7 +15715,7 @@ class AirnetSystem {
       this.airnet.autoDispatch = false;
       this.compressors.forEach((c) => {
         if (c.integrated || c.ccm === 'LAN Control') {
-          c.setControlMode(0, 'airnet'); // Local Control = ISOLATED on each compressor's own band
+          c.setControlMode(0, 'airnet_fallback'); // Preserve autoOperation so Local bands regulate seamlessly
         }
       });
       this.onFeedback('Local Control: Đồng bộ tất cả máy sang ISOLATED = Local Control (vận hành theo dải riêng).');
@@ -15518,6 +15723,11 @@ class AirnetSystem {
       const wasStationLocal = this.airnet.dispatchPolicy === 'local' || this.airnet.fallbackActive;
       this.airnet.fallbackActive = false;
       this.airnet.autoDispatch = true;
+      this.dispatchCooldown = 0;
+      const band = this.activeBand;
+      if (this.airnet.pressureBar <= band.lowShutdown || this.airnet.pressureBar >= band.highShutdown) {
+        this.fallbackGraceTimer = 25.0;
+      }
       this.airnet.dispatchPolicy =
         profileId === 'esave' ? 'energy_saving' :
         profileId === 'np4' ? 'forced_sequence' : 'equal_wear';
@@ -15543,6 +15753,24 @@ class AirnetSystem {
     this.emit();
   }
 
+  _ensureBandControlActive(band) {
+    if (this.airnet.op4Fault) return;
+    const hasIntegrated = this.compressors.some((c) => c.integrated && c.ccm === 'LAN Control');
+    if (!hasIntegrated) return;
+    this.airnet.fallbackActive = false;
+    this.airnet.autoDispatch = true;
+    if (this.airnet.dispatchPolicy === 'local' || this.airnet.dispatchPolicy === 'central_stop') {
+      this.profiles.forEach((p) => (p.active = p.id === 'np3'));
+      this.airnet.activeProfileId = 'np3';
+      this.airnet.profile = 'New Profile 3';
+      this.airnet.dispatchPolicy = 'equal_wear';
+    }
+    if (this.airnet.pressureBar <= band.lowShutdown || this.airnet.pressureBar >= band.highShutdown) {
+      this.fallbackGraceTimer = 25.0;
+    }
+    this.dispatchCooldown = 0;
+  }
+
   selectPressureBand(bandId) {
     const band = this.pressureBands.find((b) => b.id === bandId);
     if (!band) return;
@@ -15551,6 +15779,7 @@ class AirnetSystem {
     this.airnet.targetPressureBar = band.setpoint;
     this.airnet.bandLowBar = band.load;
     this.airnet.bandHighBar = band.unload;
+    this._ensureBandControlActive(band);
     this.logSystem(
       'CONFIG',
       'Pressure Bands',
@@ -15612,6 +15841,7 @@ class AirnetSystem {
       this.airnet.targetPressureBar = band.setpoint;
       this.airnet.bandLowBar = band.load;
       this.airnet.bandHighBar = band.unload;
+      this._ensureBandControlActive(band);
     }
     this.logSystem(
       'CONFIG',
@@ -15624,13 +15854,19 @@ class AirnetSystem {
 
   resetBandFallback() {
     const band = this.activeBand;
-    if (!this.airnet.op4Fault && (this.airnet.pressureBar >= band.highShutdown || this.airnet.pressureBar <= band.lowShutdown)) {
-      this.onFeedback('Áp suất AIRNET vẫn nằm ngoài ngưỡng Shutdown! Hãy cân bằng lại tải trước khi Reset.', 'warn');
-      return;
-    }
     this.airnet.op4Fault = false;
     this.airnet.fallbackActive = false;
     this.airnet.autoDispatch = true;
+    this.dispatchCooldown = 0;
+    if (this.airnet.pressureBar <= band.lowShutdown || this.airnet.pressureBar >= band.highShutdown) {
+      this.fallbackGraceTimer = 25.0; // Grace window while Optimizer 4.0 starts standby units & recovers pressure
+    }
+    if (this.airnet.dispatchPolicy === 'local' || this.airnet.dispatchPolicy === 'central_stop') {
+      this.profiles.forEach((p) => (p.active = p.id === 'np3'));
+      this.airnet.activeProfileId = 'np3';
+      this.airnet.profile = 'New Profile 3';
+      this.airnet.dispatchPolicy = 'equal_wear';
+    }
     // Per Mông Dương 1 SOP (DOCX line 1718): reconnect order B -> C -> ZR700VSD (D) -> A
     ['B', 'C', 'D', 'A'].forEach((id) => {
       const c = this.getCompressor(id);
@@ -15655,7 +15891,7 @@ class AirnetSystem {
     this.airnet.autoDispatch = false;
     this.compressors.forEach((c) => {
       if (c.integrated || c.ccm === 'LAN Control') {
-        c.setControlMode(0, 'airnet');
+        c.setControlMode(0, 'airnet_fallback'); // Preserve autoOperation so standby machines auto-start on Local Band!
       }
     });
     this.logSystem('ALARM', 'Optimizer 4.0', 'SỰ CỐ MẤT KẾT NỐI OP4.0 → 4 máy nén tự động chuyển Local Control chạy theo dải riêng!', 'OP4.0 Failover');
@@ -15665,17 +15901,21 @@ class AirnetSystem {
 
   /**
    * Official Atlas Copco Optimizer 4.0 Pressure Band & Rule Regulation:
-   * - High/Low Shutdown -> Generate Shutdown & fall back all integrated units to Local Control
+   * - High/Low Shutdown -> Generate Shutdown & fall back all integrated units to Local Control (preserving Auto)
    * - High/Low Warning  -> Generate Warning while maintaining central control
    * - Load (<= band.load) -> Load order: Baseload -> Optimized (Equal Wear / Forced Seq) -> Standby (backup)
    * - Unload (>= band.unload) -> Unload order: Standby -> Optimized Fixed -> Optimized VSD (at Min RPM) -> Baseload last
-   * - Inside Band -> VSD modulates smoothly toward Setpoint (unless VSD is Baseload -> 100% Max RPM)
+   * - Rules Handover -> If a Standby unit is running while an Optimized unit is idle, bumplessly swap to Optimized!
+   * - Inside Band -> VSD modulates smoothly toward Setpoint (unless VSD is Baseload -> Max Speed)
    * - Spare Capacity -> Pre-starts reserve unit if Flow Available < configured flowLs for delayTime
    */
   runAutoDispatch(dt) {
     const band = this.activeBand;
     const p = this.airnet.pressureBar;
     const prevState = this.airnet.bandState;
+    if (this.fallbackGraceTimer > 0) {
+      this.fallbackGraceTimer = Math.max(0, this.fallbackGraceTimer - dt);
+    }
 
     // 1. Evaluate 7-threshold Pressure Band Zone (Always monitored!)
     let nextState = 'NORMAL';
@@ -15696,27 +15936,27 @@ class AirnetSystem {
       this.onFeedback(`Cảnh báo áp suất thấp AIRNET 1 (${p.toFixed(2)} bar ≤ ${band.lowWarning.toFixed(2)} bar)!`, 'warn');
     }
 
-    // 3. High / Low Shutdown -> Switch all integrated machines to Local Control fallback (per manual!)
-    if ((nextState === 'HIGH_SHUTDOWN' || nextState === 'LOW_SHUTDOWN') && !this.airnet.fallbackActive) {
+    // 3. High / Low Shutdown -> Switch all integrated machines to Local Control fallback (preserving Auto so standby units rescue pressure!)
+    if ((nextState === 'HIGH_SHUTDOWN' || nextState === 'LOW_SHUTDOWN') && !this.airnet.fallbackActive && this.fallbackGraceTimer <= 0) {
       this.airnet.fallbackActive = true;
       this.airnet.autoDispatch = false;
       const isHigh = nextState === 'HIGH_SHUTDOWN';
       this.logSystem(
         'ALARM',
         'AIRNET 1',
-        `${isHigh ? 'High' : 'Low'} pressure shutdown (${p.toFixed(2)} bar(g)) — Chuyển toàn bộ máy sang Local Control!`,
+        `${isHigh ? 'High' : 'Low'} pressure shutdown (${p.toFixed(2)} bar(g)) — Chuyển toàn bộ máy sang Local Control (giữ Auto tự bảo vệ áp)!`,
         'Shutdown originator'
       );
       this.compressors.forEach((c) => {
         if (c.integrated || c.ccm === 'LAN Control') {
-          c.setControlMode(0, 'airnet'); // Safe fallback: ISOLATED = Local Control
+          c.setControlMode(0, 'airnet_fallback'); // Safe fallback: ISOLATED = Local Control with autoOperation preserved!
           if (isHigh && c.state === COMPRESSOR_STATES.LOADED) {
             c.state = COMPRESSOR_STATES.UNLOADED;
           }
         }
       });
       this.onFeedback(
-        `AIRNET ${isHigh ? 'HIGH' : 'LOW'} SHUTDOWN (${p.toFixed(2)} bar)! Optimizer 4.0 đã tự động chuyển toàn bộ máy về Local Control để bảo vệ hệ thống.`,
+        `AIRNET ${isHigh ? 'HIGH' : 'LOW'} SHUTDOWN (${p.toFixed(2)} bar)! Optimizer 4.0 đã chuyển toàn bộ máy về Local Control (tự chạy theo dải riêng để cứu áp).`,
         'warn'
       );
       return;
@@ -15735,17 +15975,23 @@ class AirnetSystem {
     if (!this.airnet.autoDispatch || this.airnet.fallbackActive || this.groupSeq.active) return;
 
     this.dispatchCooldown = Math.max(0, this.dispatchCooldown - dt);
-    if (this.dispatchCooldown > 0) return;
+    if (this.dispatchCooldown > 0 && p < band.highWarning && p > band.lowWarning) return;
 
     const lanUnits = this.compressors.filter((c) => c.isAvailableForLan);
     if (lanUnits.length === 0) return;
 
+    // Guarantee no INTEGRATED (LAN Control) unit can ever remain trapped in MANUAL_UNLOAD
+    for (const c of lanUnits) {
+      if (c.state === COMPRESSOR_STATES.MANUAL_UNLOAD) {
+        c.state = COMPRESSOR_STATES.UNLOADED;
+        c.unloadTimer = 0;
+      }
+    }
+
     // Official Optimizer 4.0 Profile Sorting:
     // - energy_saving: VSD first (trim efficiency), then lowest SER (J/l)
-    // - equal_wear: lowest running hours first (so highest running hours unloads first!)
+    // - equal_wear: VSD first (trim efficiency), then lowest running hours first (highest RH unloads first!)
     // - forced_sequence: strict user-defined priorityOrder
-    // Per Mông Dương 1 SOP (DOCX lines 1511-1514) & Optimizer 4.0 Manual:
-    // Always prioritize VSD (ZR700VSD) to start first and stay running smoothly; sort fixed-speed units by Equal Wear (lowest RH starts first, highest RH stops first)
     const sortGroup = (arr) =>
       [...arr].sort((a, b) => {
         if (this.airnet.dispatchPolicy === 'energy_saving' || this.airnet.dispatchPolicy === 'equal_wear') {
@@ -15761,14 +16007,55 @@ class AirnetSystem {
     const optimizedUnits = sortGroup(lanUnits.filter((c) => (this.compressorRules[c.id] || 'Optimized') === 'Optimized'));
     const standbyUnits = sortGroup(lanUnits.filter((c) => this.compressorRules[c.id] === 'Standby'));
 
-    // 4. Enforce Baseload machines (first ON, stays loaded while pressure < Unload)
-    if (p < band.unload) {
+    const totalSupplyNow = this.compressors.reduce((sum, c) => sum + c.sensors.flowLs, 0);
+    const effectiveDemandNow =
+      Math.max(0, this.airnet.plantDemandLs - (this.systemFaults.serviceAirIsolated ? 1100 : 0)) +
+      (this.systemFaults.iaHeaderLeak ? 2400 : 0) +
+      this.dryers.filter((d) => d.faults.switchingValveFault && !d.bypassOpen).length * 2200;
+    const netFlowNow = totalSupplyNow - effectiveDemandNow;
+
+    // 4. Enforce Baseload machines (first ON, stays loaded while pressure < Unload, without short-cycling at Unload-0.01!)
+    const anyNonBaseLoaded = [...optimizedUnits, ...standbyUnits].some((c) => c.state === COMPRESSOR_STATES.LOADED);
+    if (p <= band.load || (anyNonBaseLoaded && p < band.unload - 0.15)) {
       const idleBase = baseloadUnits.find((c) => c.state === COMPRESSOR_STATES.STOPPED || c.state === COMPRESSOR_STATES.UNLOADED);
       if (idleBase) {
         if (idleBase.state === COMPRESSOR_STATES.UNLOADED) idleBase.setLanLoad(true);
         else idleBase.pressStart('lan', true);
         this.logSystem('START', 'Optimizer 4.0', `Baseload rule → Duy trì tải nền cho ${idleBase.name}.`, 'Baseload control');
-        this.dispatchCooldown = 4.0;
+        this.dispatchCooldown = 3.5;
+        return;
+      }
+    }
+
+    // 4b. Rules Integrity — Standby-to-Optimized Bumpless Swap!
+    // A Standby unit must NEVER remain loaded while an Optimized unit is sitting idle,
+    // nor remain loaded once Optimized/Baseload units can hold the header cleanly above band.load!
+    const loadedStandby = standbyUnits.find((c) => c.state === COMPRESSOR_STATES.LOADED);
+    if (loadedStandby) {
+      const idlePrimary = [...baseloadUnits, ...optimizedUnits].find(
+        (c) => c.state === COMPRESSOR_STATES.STOPPED || c.state === COMPRESSOR_STATES.UNLOADED
+      );
+      if (idlePrimary) {
+        if (idlePrimary.state === COMPRESSOR_STATES.UNLOADED) idlePrimary.setLanLoad(true);
+        else idlePrimary.pressStart('lan', true);
+        this.logSystem(
+          'START',
+          'Optimizer 4.0',
+          `Đồng bộ Rules: Gọi ${idlePrimary.name} (${this.compressorRules[idlePrimary.id]}) thay thế máy dự phòng ${loadedStandby.name} (Standby).`,
+          'Rule swap'
+        );
+        this.dispatchCooldown = 3.5;
+        return;
+      }
+      // Once pressure is healthy inside band (>= Setpoint - 0.05) and no primary unit is still starting, release Standby unit cleanly
+      const anyStarting = lanUnits.some((c) => c.state === COMPRESSOR_STATES.STARTING);
+      const canDropStandby =
+        !anyStarting &&
+        (p >= band.unload - 0.1 || (p >= band.setpoint - 0.05 && totalSupplyNow - loadedStandby.sensors.flowLs >= effectiveDemandNow - 150));
+      if (canDropStandby) {
+        loadedStandby.setLanLoad(false);
+        this.logSystem('INFO', 'Optimizer 4.0', `Đủ lưu lượng từ các máy chính → Xả tải máy dự phòng ${loadedStandby.name} (Standby).`, 'Standby release');
+        this.dispatchCooldown = p >= band.highWarning || (p >= band.unload + 0.25 && netFlowNow > 1200) ? 1.0 : 3.5;
         return;
       }
     }
@@ -15797,7 +16084,7 @@ class AirnetSystem {
               'Spare capacity'
             );
             this.spareTimer = 0;
-            this.dispatchCooldown = 6.0;
+            this.dispatchCooldown = 5.0;
             return;
           }
         }
@@ -15809,35 +16096,61 @@ class AirnetSystem {
     // 6. LOAD Zone (p <= Load or Low Warning): Bring next machine online in strict hierarchy
     //    Baseload -> Optimized -> Standby (backup)
     if (p <= band.load) {
-      const loadOrder = [...baseloadUnits, ...optimizedUnits, ...standbyUnits];
-      const unloaded = loadOrder.find((c) => c.state === COMPRESSOR_STATES.UNLOADED);
-      if (unloaded) {
-        unloaded.setLanLoad(true);
-        this.logSystem('INFO', 'Optimizer 4.0', `Áp suất ≤ Load (${band.load.toFixed(2)} bar) → Nạp tải ${unloaded.name} (${this.compressorRules[unloaded.id]}).`, 'Band Load');
-        this.dispatchCooldown = 4.0;
-        return;
-      }
-      const stopped = loadOrder.find((c) => c.state === COMPRESSOR_STATES.STOPPED);
-      if (stopped) {
-        stopped.pressStart('lan', true);
-        const roleTag = this.compressorRules[stopped.id] === 'Standby' ? 'Standby dự phòng' : this.compressorRules[stopped.id];
-        this.logSystem('START', 'Optimizer 4.0', `Áp suất ≤ Load (${band.load.toFixed(2)} bar) → Gọi ${stopped.name} (${roleTag}).`, 'Band Load');
-        this.dispatchCooldown = 6.0;
-        return;
+      // If an active LAN VSD still has upward speed headroom AND pressure is already rising cleanly, let VSD finish ramping first
+      const vsdLan = lanUnits.find((c) => c.isVsd && c.state === COMPRESSOR_STATES.LOADED);
+      const vsdCap = vsdLan ? (this.touchFirmwares[vsdLan.id]?.maxSpeedFactor ?? 100) : 100;
+      const vsdCanRecoverAlone = Boolean(vsdLan && vsdLan.vsdSpeedPct < vsdCap - 5 && netFlowNow > 120 && p > band.lowWarning);
+
+      if (!vsdCanRecoverAlone) {
+        const loadOrder = [...baseloadUnits, ...optimizedUnits, ...standbyUnits];
+        const unloaded = loadOrder.find((c) => c.state === COMPRESSOR_STATES.UNLOADED);
+        if (unloaded) {
+          unloaded.setLanLoad(true);
+          this.logSystem('INFO', 'Optimizer 4.0', `Áp suất ≤ Load (${band.load.toFixed(2)} bar) → Nạp tải ${unloaded.name} (${this.compressorRules[unloaded.id]}).`, 'Band Load');
+          this.dispatchCooldown = p <= band.lowWarning ? 1.5 : 3.5;
+          return;
+        }
+        // Avoid double-starting when pressure is gently touching Load, unless pressure is critically low (<= Low Warning)
+        const anyStarting = lanUnits.some((c) => c.state === COMPRESSOR_STATES.STARTING);
+        if (!anyStarting || p <= band.lowWarning) {
+          const stopped = loadOrder.find((c) => c.state === COMPRESSOR_STATES.STOPPED);
+          if (stopped) {
+            stopped.pressStart('lan', true);
+            const roleTag = this.compressorRules[stopped.id] === 'Standby' ? 'Standby dự phòng' : this.compressorRules[stopped.id];
+            this.logSystem('START', 'Optimizer 4.0', `Áp suất ≤ Load (${band.load.toFixed(2)} bar) → Gọi ${stopped.name} (${roleTag}).`, 'Band Load');
+            this.dispatchCooldown = p <= band.lowWarning ? 2.0 : 4.5;
+            return;
+          }
+        }
       }
     }
 
     // 7. UNLOAD Zone (p >= Unload or High Warning): Unload in reverse hierarchy
-    //    Standby first -> Optimized Fixed -> Optimized VSD (only if at Min RPM) -> Baseload last
-    if (p >= band.unload) {
+    //    Standby first -> Optimized Fixed -> Optimized VSD (at Min RPM or High Warning) -> Baseload last
+    //    Skip extra unload if pressure is already falling briskly back into the Band (netFlowNow < -180 && p < High Warning)
+    if (p >= band.unload && (netFlowNow >= -180 || p >= band.highWarning)) {
       const unloadOrder = [
         ...standbyUnits.slice().reverse(),
         ...optimizedUnits.filter((c) => !c.isVsd).reverse(),
-        ...optimizedUnits.filter((c) => c.isVsd && c.vsdRpm <= c.vsdMinRpm + 35),
+        ...optimizedUnits.filter((c) => c.isVsd && (c.vsdRpm <= c.vsdMinRpm + 45 || p >= band.highWarning)),
         ...baseloadUnits.slice().reverse(),
       ];
       const target = unloadOrder.find((c) => c.state === COMPRESSOR_STATES.LOADED);
       if (target) {
+        if (p >= band.highWarning) {
+          // Emergency High-Warning shed: immediately unload all excess fixed-speed & VSD units before hitting High Shutdown!
+          let shedFlow = 0;
+          for (const u of unloadOrder) {
+            if (u.state !== COMPRESSOR_STATES.LOADED) continue;
+            if (u.isVsd) u.pressStop('lan');
+            else u.setLanLoad(false);
+            shedFlow += u.sensors.flowLs;
+            if (netFlowNow - shedFlow <= 200) break;
+          }
+          this.logSystem('WARN', 'Optimizer 4.0', `Áp suất ≥ High Warning (${band.highWarning.toFixed(2)} bar) → Xả tải nhanh chống vượt ngưỡng High Shutdown!`, 'Emergency shed');
+          this.dispatchCooldown = 1.0;
+          return;
+        }
         if (target.isVsd) {
           target.pressStop('lan');
           this.logSystem('STOP', 'Optimizer 4.0', `Áp suất ≥ Unload (${band.unload.toFixed(2)} bar) & VSD ở Min RPM → Dừng ${target.name}.`, 'Band Unload');
@@ -15845,16 +16158,16 @@ class AirnetSystem {
           target.setLanLoad(false);
           this.logSystem('INFO', 'Optimizer 4.0', `Áp suất ≥ Unload (${band.unload.toFixed(2)} bar) → Xả tải ${target.name}.`, 'Band Unload');
         }
-        this.dispatchCooldown = 5.0;
+        this.dispatchCooldown = p >= band.unload + 0.15 && netFlowNow > 2200 ? 0.5 : p >= band.unload + 0.25 && netFlowNow > 1200 ? 1.0 : 3.5;
         return;
       }
     }
 
-    // 8. If Standby unit is running Unloaded and pressure recovered well above Setpoint, stop it cleanly
-    const idleStandby = standbyUnits.find((c) => c.state === COMPRESSOR_STATES.UNLOADED && p >= band.setpoint);
+    // 8. If Standby unit is running Unloaded and pressure recovered above Load+0.15, stop it cleanly
+    const idleStandby = standbyUnits.find((c) => c.state === COMPRESSOR_STATES.UNLOADED && p >= band.load + 0.15);
     if (idleStandby) {
       idleStandby.pressStop('lan');
-      this.dispatchCooldown = 4.0;
+      this.dispatchCooldown = 3.5;
     }
   }
 
@@ -15875,18 +16188,28 @@ class AirnetSystem {
       const isVsdLan =
         vsdUnit.ccm === 'LAN Control' &&
         vsdUnit.integrated &&
+        this.airnet.autoDispatch &&
         !this.airnet.fallbackActive &&
         this.airnet.dispatchPolicy !== 'local';
-      // Per Optimizer 4.0 Manual: if VSD is designated as Baseload in LAN, speed optimization is bypassed (100% Max RPM)
+      const maxSpdCap = this.touchFirmwares[vsdUnit.id]?.maxSpeedFactor ?? 100;
+      const effMaxPct = Math.max(vsdUnit.vsdMinPct || 47.6, Math.min(100, maxSpdCap));
+      const minPct = vsdUnit.vsdMinPct || 47.6;
+
+      // Account for active leaks / SA isolation when estimating station flow balance
+      const switchingLeakNow = this.dryers.filter((d) => d.faults.switchingValveFault && !d.bypassOpen).length * 2200;
+      const headerLeakNow = this.systemFaults.iaHeaderLeak ? 2400 : 0;
+      const saSavedNow = this.systemFaults.serviceAirIsolated ? 1100 : 0;
+      const effDemandNow = Math.max(0, this.airnet.plantDemandLs - saSavedNow) + switchingLeakNow + headerLeakNow;
+
+      // Per Optimizer 4.0 Manual: if VSD is designated as Baseload in LAN, speed optimization is bypassed (Max allowed RPM)
       if (this.compressorRules[vsdUnit.id] === 'Baseload' && isVsdLan) {
-        vsdTargetPct = 100;
+        vsdTargetPct = effMaxPct;
       } else {
         // Modulate toward active AIRNET Setpoint (LAN) or this VSD's own Regulation Setpoint 1/2 (Local / Isolated)
         const targetSp = isVsdLan ? this.activeBand.setpoint : vsdUnit.activeBand.load;
         const pressureErr = targetSp - this.airnet.pressureBar;
-        const neededFlow = Math.max(0, this.airnet.plantDemandLs - fixedFlowLs) + pressureErr * 1050;
-        const minPct = vsdUnit.vsdMinPct || 47.6;
-        vsdTargetPct = Math.max(minPct, Math.min(100, (neededFlow / vsdUnit.ratedFlowLs) * 100));
+        const neededFlow = Math.max(0, effDemandNow - fixedFlowLs) + pressureErr * 1150;
+        vsdTargetPct = Math.max(minPct, Math.min(effMaxPct, (neededFlow / vsdUnit.ratedFlowLs) * 100));
       }
     }
 
@@ -15991,7 +16314,7 @@ function renderRoomView(sys, metrics, uiState, { isTimerTick = false } = {}) {
 
   // On 500ms timer ticks, if sidebar structure (selection/order/integrated) hasn't changed,
   // update sidebar metrics & right detail pane in-place so sidebar buttons NEVER detach mid-click!
-  const sideStructSig = `${sys.roomSelection}|${uiState.orderByStatus ? 1 : 0}|${sys.compressors.map((c) => `${c.id}:${c.integrated ? 1 : 0}`).join(',')}`;
+  const sideStructSig = `${sys.roomSelection}|${uiState.orderByStatus ? 1 : 0}|${sys.compressors.map((c) => `${c.id}:${c.integrated ? 1 : 0}:${c.settings.ccmIndex}`).join(',')}|${sys.dryers.map((d) => `${d.id}:${d.controlMode}`).join(',')}`;
   const existingSidebar = container.querySelector('.rm-sidebar');
   const existingDetail = container.querySelector('.rm-detail');
   const canInPlaceSidebar = Boolean(isTimerTick && existingSidebar && existingDetail && container.dataset.rmSideSig === sideStructSig);
@@ -16010,12 +16333,16 @@ function renderRoomView(sys, metrics, uiState, { isTimerTick = false } = {}) {
       const loadPct = c.state === COMPRESSOR_STATES.LOADED ? (c.isVsd ? c.vsdSpeedPct : 100.0) : 0.0;
       const iconClass =
         b.key === 'loaded' ? 'sq-green' :
+        b.key === 'running' ? 'sq-cyan' :
         b.key === 'shutdown' ? 'sq-red' :
-        b.key === 'starting' ? 'sq-amber' : 'sq-blue';
+        b.key === 'starting' ? 'sq-amber' :
+        b.key === 'standby' ? 'sq-blue' : 'sq-grey';
       const vsdMark = c.isVsd ? `<span class="min-rpm-tick" title="Min RPM 808"></span>` : '';
 
       const syncBadge = c.integrated
         ? `<span class="rm-sync-tag lan" title="INTEGRATED = LAN Control">↗ LAN</span>`
+        : c.ccm === 'Remote Control'
+        ? `<span class="rm-sync-tag loc" title="ISOLATED = Remote Control">✕ REMOTE</span>`
         : `<span class="rm-sync-tag loc" title="ISOLATED = Local Control">✕ LOCAL</span>`;
 
       return `
@@ -16051,13 +16378,29 @@ function renderRoomView(sys, metrics, uiState, { isTimerTick = false } = {}) {
   const dryerItemsHtml = sys.dryers
     .map((d) => {
       const isActive = sys.roomSelection === d.id;
+      const db = d.getOperationalBadge();
+      const dSync =
+        d.controlMode === 'LAN Control'
+          ? `<span class="rm-sync-tag lan" title="Dryer LAN Control">↗ LAN</span>`
+          : d.controlMode === 'Remote Control'
+          ? `<span class="rm-sync-tag loc" title="Dryer Remote Control">✕ REM</span>`
+          : `<span class="rm-sync-tag loc" title="Dryer Local Control">✕ LOCAL</span>`;
+      const dStText = !d.voltageOn
+        ? 'POWER OFF'
+        : d.hasShutdown || d.eStopPressed
+        ? 'SHUTDOWN'
+        : d.hasWarning
+        ? `WARN • ${d.towerState}`
+        : d.running
+        ? d.towerState
+        : 'STOPPED / STANDBY';
       return `
         <div class="rm-item rm-dryer ${isActive ? 'active' : ''}" data-room-select="${d.id}">
           <div class="rm-item-top">
-            <div class="rm-drop-icon ${d.running ? 'on' : 'off'}">💧</div>
+            <div class="rm-drop-icon st-${db.key} ${d.running ? 'on' : 'off'}">💧</div>
             <div class="rm-item-main">
-              <div class="rm-name">${d.name}</div>
-              <div class="rm-status">${d.running ? d.towerState : 'STOPPED / STANDBY'}</div>
+              <div class="rm-name">${d.name} ${dSync}</div>
+              <div class="rm-status">${dStText}</div>
             </div>
           </div>
         </div>
@@ -16069,11 +16412,23 @@ function renderRoomView(sys, metrics, uiState, { isTimerTick = false } = {}) {
   let detailHtml = '';
   if (sys.roomSelection === 'AIRNET') {
     // Photo 3: AIRNET 1 Overview inside Room View
-    const maxF = 6222;
+    const maxF = 6212;
+    const ab = sys.activeBand;
+    const ringClr =
+      metrics.airnetBar >= ab.highShutdown || metrics.airnetBar <= ab.lowShutdown
+        ? '#ef4444'
+        : metrics.airnetBar >= ab.highWarning || metrics.airnetBar <= ab.lowWarning || metrics.airnetBar > ab.unload || metrics.airnetBar < ab.load
+        ? '#f59e0b'
+        : '#6ee73d';
     const op4Banner = sys.airnet.op4Fault
       ? `<div class="op4-fault-banner">
            <span>⚠️ <strong>SỰ CỐ OP4.0:</strong> Toàn bộ 4 máy nén đã tự chuyển sang <b>Local Control (ISOLATED)</b> chạy theo dải áp suất riêng!</span>
            <button class="opt-mini-btn" data-toggle-op4-fault="true">✓ Khôi phục OP4.0 (B→C→D→A)</button>
+         </div>`
+      : sys.airnet.fallbackActive
+      ? `<div class="op4-fault-banner">
+           <span>⚠️ <strong>LOCAL FALLBACK:</strong> Áp suất vượt ngưỡng Shutdown — các máy nén đang tự vận hành theo dải Local để bảo vệ hệ thống!</span>
+           <button class="opt-mini-btn" data-reset-fallback="true">🔄 Khôi phục Auto ES (B→C→D→A)</button>
          </div>`
       : '';
     detailHtml = `
@@ -16091,13 +16446,13 @@ function renderRoomView(sys, metrics, uiState, { isTimerTick = false } = {}) {
           <div class="mp-list">
             <div class="mp-row"><span>Airnet pressure 1</span><strong class="mono">${metrics.pressure1.toFixed(2)} bar(g)</strong></div>
             <div class="mp-row"><span>Airnet pressure 2</span><strong class="mono">${metrics.pressure2.toFixed(2)} bar(g)</strong></div>
-            <div class="mp-row"><span>Calculated flow</span><strong class="mono">${(metrics.totalFlowLs + 93).toLocaleString('en-US')} l/s</strong></div>
+            <div class="mp-row"><span>Plant Air Demand</span><strong class="mono">${sys.airnet.plantDemandLs.toLocaleString('en-US')} l/s</strong></div>
             <div class="mp-row"><span>Total Calculated Flow</span><strong class="mono">${metrics.totalFlowLs.toLocaleString('en-US')} l/s</strong></div>
           </div>
         </div>
         <div class="rm-airnet-right">
           <div class="rm-ring-caption">AIRNET PRESSURE</div>
-          ${ringGaugeSvg(metrics.airnetBar.toFixed(2), 'bar(g)', metrics.airnetBar / 10, '#6ee73d', 112)}
+          ${ringGaugeSvg(metrics.airnetBar.toFixed(2), 'bar(g)', metrics.airnetBar / 10, ringClr, 112)}
           <div class="rm-flow-stack">
             <div class="flow-metric">
               <div class="flow-row"><span>Total Calculated Flow</span><strong class="mono">${metrics.totalFlowLs.toLocaleString('en-US')} l/s</strong></div>
@@ -16230,11 +16585,12 @@ function renderRoomView(sys, metrics, uiState, { isTimerTick = false } = {}) {
     const maxW = Math.max(s.motorTempU, s.motorTempV, s.motorTempW);
     const maxB = Math.max(s.motorBearingDEndTemp, s.motorBearingNDEndTemp);
 
+    const compRule = sys.compressorRules[c.id] || 'Optimized';
     detailHtml = `
       <div class="rm-crumb">Airnet 1 &gt; <strong>${c.name}</strong></div>
       <div class="rm-meta-bar">
         <div><small>Serial Number</small><strong class="mono">${c.serialNumber}</strong></div>
-        <div><small>Control Mode</small><strong class="mono">${c.integrated ? 'INTEGRATED (LAN)' : 'ISOLATED (Local)'}</strong></div>
+        <div><small>Control Mode / Rule</small><strong class="mono">${c.integrated ? `INTEGRATED (LAN) • ${compRule}` : `ISOLATED (${c.ccm})`}</strong></div>
         <div><small>Description</small><strong class="mono">${c.description}</strong></div>
       </div>
       <div class="rm-gauges-row">${gaugesHtml}</div>
@@ -16284,8 +16640,10 @@ function renderRoomView(sys, metrics, uiState, { isTimerTick = false } = {}) {
       const loadPct = c.state === COMPRESSOR_STATES.LOADED ? (c.isVsd ? c.vsdSpeedPct : 100.0) : 0.0;
       const iconClass =
         b.key === 'loaded' ? 'sq-green' :
+        b.key === 'running' ? 'sq-cyan' :
         b.key === 'shutdown' ? 'sq-red' :
-        b.key === 'starting' ? 'sq-amber' : 'sq-blue';
+        b.key === 'starting' ? 'sq-amber' :
+        b.key === 'standby' ? 'sq-blue' : 'sq-grey';
       const ic = row.querySelector('.rm-icon');
       if (ic) ic.className = `rm-icon ${iconClass} ${c.isVsd ? 'vsd-shape' : ''}`;
       const st = row.querySelector('.rm-status');
@@ -16300,10 +16658,21 @@ function renderRoomView(sys, metrics, uiState, { isTimerTick = false } = {}) {
     sys.dryers.forEach((d) => {
       const row = existingSidebar.querySelector(`.rm-item[data-room-select="${d.id}"]`);
       if (!row) return;
+      const db = d.getOperationalBadge();
       const di = row.querySelector('.rm-drop-icon');
-      if (di) di.className = `rm-drop-icon ${d.running ? 'on' : 'off'}`;
+      if (di) di.className = `rm-drop-icon st-${db.key} ${d.running ? 'on' : 'off'}`;
       const st = row.querySelector('.rm-status');
-      if (st) st.textContent = d.running ? d.towerState : 'STOPPED / STANDBY';
+      if (st) {
+        st.textContent = !d.voltageOn
+          ? 'POWER OFF'
+          : d.hasShutdown || d.eStopPressed
+          ? 'SHUTDOWN'
+          : d.hasWarning
+          ? `WARN • ${d.towerState}`
+          : d.running
+          ? d.towerState
+          : 'STOPPED / STANDBY';
+      }
     });
     if (existingDetail.dataset.lastDetailHtml !== detailHtml) {
       existingDetail.dataset.lastDetailHtml = detailHtml;
@@ -16350,29 +16719,36 @@ function drawMiniAirnetChart(sys) {
   const h = c.height;
   ctx.clearRect(0, 0, w, h);
 
-  // Shaded pressure band 7.80 - 8.50
-  const yOf = (bar) => h - ((bar - 7.4) / 1.3) * (h - 24) - 14;
-  ctx.fillStyle = 'rgba(255,255,255,0.16)';
-  ctx.fillRect(36, yOf(8.5), w - 44, yOf(7.8) - yOf(8.5));
+  const b = sys.activeBand;
+  const minP = Math.min(b.load - 0.5, ...sys.history.airnetBar) ;
+  const maxP = Math.max(b.unload + 0.5, ...sys.history.airnetBar);
+  const lo = Math.max(2.0, Math.floor((minP - 0.1) * 2) / 2);
+  const hi = Math.min(11.0, Math.ceil((maxP + 0.1) * 2) / 2);
+  const span = Math.max(1.2, hi - lo);
+
+  // Shaded active Pressure Band [b.load .. b.unload]
+  const yOf = (bar) => h - ((bar - lo) / span) * (h - 24) - 14;
+  ctx.fillStyle = 'rgba(82, 227, 59, 0.18)';
+  ctx.fillRect(36, yOf(b.unload), w - 44, Math.max(4, yOf(b.load) - yOf(b.unload)));
 
   ctx.strokeStyle = 'rgba(255,255,255,0.14)';
   ctx.lineWidth = 1;
-  [8.5, 8.0, 7.5].forEach((v) => {
+  [b.unload, b.setpoint, b.load].forEach((v) => {
     const y = yOf(v);
     ctx.beginPath();
     ctx.moveTo(36, y);
     ctx.lineTo(w - 8, y);
     ctx.stroke();
     ctx.fillStyle = '#dbeafe';
-    ctx.font = '9.5px Share Tech Mono, monospace';
+    ctx.font = '9px Share Tech Mono, monospace';
     ctx.fillText(v.toFixed(2), 4, y + 3);
   });
 
   // White setpoint line
-  ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+  ctx.strokeStyle = 'rgba(255,255,255,0.8)';
   ctx.beginPath();
-  ctx.moveTo(36, yOf(sys.airnet.targetPressureBar));
-  ctx.lineTo(w - 8, yOf(sys.airnet.targetPressureBar));
+  ctx.moveTo(36, yOf(b.setpoint));
+  ctx.lineTo(w - 8, yOf(b.setpoint));
   ctx.stroke();
 
   // Blue live airnet pressure line
@@ -18511,7 +18887,7 @@ function renderAll() {
       : '#6ee73d'
   );
 
-  const maxFleetFlow = 6222;
+  const maxFleetFlow = 6212;
   document.getElementById('hud-flow-total').textContent = `${metrics.totalFlowLs.toLocaleString('en-US')} l/s`;
   document.getElementById('hud-flow-avail').textContent = `${metrics.flowAvailableLs.toLocaleString('en-US')} l/s`;
   document.getElementById('hud-flow-unavail').textContent = `${metrics.flowNotAvailableLs.toLocaleString('en-US')} l/s`;
@@ -18520,6 +18896,13 @@ function renderAll() {
   document.getElementById('bar-flow-unavail').style.width = `${Math.min(100, (metrics.flowNotAvailableLs / maxFleetFlow) * 100)}%`;
 
   document.getElementById('btn-auto-dispatch').classList.toggle('active', sys.airnet.autoDispatch);
+  const smartEl = document.getElementById('opt-smart-badge');
+  if (smartEl) {
+    const sb = sys.getSmartModeBadge();
+    smartEl.className = `opt-smart ${sb.cls}`;
+    smartEl.title = sb.title;
+    smartEl.innerHTML = `<i class="s-dot">${sb.code[0]}</i>${sb.code.slice(1)}`;
+  }
   const keyBtn = document.getElementById('btn-opt-login');
   if (keyBtn) {
     keyBtn.classList.toggle('active', sys.auth.loggedIn);
@@ -19237,16 +19620,23 @@ document.addEventListener('click', (e) => {
       return;
     }
     const comp = sys.getCompressor(id);
+    const isLanAuto = comp.ccm === 'LAN Control' && comp.integrated && sys.airnet.autoDispatch && !sys.airnet.fallbackActive;
+    if (isLanAuto) {
+      showToast(`${comp.name} đang ở LAN Control (INTEGRATED) do AIRNET 1 (Auto ES) tự động điều phối! Hãy chuyển sang ISOLATED (Local Control) hoặc tắt Auto ES để điều khiển tay.`, 'warn');
+      return;
+    }
     if (act === 'start') {
-      sys.airnet.autoDispatch = false;
       const res = comp.pressStart(comp.ccm === 'LAN Control' ? 'lan' : 'local', true);
       if (!res.ok) showToast(res.reason, 'warn');
     } else if (act === 'stop') {
-      sys.airnet.autoDispatch = false;
-      comp.pressStop(comp.ccm === 'LAN Control' ? 'lan' : 'local');
+      const res = comp.pressStop(comp.ccm === 'LAN Control' ? 'lan' : 'local');
+      if (res && !res.ok && res.reason) showToast(res.reason, 'warn');
     } else if (act === 'load') {
-      sys.airnet.autoDispatch = false;
-      comp.toggleManualLoadUnload();
+      if (comp.isVsd) {
+        showToast('Chức năng Load/Unload thủ công không áp dụng trên máy VSD (ZR 700 VSD).', 'warn');
+      } else {
+        comp.toggleManualLoadUnload();
+      }
     }
     sys.emit();
   }
@@ -19335,9 +19725,7 @@ document.getElementById('sl-plant-demand').addEventListener('input', (e) => {
 });
 
 document.getElementById('btn-auto-dispatch').addEventListener('click', () => {
-  sys.airnet.autoDispatch = !sys.airnet.autoDispatch;
-  showToast(sys.airnet.autoDispatch ? 'BẬT tự động điều phối Optimizer 4.0 (Auto ES).' : 'TẮT Auto ES — Điều khiển thủ công.');
-  sys.emit();
+  sys.setAutoDispatch(!sys.airnet.autoDispatch);
 });
 
 document.getElementById('btn-sound').addEventListener('click', (e) => {
@@ -19579,25 +19967,34 @@ function handleViewportOrientation() {
 // Utility tray buttons below Elektronikon cabinet (supports Comp A/B/C/D & Dryer 1/2)
 document.getElementById('btn-unit-lan-start').addEventListener('click', () => {
   if (sys.isDryerSelected && sys.selectedDryer) {
-    const res = sys.selectedDryer.pressStart('airnet');
+    const d = sys.selectedDryer;
+    const res = d.pressStart(d.controlMode === 'Local Control' ? 'local' : 'airnet');
     showToast(res.msg, res.ok ? 'info' : 'warn');
     return;
   }
   const c = sys.selectedCompressor;
-  sys.airnet.autoDispatch = false;
+  if (c.ccm === 'LAN Control' && c.integrated && sys.airnet.autoDispatch && !sys.airnet.fallbackActive) {
+    showToast(`${c.name} đang ở LAN Control (INTEGRATED) do AIRNET 1 (Auto ES) điều phối! Chuyển sang Local Control (ISOLATED) hoặc tắt Auto ES để khởi động tay.`, 'warn');
+    return;
+  }
   const res = c.pressStart(c.ccm === 'LAN Control' ? 'lan' : 'local', true);
   if (!res.ok) showToast(res.reason, 'warn');
 });
 
 document.getElementById('btn-unit-lan-stop').addEventListener('click', () => {
   if (sys.isDryerSelected && sys.selectedDryer) {
-    const res = sys.selectedDryer.pressStop('airnet');
+    const d = sys.selectedDryer;
+    const res = d.pressStop(d.controlMode === 'Local Control' ? 'local' : 'airnet');
     showToast(res.msg, res.ok ? 'info' : 'warn');
     return;
   }
   const c = sys.selectedCompressor;
-  sys.airnet.autoDispatch = false;
-  c.pressStop(c.ccm === 'LAN Control' ? 'lan' : 'local');
+  if (c.ccm === 'LAN Control' && c.integrated && sys.airnet.autoDispatch && !sys.airnet.fallbackActive) {
+    showToast(`${c.name} đang ở LAN Control (INTEGRATED) do AIRNET 1 (Auto ES) điều phối! Chuyển sang Local Control (ISOLATED) hoặc tắt Auto ES để dừng tay.`, 'warn');
+    return;
+  }
+  const res = c.pressStop(c.ccm === 'LAN Control' ? 'lan' : 'local');
+  if (res && !res.ok && res.reason) showToast(res.reason, 'warn');
 });
 
 document.getElementById('btn-unit-toggle-ccm').addEventListener('click', () => {
